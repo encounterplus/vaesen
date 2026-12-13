@@ -75,7 +75,13 @@
 main.container-fluid {
   padding: 1.2rem max(1.4rem, (100% - 62rem) / 2) 2rem;
   color: var(--ink);
+  /* the panel texture at half strength: the paper colour at 50% laid over it */
   background-color: var(--paper);
+  background-image:
+    linear-gradient(color-mix(in srgb, var(--paper) 70%, transparent), color-mix(in srgb, var(--paper) 70%, transparent)),
+    var(--panel-texture);
+  background-size: auto, 384px;
+  background-repeat: repeat;
   /* wide content is cut off instead of widening (and zooming out) the page */
   overflow-x: clip;
   container: page / inline-size;

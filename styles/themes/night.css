@@ -33,7 +33,7 @@
 
     /* the dark canvas shows through instead of a paper of its own */
     main {
-      background-color: transparent;
+      background: none;
     }
 
     /* the paper texture multiplied into the dark panel, so its grain still shows */
