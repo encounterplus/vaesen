@@ -1,0 +1,25 @@
+{
+  "sections": [
+    {
+      "title": "Common.Test",
+      "type": "picker",
+      "attribute": "test",
+      "attributeType": "Test"
+    },
+    {
+      "type": "group",
+      "fields": [
+        {
+          "title": "Common.Dice",
+          "type": "number",
+          "attribute": "value"
+        },
+        {
+          "attribute": "note",
+          "title": "Common.When",
+          "placeholder": "Common.WhenPlaceholder"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,44 @@
+/*
+  night view theme: the book's colours turned for the dark app interface. The page canvas follows
+  the interface (it colors the navigation bar), so in the light interface the theme steps aside and
+  the light paper of default.css applies. Only variables and main's paper change; default.css draws
+  everything else.
+*/
+@media (prefers-color-scheme: dark) {
+
+  /* :root[…] matches the specificity of the scheme block in default.css */
+  :root[data-view-theme="night"] {
+    --paper: #1d1a17;
+    --ink: #e6dfd1;
+    --ink-soft: #b3a796;
+    --diary-ink: #d9b99b;
+    --rule: #cfc4b2;
+    --panel-bg: #2c2723;
+    --row-bg: #2a2521;
+    --pip-fill: #e6dfd1;
+
+    --pico-color: var(--ink);
+    --pico-h1-color: var(--ink);
+    --pico-h2-color: var(--ink);
+    --pico-h3-color: var(--ink);
+    --pico-h4-color: var(--ink);
+    --pico-h5-color: var(--ink);
+    --pico-h6-color: var(--ink);
+    --pico-muted-color: var(--ink-soft);
+    --pico-primary: var(--ink);
+    --pico-primary-underline: color-mix(in srgb, var(--ink) 40%, transparent);
+    --pico-primary-hover: var(--diary-ink);
+    --pico-primary-hover-underline: var(--diary-ink);
+    --pico-table-border-color: var(--rule);
+
+    /* the dark canvas shows through instead of a paper of its own */
+    main {
+      background-color: transparent;
+    }
+
+    /* the paper texture multiplied into the dark panel, so its grain still shows */
+    .panel {
+      background-blend-mode: multiply;
+    }
+  }
+}

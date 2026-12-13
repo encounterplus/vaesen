@@ -1,0 +1,76 @@
+{
+  "sections": [
+    {
+      "title": "Common.Category",
+      "type": "picker",
+      "attribute": "data.category",
+      "attributeType": "WeaponCategory"
+    },
+    {
+      "type": "group",
+      "fields": [
+        {
+          "title": "Common.Damage",
+          "type": "number",
+          "attribute": "data.damage"
+        },
+        {
+          "type": "hStack",
+          "fields": [
+            {
+              "title": "Common.RangeFrom",
+              "type": "number",
+              "attribute": "data.range.min"
+            },
+            {
+              "title": "Common.RangeTo",
+              "type": "number",
+              "attribute": "data.range.max"
+            }
+          ]
+        },
+        {
+          "title": "Common.Bonus",
+          "type": "number",
+          "attribute": "data.bonus"
+        },
+        {
+          "title": "Common.Cost",
+          "type": "number",
+          "attribute": "data.cost"
+        },
+        {
+          "title": "Common.Skills",
+          "type": "multiPicker",
+          "attribute": "data.skills",
+          "attributeType": "Skill"
+        },
+        {
+          "title": "Weapon.TwoHanded",
+          "type": "toggle",
+          "attribute": "data.twoHanded"
+        }
+      ]
+    },
+    {
+      "type": "group",
+      "fields": [
+        {
+          "type": "textArea",
+          "attribute": "descr"
+        }
+      ],
+      "title": "Common.Description"
+    },
+    {
+      "type": "group",
+      "fields": [
+        {
+          "type": "textArea",
+          "attribute": "notes"
+        }
+      ],
+      "title": "Common.Notes"
+    }
+  ]
+}

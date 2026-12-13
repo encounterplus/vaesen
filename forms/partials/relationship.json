@@ -1,0 +1,25 @@
+{
+  "sections": [
+    {
+      "type": "group",
+      "fields": [
+        {
+          "attribute": "name",
+          "placeholder": "Character.RelationshipWith"
+        }
+      ]
+    },
+    {
+      "type": "group",
+      "fields": [
+        {
+          "type": "textArea",
+          "attribute": "text",
+          "custom": {
+            "lines": 3
+          }
+        }
+      ]
+    }
+  ]
+}

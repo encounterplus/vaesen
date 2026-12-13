@@ -1,0 +1,262 @@
+{
+  "sections": [
+    {
+      "title": "Npc.Kind",
+      "type": "picker",
+      "attribute": "data.kind",
+      "attributeType": "NpcKind"
+    },
+    {
+      "type": "group",
+      "fields": [
+        {
+          "attribute": "data.role",
+          "title": "Npc.Role"
+        },
+        {
+          "attribute": "data.quote",
+          "title": "Npc.Quote"
+        }
+      ]
+    },
+    {
+      "type": "group",
+      "fields": [
+        {
+          "type": "textArea",
+          "attribute": "descr"
+        }
+      ],
+      "title": "Common.Description"
+    },
+    {
+      "type": "group",
+      "fields": [
+        {
+          "title": "Attribute.Physique",
+          "type": "number",
+          "attribute": "data.attributes.physique"
+        },
+        {
+          "title": "Attribute.Precision",
+          "type": "number",
+          "attribute": "data.attributes.precision"
+        },
+        {
+          "title": "Attribute.Logic",
+          "type": "number",
+          "attribute": "data.attributes.logic"
+        },
+        {
+          "title": "Attribute.Empathy",
+          "type": "number",
+          "attribute": "data.attributes.empathy"
+        }
+      ],
+      "title": "Common.Attributes",
+      "hiddenIf": "data.kind == 'animal'"
+    },
+    {
+      "type": "group",
+      "fields": [
+        {
+          "title": "Skill.Agility",
+          "type": "number",
+          "attribute": "data.skills.agility"
+        },
+        {
+          "title": "Skill.CloseCombat",
+          "type": "number",
+          "attribute": "data.skills.closeCombat"
+        },
+        {
+          "title": "Skill.Force",
+          "type": "number",
+          "attribute": "data.skills.force"
+        },
+        {
+          "title": "Skill.Medicine",
+          "type": "number",
+          "attribute": "data.skills.medicine"
+        },
+        {
+          "title": "Skill.RangedCombat",
+          "type": "number",
+          "attribute": "data.skills.rangedCombat"
+        },
+        {
+          "title": "Skill.Stealth",
+          "type": "number",
+          "attribute": "data.skills.stealth"
+        },
+        {
+          "title": "Skill.Investigation",
+          "type": "number",
+          "attribute": "data.skills.investigation"
+        },
+        {
+          "title": "Skill.Learning",
+          "type": "number",
+          "attribute": "data.skills.learning"
+        },
+        {
+          "title": "Skill.Vigilance",
+          "type": "number",
+          "attribute": "data.skills.vigilance"
+        },
+        {
+          "title": "Skill.Inspiration",
+          "type": "number",
+          "attribute": "data.skills.inspiration"
+        },
+        {
+          "title": "Skill.Manipulation",
+          "type": "number",
+          "attribute": "data.skills.manipulation"
+        },
+        {
+          "title": "Skill.Observation",
+          "type": "number",
+          "attribute": "data.skills.observation"
+        }
+      ],
+      "title": "Common.Skills",
+      "hiddenIf": "data.kind == 'animal'"
+    },
+    {
+      "type": "group",
+      "fields": [
+        {
+          "title": "VaesenStat.Might",
+          "type": "number",
+          "attribute": "data.stats.might"
+        },
+        {
+          "title": "VaesenStat.BodyControl",
+          "type": "number",
+          "attribute": "data.stats.bodyControl"
+        }
+      ],
+      "title": "NpcKind.Animal",
+      "visibleIf": "data.kind == 'animal'"
+    },
+    {
+      "type": "group",
+      "fields": [
+        {
+          "title": "Common.PhysicalToughness",
+          "type": "number",
+          "attribute": "data.toughness.physical.maximum"
+        },
+        {
+          "title": "Npc.PhysicalLeft",
+          "type": "number",
+          "attribute": "data.toughness.physical.current"
+        },
+        {
+          "title": "Common.MentalToughness",
+          "type": "number",
+          "attribute": "data.toughness.mental.maximum"
+        },
+        {
+          "title": "Npc.MentalLeft",
+          "type": "number",
+          "attribute": "data.toughness.mental.current"
+        }
+      ],
+      "title": "Common.Toughness"
+    },
+    {
+      "title": "Common.Attacks",
+      "type": "list",
+      "attribute": "data.attacks",
+      "custom": {
+        "itemDetail": "{{'Common.Damage'|l}} {{damage|default: '-'}}"
+      },
+      "form": {
+        "title": "Common.Attack",
+        "partial": "attack"
+      }
+    },
+    {
+      "title": "Common.Weapons",
+      "type": "list",
+      "attribute": "data.weapons",
+      "attributeType": "Weapon",
+      "custom": {
+        "map": {
+          "category": "data.category",
+          "damage": "data.damage",
+          "range": "data.range",
+          "bonus": "data.bonus",
+          "skills": "data.skills"
+        },
+        "itemDetail": "{{'Common.Damage'|l}} {{damage|default: '-'}} · {{bonus|signed}}"
+      },
+      "form": {
+        "title": "Entity.Weapon",
+        "partial": "weapon-copy"
+      }
+    },
+    {
+      "type": "group",
+      "fields": [
+        {
+          "type": "textArea",
+          "attribute": "data.equipment",
+          "custom": {
+            "lines": 2
+          }
+        }
+      ],
+      "title": "Npc.Equipment"
+    },
+    {
+      "type": "group",
+      "fields": [
+        {
+          "attribute": "data.traits",
+          "placeholder": "Npc.Traits"
+        }
+      ],
+      "title": "Npc.Traits"
+    },
+    {
+      "type": "group",
+      "fields": [
+        {
+          "title": "Test.Magic",
+          "type": "number",
+          "attribute": "data.magic.value"
+        }
+      ]
+    },
+    {
+      "title": "Entity.Power.many",
+      "type": "list",
+      "attribute": "data.magic.powers",
+      "attributeType": "Power",
+      "custom": {
+        "map": {
+          "category": "data.category",
+          "resist": "data.resist"
+        },
+        "itemDetail": "{{category|map: 'PowerCategory'}}"
+      },
+      "form": {
+        "title": "Entity.Power",
+        "partial": "power-copy"
+      }
+    },
+    {
+      "type": "group",
+      "fields": [
+        {
+          "type": "textArea",
+          "attribute": "notes"
+        }
+      ],
+      "title": "Common.Notes"
+    }
+  ]
+}

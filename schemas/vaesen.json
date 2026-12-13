@@ -1,0 +1,44 @@
+{
+  "data": {
+    "category": "VaesenCategory",
+    // Carl Linnaeus's diary entry that opens the chapter, and its signature line
+    "diary": "text",
+    "diaryCredit": "string",
+    "stats": {
+      "properties": {
+        "might": { "type": "integer", "min": 0 },
+        "bodyControl": { "type": "integer", "min": 0 },
+        "magic": { "type": "integer", "min": 0 },
+        "manipulation": { "type": "integer", "min": 0 }
+      }
+    },
+    // Fear 3/1: initial for the first encounter, subsequent after it (blank when the same)
+    "fear": {
+      "properties": {
+        "initial": { "type": "integer", "min": 0 },
+        "subsequent": { "type": "integer", "min": 0 }
+      }
+    },
+    "protection": { "type": "integer", "min": 0 },
+    // cards: initiative cards drawn, each its own turn (blank is one). keepBest: the vaesen draws
+    // two and keeps the better, which the GM does by hand
+    "initiative": {
+      "properties": {
+        "cards": { "type": "integer", "min": 1, "max": 4 },
+        "keepBest": "boolean"
+      }
+    },
+    // when not one slow and one fast action per round
+    "actions": "string",
+    "powers": ["Feature"],
+    "attacks": ["Attack"],
+    "conditions": ["VaesenCondition"],
+    // maximum is the number of conditions, Broken included; current how many are ticked
+    "conditionTrack": "Track",
+    "ritual": "text",
+    "secret": "text",
+    // a Markdown list, one conflict per item
+    "conflicts": "text",
+    "magicItems": "text"
+  }
+}

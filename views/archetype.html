@@ -1,0 +1,73 @@
+{% extends "base.html" %}
+{% block content %}
+{# An archetype as chapter 2 prints one: the title, the italic quote and description on the left;
+   the suggestions (name, motivation, trauma, dark secret, relationships) and the framed summary on
+   the right. Talents link to their entries by name. #}
+<main id="archetype" class="container-fluid">
+
+  <h1 class="title">{{name}}</h1>
+
+  <div class="columns">
+    <div class="column">
+      {% if descr %}
+      <div class="descr order-1">{{descr|md}}</div>
+      {% endif %}
+
+      <section class="frame order-2">
+        <ul class="diamonds">
+          {% if data.keyAttribute %}<li><strong>{{'Archetype.KeyAttribute'|l}}:</strong> {{data.keyAttribute|map: 'Attribute'}}</li>{% endif %}
+          {% if data.keySkill %}<li><strong>{{'Archetype.KeySkill'|l}}:</strong> <span class="caps">{{data.keySkill|map: 'Skill'}}</span></li>{% endif %}
+          {% if data.talents %}<li><strong>{{'Entity.Talent.many'|l}}:</strong> {% for talent in data.talents %}<a href="/talent/{{talent|urlencode}}">{{talent}}</a>{% if not forloop.last %}, {% endif %}{% endfor %}</li>{% endif %}
+          {% if data.resources.min %}<li><strong>{{'Common.Resources'|l}}:</strong> {{data.resources.min}}{% if data.resources.max and data.resources.max != data.resources.min %}–{{data.resources.max}}{% endif %}</li>{% endif %}
+          {% if data.personalGear %}<li><strong>{{'Archetype.PersonalGear'|l}}:</strong> {{data.personalGear}}</li>{% endif %}
+        </ul>
+      </section>
+    </div>
+
+    <div class="column">
+      <div class="order-3">
+        {% if data.names.first or data.names.last %}
+        <h3>{{'Common.Name'|l}}</h3>
+        <ul class="diamonds">
+          {% if data.names.first %}<li><strong>{{'Archetype.FirstName'|l}}:</strong> {{data.names.first|join: ', '}}</li>{% endif %}
+          {% if data.names.last %}<li><strong>{{'Archetype.LastName'|l}}:</strong> {{data.names.last|join: ', '}}</li>{% endif %}
+        </ul>
+        {% endif %}
+
+        {% if data.motivations %}
+        <h3>{{'Character.Motivation'|l}}</h3>
+        <ul class="diamonds">{% for item in data.motivations %}<li>{{item}}</li>{% endfor %}</ul>
+        {% endif %}
+
+        {% if data.traumas %}
+        <h3>{{'Character.Trauma'|l}}</h3>
+        <ul class="diamonds">{% for item in data.traumas %}<li>{{item}}</li>{% endfor %}</ul>
+        {% endif %}
+
+        {% if data.darkSecrets %}
+        <h3>{{'Character.DarkSecret'|l}}</h3>
+        <ul class="diamonds">{% for item in data.darkSecrets %}<li>{{item}}</li>{% endfor %}</ul>
+        {% endif %}
+
+        {% if data.relationships %}
+        <h3>{{'Character.Relationships'|l}}</h3>
+        <ul class="diamonds">{% for item in data.relationships %}<li>{{item}}</li>{% endfor %}</ul>
+        {% endif %}
+      </div>
+    </div>
+  </div>
+
+  {% if notes %}
+  <h3>{{'Common.Notes'|l}}</h3>
+  {{notes|md}}
+  {% endif %}
+
+  {% if image %}
+  <div class="artwork">
+    <a href="{{image|resolvePath}}" target="_blank"><img src="{{image|resolvePath}}" alt="" /></a>
+  </div>
+  {% endif %}
+
+  {% include "footer.html" %}
+</main>
+{% endblock %}

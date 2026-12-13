@@ -1,0 +1,47 @@
+{
+  "sections": [
+    {
+      "type": "group",
+      "fields": [
+        {
+          "attribute": "name",
+          "placeholder": "Common.Name"
+        }
+      ]
+    },
+    {
+      "type": "group",
+      "fields": [
+        {
+          "attribute": "damage",
+          "title": "Common.Damage"
+        },
+        {
+          "type": "hStack",
+          "fields": [
+            {
+              "title": "Common.RangeFrom",
+              "type": "number",
+              "attribute": "range.min"
+            },
+            {
+              "title": "Common.RangeTo",
+              "type": "number",
+              "attribute": "range.max"
+            }
+          ]
+        },
+        {
+          "title": "Common.RollsWith",
+          "type": "picker",
+          "attribute": "stat",
+          "attributeType": "VaesenStat"
+        },
+        {
+          "attribute": "note",
+          "title": "Common.Note"
+        }
+      ]
+    }
+  ]
+}

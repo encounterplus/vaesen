@@ -1,0 +1,168 @@
+{% extends "base.html" %}
+{% block content %}
+{# A vaesen as chapter 8 prints it: the name, Linnaeus's diary, then two columns. Left: the
+   description, Characteristics, Magical Powers and Conditions in framed boxes; right: the Secret
+   panel, the Combat table, Ritual and Examples of Conflicts. On a narrow page the blocks interleave
+   by order (default.css). Dice include the current Condition's modifier
+   (views/transforms/vaesen.json). #}
+<main id="vaesen" class="container-fluid">
+
+  <h1 class="title">{{name}}</h1>
+  {% if data.category %}<p class="subtitle">{{data.category|map: 'VaesenCategory'}}</p>{% endif %}
+
+  {% if data.diary %}
+  <div class="diary">
+    {{data.diary|md}}
+    {% if data.diaryCredit %}<p class="credit">—{{data.diaryCredit}}</p>{% endif %}
+  </div>
+  {% endif %}
+
+  <div class="columns">
+    <div class="column">
+
+      {% if descr %}
+      <div class="descr order-1">
+        {{descr|md}}
+      </div>
+      {% endif %}
+
+      <section class="frame order-3">
+        <h3>{{'Vaesen.Characteristics'|l|uppercase}}</h3>
+        <p class="stat-line">
+          <span><span class="caps">{{'VaesenStat.Might'|l}}</span> {% if data.pools.might > 0 %}{% set dice data.pools.might %}{% set text data.stats.might %}{% set label %}{{name}}: {{'VaesenStat.Might'|l}}{% endset %}{% include "pool.html" %}{% else %}{{data.stats.might|default: 0}}{% endif %}</span>
+          <span><span class="caps">{{'VaesenStat.BodyControl'|l}}</span> {% if data.pools.bodyControl > 0 %}{% set dice data.pools.bodyControl %}{% set text data.stats.bodyControl %}{% set label %}{{name}}: {{'VaesenStat.BodyControl'|l}}{% endset %}{% include "pool.html" %}{% else %}{{data.stats.bodyControl|default: 0}}{% endif %}</span>
+          <span><span class="caps">{{'VaesenStat.Magic'|l}}</span> {% if data.pools.magic > 0 %}{% set dice data.pools.magic %}{% set text data.stats.magic %}{% set label %}{{name}}: {{'VaesenStat.Magic'|l}}{% endset %}{% include "pool.html" %}{% else %}{{data.stats.magic|default: 0}}{% endif %}</span>
+          <span><span class="caps">{{'VaesenStat.Manipulation'|l}}</span> {% if data.pools.manipulation > 0 %}{% set dice data.pools.manipulation %}{% set text data.stats.manipulation %}{% set label %}{{name}}: {{'VaesenStat.Manipulation'|l}}{% endset %}{% include "pool.html" %}{% else %}{{data.stats.manipulation|default: 0}}{% endif %}</span>
+          <span>{{'Common.Fear'|l}} {{data.fear.initial|default: 0}}{{data.fear.subsequent|prefix: '/'}}</span>
+          {% if data.protection %}<span>{{'Common.Protection'|l}} {{data.protection}}</span>{% endif %}
+        </p>
+        {% if data.conditionModifier > 0 or data.conditionModifier < 0 %}<p><small>{{'Vaesen.DiceModified'|l}} {{data.conditionModifier|signed}}</small></p>{% endif %}
+        {% if data.initiative.cards > 1 or data.initiative.keepBest or data.actions %}
+        <ul class="diamonds">
+          {% if data.initiative.keepBest %}<li>{{'Vaesen.KeepsBestCard'|l}}</li>{% elif data.initiative.cards > 1 %}<li>{{'Vaesen.ActsOnEachCard'|l}} ({{data.initiative.cards}})</li>{% endif %}
+          {% if data.actions %}<li>{{data.actions}}</li>{% endif %}
+        </ul>
+        {% endif %}
+      </section>
+
+      {% if data.powers %}
+      <section class="frame order-5">
+        <h3>{{'Vaesen.MagicalPowers'|l|uppercase}}</h3>
+        <ul class="diamonds">
+          {% for power in data.powers %}
+          <li>{% markdown -%}{% if power.name and power.text %}**{{power.name}}:** {{power.text}}{% else %}{{power.name}}{{power.text}}{% endif %}{% endmarkdown %}</li>
+          {% endfor %}
+        </ul>
+      </section>
+      {% endif %}
+
+      {% if data.conditions %}
+      {# one box per Condition, ticked from the top: a box sets the count to it, the last ticked
+         one lowers it by one (EP.bind's data-count) #}
+      <section class="frame order-6">
+        <h3>{{'Common.Conditions'|l|uppercase}}</h3>
+        <ul class="checks" data-count="data.conditionTrack.current">
+          {% for condition in data.conditions %}
+          <li{% if forloop.counter == data.conditionTrack.current %} class="current"{% endif %}>
+            <input type="checkbox" aria-label="{{condition.name}}"{% if forloop.counter <= data.conditionTrack.current %} checked{% endif %}>
+            <span><strong>{{condition.name}}{% if condition.modifier > 0 or condition.modifier < 0 %} {{condition.modifier|signed}}{% endif %}</strong>{% if condition.text %} – {{condition.text}}{% endif %}</span>
+          </li>
+          {% endfor %}
+        </ul>
+      </section>
+      {% endif %}
+
+    </div>
+    <div class="column">
+
+      {% if data.secret %}
+      <section class="panel order-2">
+        <h3>{{'Vaesen.Secret'|l}}</h3>
+        {{data.secret|md}}
+      </section>
+      {% endif %}
+
+      {% if data.attacks %}
+      <section class="frame order-4">
+        <h3>{{'Vaesen.Combat'|l|uppercase}}</h3>
+        <table class="shaded">
+          <thead>
+            <tr><th>{{'Common.Attack'|l}}</th><th class="num">{{'Common.Damage'|l}}</th><th class="num">{{'Common.Range'|l}}</th></tr>
+          </thead>
+          <tbody>
+            {% for attack in data.attacks %}
+            <tr>
+              {# the stat's dice, MIGHT unless the attack says otherwise; set in one block, since a
+                 variable set inside {% if %} is gone after it #}
+              {% set dice %}{% if attack.stat == 'bodyControl' %}{{data.pools.bodyControl|default: 0}}{% elif attack.stat == 'magic' %}{{data.pools.magic|default: 0}}{% elif attack.stat == 'manipulation' %}{{data.pools.manipulation|default: 0}}{% else %}{{data.pools.might|default: 0}}{% endif %}{% endset %}
+              <td>{% if dice != "0" %}{% set text attack.name %}{% set label %}{{name}}: {{attack.name}}{% endset %}{% include "pool.html" %}{% else %}{{attack.name}}{% endif %}{% if attack.note %}<br><small>{{attack.note}}</small>{% endif %}</td>
+              <td class="num">{{attack.damage|default: '-'}}</td>
+              <td class="num">{% include "range.md" attack.range %}</td>
+            </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </section>
+      {% endif %}
+
+      {% if data.ritual %}
+      <section class="order-7">
+        <h3 class="centered">{{'Vaesen.Ritual'|l}}</h3>
+        {{data.ritual|md}}
+      </section>
+      {% endif %}
+
+      {% if data.conflicts %}
+      <section class="order-8">
+        <h3 class="centered">{{'Vaesen.ExamplesOfConflicts'|l}}</h3>
+        <div class="diamond-list">{{data.conflicts|md}}</div>
+      </section>
+      {% endif %}
+
+      {% if data.magicItems %}
+      <section class="order-8">
+        <h3 class="centered">{{'Vaesen.MagicItems'|l}}</h3>
+        {{data.magicItems|md}}
+      </section>
+      {% endif %}
+
+    </div>
+  </div>
+
+  {% if notes %}
+  <h3>{{'Common.Notes'|l}}</h3>
+  {{notes|md}}
+  {% endif %}
+
+  {% if image %}
+  <div class="artwork">
+    <a href="{{image|resolvePath}}" target="_blank"><img src="{{image|resolvePath}}" alt="" /></a>
+  </div>
+  {% endif %}
+
+  {% include "footer.html" %}
+</main>
+{% endblock %}
+
+{% block scripts %}
+<script>
+(() => {
+  // Conditions tick on the card through the SDK (data-count). Ticking one changes the dice of every
+  // stat, which the template works out, so a new count renders <main> again.
+  EP.configure({ labels: false })
+  const vaesen = EP.entity
+  vaesen.addEventListener("error", (event) => {
+    console.warn("vaesen changes refused:", event.detail.errors.map((error) => error.message).join("; "))
+  })
+  let marked = {{data.conditionTrack.current|default: 0}}
+  vaesen.subscribe(() => {
+    const count = vaesen.get("data.conditionTrack.current") ?? 0
+    if (count !== marked) {
+      marked = count
+      EP.refresh("main")
+    }
+  })
+  EP.bind(document, vaesen, { refresh: "main" })
+})()
+</script>
+{% endblock %}

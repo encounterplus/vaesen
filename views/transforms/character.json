@@ -1,0 +1,28 @@
+{
+  "attributes": [
+    // dice for each skill: its attribute plus the skill (Conditions and gear come on top, at the table)
+    {
+      "data.pools.agility": "#{{data.attributes.physique|default: 0}} + {{data.skills.agility|default: 0}}",
+      "data.pools.closeCombat": "#{{data.attributes.physique|default: 0}} + {{data.skills.closeCombat|default: 0}}",
+      "data.pools.force": "#{{data.attributes.physique|default: 0}} + {{data.skills.force|default: 0}}",
+      "data.pools.medicine": "#{{data.attributes.precision|default: 0}} + {{data.skills.medicine|default: 0}}",
+      "data.pools.rangedCombat": "#{{data.attributes.precision|default: 0}} + {{data.skills.rangedCombat|default: 0}}",
+      "data.pools.stealth": "#{{data.attributes.precision|default: 0}} + {{data.skills.stealth|default: 0}}",
+      "data.pools.investigation": "#{{data.attributes.logic|default: 0}} + {{data.skills.investigation|default: 0}}",
+      "data.pools.learning": "#{{data.attributes.logic|default: 0}} + {{data.skills.learning|default: 0}}",
+      "data.pools.vigilance": "#{{data.attributes.logic|default: 0}} + {{data.skills.vigilance|default: 0}}",
+      "data.pools.inspiration": "#{{data.attributes.empathy|default: 0}} + {{data.skills.inspiration|default: 0}}",
+      "data.pools.manipulation": "#{{data.attributes.empathy|default: 0}} + {{data.skills.manipulation|default: 0}}",
+      "data.pools.observation": "#{{data.attributes.empathy|default: 0}} + {{data.skills.observation|default: 0}}"
+    },
+    // Resources 1-8: the living standard, the bargaining bonus and the Capital it gives (Preparatory Gear table)
+    {
+      "data.livingStandard": "{% if data.resources %}{{data.resources|map: 'LivingStandard'}}{% endif %}",
+      "data.resourcesBonus": "#{% if data.resources %}{{data.resources|valueMap: 'ResourcesBonus'}}{% else %}0{% endif %}",
+      "data.capital": "#{% if data.resources %}{{data.resources|valueMap: 'ResourcesCapital'}}{% else %}0{% endif %}"
+    },
+    {
+      "data.capitalLeft": "#{{data.capital}} - {{data.capitalSpent|default: 0}}"
+    }
+  ]
+}

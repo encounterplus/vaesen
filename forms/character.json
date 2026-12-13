@@ -1,0 +1,486 @@
+{
+  "tabs": [
+    {
+      "title": "Character.TabCharacter",
+      "icon": "person",
+      "sections": [
+        {
+          "type": "group",
+          "fields": [
+            {
+              "title": "Entity.Archetype",
+              "type": "picker",
+              "attribute": "data.archetype",
+              "attributeType": "Archetype"
+            },
+            {
+              "title": "Common.Age",
+              "type": "picker",
+              "attribute": "data.age",
+              "attributeType": "Age"
+            }
+          ]
+        },
+        {
+          "type": "group",
+          "fields": [
+            {
+              "type": "textArea",
+              "attribute": "data.motivation",
+              "custom": {
+                "lines": 2
+              }
+            }
+          ],
+          "title": "Character.Motivation"
+        },
+        {
+          "type": "group",
+          "fields": [
+            {
+              "type": "textArea",
+              "attribute": "data.trauma",
+              "custom": {
+                "lines": 2
+              }
+            }
+          ],
+          "title": "Character.Trauma"
+        },
+        {
+          "type": "group",
+          "fields": [
+            {
+              "type": "textArea",
+              "attribute": "data.darkSecret",
+              "custom": {
+                "lines": 2
+              }
+            }
+          ],
+          "title": "Character.DarkSecret"
+        },
+        {
+          "title": "Character.Relationships",
+          "type": "list",
+          "attribute": "data.relationships",
+          "custom": {
+            "itemDetail": "{{text}}"
+          },
+          "form": {
+            "title": "Character.Relationship",
+            "partial": "relationship"
+          }
+        },
+        {
+          "type": "group",
+          "fields": [
+            {
+              "attribute": "data.memento",
+              "title": "Character.Memento"
+            },
+            {
+              "attribute": "data.advantage",
+              "title": "Character.Advantage"
+            },
+            {
+              "title": "Character.AdvantageUsed",
+              "type": "toggle",
+              "attribute": "data.advantageUsed"
+            }
+          ]
+        },
+        {
+          "type": "group",
+          "fields": [
+            {
+              "title": "Common.Resources",
+              "type": "number",
+              "attribute": "data.resources"
+            },
+            {
+              "title": "Character.CapitalSpent",
+              "type": "number",
+              "attribute": "data.capitalSpent"
+            },
+            {
+              "title": "Character.Experience",
+              "type": "number",
+              "attribute": "data.experience"
+            }
+          ]
+        },
+        {
+          "type": "group",
+          "fields": [
+            {
+              "type": "textArea",
+              "attribute": "data.description",
+              "custom": {
+                "lines": 4
+              }
+            }
+          ],
+          "title": "Common.Description"
+        }
+      ]
+    },
+    {
+      "title": "Character.TabAttributes",
+      "icon": "dice",
+      "sections": [
+        {
+          "type": "group",
+          "fields": [
+            {
+              "title": "Attribute.Physique",
+              "type": "number",
+              "attribute": "data.attributes.physique"
+            },
+            {
+              "title": "Attribute.Precision",
+              "type": "number",
+              "attribute": "data.attributes.precision"
+            },
+            {
+              "title": "Attribute.Logic",
+              "type": "number",
+              "attribute": "data.attributes.logic"
+            },
+            {
+              "title": "Attribute.Empathy",
+              "type": "number",
+              "attribute": "data.attributes.empathy"
+            }
+          ],
+          "title": "Common.Attributes"
+        },
+        {
+          "type": "group",
+          "fields": [
+            {
+              "title": "Skill.Agility",
+              "type": "number",
+              "attribute": "data.skills.agility"
+            },
+            {
+              "title": "Skill.CloseCombat",
+              "type": "number",
+              "attribute": "data.skills.closeCombat"
+            },
+            {
+              "title": "Skill.Force",
+              "type": "number",
+              "attribute": "data.skills.force"
+            }
+          ],
+          "title": "Attribute.Physique"
+        },
+        {
+          "type": "group",
+          "fields": [
+            {
+              "title": "Skill.Medicine",
+              "type": "number",
+              "attribute": "data.skills.medicine"
+            },
+            {
+              "title": "Skill.RangedCombat",
+              "type": "number",
+              "attribute": "data.skills.rangedCombat"
+            },
+            {
+              "title": "Skill.Stealth",
+              "type": "number",
+              "attribute": "data.skills.stealth"
+            }
+          ],
+          "title": "Attribute.Precision"
+        },
+        {
+          "type": "group",
+          "fields": [
+            {
+              "title": "Skill.Investigation",
+              "type": "number",
+              "attribute": "data.skills.investigation"
+            },
+            {
+              "title": "Skill.Learning",
+              "type": "number",
+              "attribute": "data.skills.learning"
+            },
+            {
+              "title": "Skill.Vigilance",
+              "type": "number",
+              "attribute": "data.skills.vigilance"
+            }
+          ],
+          "title": "Attribute.Logic"
+        },
+        {
+          "type": "group",
+          "fields": [
+            {
+              "title": "Skill.Inspiration",
+              "type": "number",
+              "attribute": "data.skills.inspiration"
+            },
+            {
+              "title": "Skill.Manipulation",
+              "type": "number",
+              "attribute": "data.skills.manipulation"
+            },
+            {
+              "title": "Skill.Observation",
+              "type": "number",
+              "attribute": "data.skills.observation"
+            }
+          ],
+          "title": "Attribute.Empathy"
+        },
+        {
+          "type": "group",
+          "fields": [
+            {
+              "title": "Condition.Exhausted",
+              "type": "toggle",
+              "attribute": "data.conditions.exhausted"
+            },
+            {
+              "title": "Condition.Battered",
+              "type": "toggle",
+              "attribute": "data.conditions.battered"
+            },
+            {
+              "title": "Condition.Wounded",
+              "type": "toggle",
+              "attribute": "data.conditions.wounded"
+            },
+            {
+              "title": "Condition.PhysicallyBroken",
+              "type": "toggle",
+              "attribute": "data.conditions.physicalBroken"
+            }
+          ],
+          "title": "Character.PhysicalConditions"
+        },
+        {
+          "type": "group",
+          "fields": [
+            {
+              "title": "Condition.Angry",
+              "type": "toggle",
+              "attribute": "data.conditions.angry"
+            },
+            {
+              "title": "Condition.Frightened",
+              "type": "toggle",
+              "attribute": "data.conditions.frightened"
+            },
+            {
+              "title": "Condition.Hopeless",
+              "type": "toggle",
+              "attribute": "data.conditions.hopeless"
+            },
+            {
+              "title": "Condition.MentallyBroken",
+              "type": "toggle",
+              "attribute": "data.conditions.mentalBroken"
+            }
+          ],
+          "title": "Character.MentalConditions"
+        }
+      ]
+    },
+    {
+      "title": "Character.TabTalents",
+      "icon": "star",
+      "sections": [
+        {
+          "title": "Entity.Talent.many",
+          "type": "list",
+          "attribute": "data.talents",
+          "attributeType": "Talent",
+          "custom": {
+            "map": {
+              "bonuses": "data.bonuses"
+            }
+          },
+          "form": {
+            "title": "Entity.Talent",
+            "partial": "talent-copy"
+          }
+        },
+        {
+          "title": "Character.InsightsAndAfflictions",
+          "type": "list",
+          "attribute": "data.criticalInjuries",
+          "attributeType": "CriticalInjury",
+          "custom": {
+            "map": {
+              "kind": "data.kind",
+              "roll": "data.roll",
+              "deadly": "data.deadly",
+              "timeLimit": "data.timeLimit",
+              "effect": "data.effect"
+            },
+            "itemDetail": "{{effect.type|map: 'InjuryEffect'}} {{effect.name}}"
+          },
+          "form": {
+            "title": "Entity.CriticalInjury",
+            "partial": "injury-copy"
+          }
+        },
+        {
+          "type": "group",
+          "fields": [
+            {
+              "title": "Test.Magic",
+              "type": "number",
+              "attribute": "data.magic.value"
+            }
+          ]
+        },
+        {
+          "title": "Entity.Power.many",
+          "type": "list",
+          "attribute": "data.magic.powers",
+          "attributeType": "Power",
+          "custom": {
+            "map": {
+              "category": "data.category",
+              "resist": "data.resist"
+            },
+            "itemDetail": "{{category|map: 'PowerCategory'}}"
+          },
+          "form": {
+            "title": "Entity.Power",
+            "partial": "power-copy"
+          }
+        }
+      ]
+    },
+    {
+      "title": "Character.TabGear",
+      "icon": "bag",
+      "sections": [
+        {
+          "title": "Common.Weapons",
+          "type": "list",
+          "attribute": "data.weapons",
+          "attributeType": "Weapon",
+          "custom": {
+            "map": {
+              "category": "data.category",
+              "damage": "data.damage",
+              "range": "data.range",
+              "bonus": "data.bonus",
+              "skills": "data.skills"
+            },
+            "itemDetail": "{{'Common.Damage'|l}} {{damage|default: '-'}} · {{bonus|signed}}"
+          },
+          "form": {
+            "title": "Entity.Weapon",
+            "partial": "weapon-copy"
+          }
+        },
+        {
+          "type": "group",
+          "fields": [
+            {
+              "title": "Entity.Armor",
+              "type": "form",
+              "attribute": "data.armor",
+              "attributeType": "Armor",
+              "text": "{{data.armor.name}}{% if data.armor.protection %} ({{'Common.Protection'|l}} {{data.armor.protection}}){% endif %}",
+              "custom": {
+                "map": {
+                  "protection": "data.protection",
+                  "agilityPenalty": "data.agilityPenalty"
+                }
+              },
+              "form": {
+                "title": "Entity.Armor",
+                "sections": [
+                  {
+                    "type": "group",
+                    "fields": [
+                      {
+                        "attribute": "name",
+                        "placeholder": "Common.Name"
+                      }
+                    ]
+                  },
+                  {
+                    "type": "group",
+                    "fields": [
+                      {
+                        "title": "Common.Protection",
+                        "type": "number",
+                        "attribute": "protection"
+                      },
+                      {
+                        "title": "Armor.AgilityPenalty",
+                        "type": "number",
+                        "attribute": "agilityPenalty"
+                      }
+                    ]
+                  },
+                  {
+                    "type": "group",
+                    "fields": [
+                      {
+                        "title": "Common.Reference",
+                        "type": "reference",
+                        "attribute": "reference",
+                        "attributeType": "Armor"
+                      }
+                    ]
+                  }
+                ]
+              }
+            }
+          ],
+          "title": "Entity.Armor"
+        },
+        {
+          "title": "Character.PersonalGear",
+          "type": "list",
+          "attribute": "data.personalGear",
+          "attributeType": "Item",
+          "custom": {
+            "map": {
+              "bonus": "data.bonus",
+              "skills": "data.skills",
+              "effect": "data.effect"
+            },
+            "itemDetail": "{{bonus|signed}} {{effect}}"
+          },
+          "form": {
+            "title": "Entity.Item",
+            "partial": "item-copy"
+          }
+        },
+        {
+          "title": "Character.TemporaryGear",
+          "type": "list",
+          "attribute": "data.temporaryGear",
+          "attributeType": "Item",
+          "custom": {
+            "map": {
+              "bonus": "data.bonus",
+              "skills": "data.skills",
+              "effect": "data.effect"
+            },
+            "itemDetail": "{{bonus|signed}} {{effect}}"
+          },
+          "form": {
+            "title": "Entity.Item",
+            "partial": "item-copy"
+          }
+        }
+      ]
+    }
+  ]
+}

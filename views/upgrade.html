@@ -1,0 +1,41 @@
+{% extends "base.html" %}
+{% block content %}
+<main id="upgrade" class="container-fluid">
+
+  <h1 class="title">{{name}}</h1>
+  <p class="subtitle">{{data.category|map: 'UpgradeCategory'}}</p>
+
+  {% if descr %}
+  <div class="descr">{{descr|md}}</div>
+  {% endif %}
+
+  {% if data.discovery %}
+  <section class="panel">
+    <h3>{{'Upgrade.Discovery'|l}}</h3>
+    {{data.discovery|md}}
+  </section>
+  {% endif %}
+
+  <dl class="labels">
+    <div><dt>{{'Upgrade.Prerequisite'|l}}:</dt> <dd>{{data.prerequisite|default: '-'}}</dd></div>
+    <div><dt>{{'Upgrade.DevelopmentPoints'|l}}:</dt> <dd>{{data.cost|default: '-'}}{% if data.maxRank > 1 %} ({{'Upgrade.UpToRanks'|l}} {{data.maxRank}}){% endif %}</dd></div>
+    {% if data.function %}<div><dt>{{'Upgrade.Function'|l}}:</dt> <dd>{{data.function}}</dd></div>{% endif %}
+    {% if data.asset %}<div><dt>{{'Upgrade.Asset'|l}}:</dt> <dd>{{data.asset}}</dd></div>{% endif %}
+    {% if data.bonuses %}<div><dt>{{'Common.Bonus'|l}}:</dt> <dd>{% set bonuses data.bonuses %}{% include "bonuses.md" %}</dd></div>{% endif %}
+  </dl>
+  {% if data.perCharacter %}<p><small>{{'Upgrade.PerCharacter'|l}}</small></p>{% endif %}
+
+  {% if notes %}
+  <h3>{{'Common.Notes'|l}}</h3>
+  {{notes|md}}
+  {% endif %}
+
+  {% if image %}
+  <div class="artwork">
+    <a href="{{image|resolvePath}}" target="_blank"><img src="{{image|resolvePath}}" alt="" /></a>
+  </div>
+  {% endif %}
+
+  {% include "footer.html" %}
+</main>
+{% endblock %}

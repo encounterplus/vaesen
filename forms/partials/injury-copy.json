@@ -1,0 +1,90 @@
+{
+  "sections": [
+    {
+      "type": "group",
+      "fields": [
+        {
+          "attribute": "name",
+          "placeholder": "Common.Name"
+        }
+      ]
+    },
+    {
+      "type": "group",
+      "fields": [
+        {
+          "title": "Injury.Healed",
+          "type": "toggle",
+          "attribute": "healed"
+        },
+        {
+          "title": "Injury.Permanent",
+          "type": "toggle",
+          "attribute": "permanent"
+        }
+      ]
+    },
+    {
+      "type": "group",
+      "fields": [
+        {
+          "title": "Common.Type",
+          "type": "picker",
+          "attribute": "kind",
+          "attributeType": "InjuryKind"
+        },
+        {
+          "title": "Injury.Roll",
+          "type": "number",
+          "attribute": "roll"
+        },
+        {
+          "title": "Injury.FatalOrChronic",
+          "type": "toggle",
+          "attribute": "deadly"
+        },
+        {
+          "attribute": "timeLimit",
+          "title": "Injury.TimeLimit"
+        }
+      ]
+    },
+    {
+      "type": "group",
+      "fields": [
+        {
+          "title": "Injury.Effect",
+          "type": "picker",
+          "attribute": "effect.type",
+          "attributeType": "InjuryEffect"
+        },
+        {
+          "attribute": "effect.name",
+          "title": "Common.Name"
+        },
+        {
+          "title": "Common.Bonus",
+          "type": "form",
+          "attribute": "effect.bonus",
+          "text": "{{effect.bonus.test|map: 'Test'}} {{effect.bonus.value|signed}}",
+          "form": {
+            "title": "Common.Bonus",
+            "partial": "skill-bonus"
+          }
+        }
+      ],
+      "title": "Injury.Effect"
+    },
+    {
+      "type": "group",
+      "fields": [
+        {
+          "title": "Common.Reference",
+          "type": "reference",
+          "attribute": "reference",
+          "attributeType": "CriticalInjury"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,19 @@
+{
+  // dice for each skill: its attribute plus the skill (Conditions and gear come on top, at the table)
+  "attributes": [
+    {
+      "data.pools.agility": "#{{data.attributes.physique|default: 0}} + {{data.skills.agility|default: 0}}",
+      "data.pools.closeCombat": "#{{data.attributes.physique|default: 0}} + {{data.skills.closeCombat|default: 0}}",
+      "data.pools.force": "#{{data.attributes.physique|default: 0}} + {{data.skills.force|default: 0}}",
+      "data.pools.medicine": "#{{data.attributes.precision|default: 0}} + {{data.skills.medicine|default: 0}}",
+      "data.pools.rangedCombat": "#{{data.attributes.precision|default: 0}} + {{data.skills.rangedCombat|default: 0}}",
+      "data.pools.stealth": "#{{data.attributes.precision|default: 0}} + {{data.skills.stealth|default: 0}}",
+      "data.pools.investigation": "#{{data.attributes.logic|default: 0}} + {{data.skills.investigation|default: 0}}",
+      "data.pools.learning": "#{{data.attributes.logic|default: 0}} + {{data.skills.learning|default: 0}}",
+      "data.pools.vigilance": "#{{data.attributes.logic|default: 0}} + {{data.skills.vigilance|default: 0}}",
+      "data.pools.inspiration": "#{{data.attributes.empathy|default: 0}} + {{data.skills.inspiration|default: 0}}",
+      "data.pools.manipulation": "#{{data.attributes.empathy|default: 0}} + {{data.skills.manipulation|default: 0}}",
+      "data.pools.observation": "#{{data.attributes.empathy|default: 0}} + {{data.skills.observation|default: 0}}"
+    }
+  ]
+}

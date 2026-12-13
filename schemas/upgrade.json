@@ -1,0 +1,17 @@
+{
+  "data": {
+    "category": "UpgradeCategory",
+    "prerequisite": "string",
+    // Development Points
+    "cost": { "type": "integer", "min": 0 },
+    // ranks it can be bought in; blank is one
+    "maxRank": { "type": "integer", "min": 1 },
+    "function": "text",
+    "asset": "text",
+    // read to the players when a discovered facility is found
+    "discovery": "text",
+    // used once by each character, not once per mystery (Infirmary, Chapel, Treasure Chamber)
+    "perCharacter": "boolean",
+    "bonuses": ["SkillBonus"]
+  }
+}

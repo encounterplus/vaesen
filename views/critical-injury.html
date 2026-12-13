@@ -1,0 +1,37 @@
+{% extends "base.html" %}
+{% block content %}
+<main id="critical-injury" class="container-fluid">
+
+  <h1 class="title">{{name}}</h1>
+  <p class="subtitle">{{data.kind|map: 'InjuryKind'}} {{'Entity.CriticalInjury'|l|lowercase}}{{data.roll|prefix: ' · D66 '}}</p>
+
+  <div class="summary">
+    <span><span class="label">{% if data.kind == 'mental' %}{{'Injury.Chronic'|l}}{% else %}{{'Injury.Fatal'|l}}{% endif %}</span>{% if data.deadly %}{{'Common.Yes'|l}}{% else %}{{'Common.No'|l}}{% endif %}</span>
+    {% if data.timeLimit %}<span><span class="label">{{'Injury.TimeLimit'|l}}</span>{{data.timeLimit}}</span>{% endif %}
+  </div>
+
+  {% if data.effect.name %}
+  <section class="frame">
+    <h3>{{data.effect.type|map: 'InjuryEffect'|uppercase}}</h3>
+    <p class="centered"><strong>{{data.effect.name}}</strong>{% if data.effect.bonus.test %}, {% if data.effect.bonus.test == 'fear' %}{{'Test.Fear'|l}}{% else %}<span class="caps">{{data.effect.bonus.test|map: 'Test'}}</span>{% endif %} {{data.effect.bonus.value|default: 0|signed}}{{data.effect.bonus.note|prefix: ' '}}{% endif %}</p>
+  </section>
+  {% endif %}
+
+  {% if descr %}
+  {{descr|md}}
+  {% endif %}
+
+  {% if notes %}
+  <h3>{{'Common.Notes'|l}}</h3>
+  {{notes|md}}
+  {% endif %}
+
+  {% if image %}
+  <div class="artwork">
+    <a href="{{image|resolvePath}}" target="_blank"><img src="{{image|resolvePath}}" alt="" /></a>
+  </div>
+  {% endif %}
+
+  {% include "footer.html" %}
+</main>
+{% endblock %}

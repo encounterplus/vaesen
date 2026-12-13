@@ -1,0 +1,32 @@
+{
+  "sections": [
+    {
+      "type": "group",
+      "fields": [
+        {
+          "attribute": "name",
+          "placeholder": "Common.Name"
+        },
+        {
+          "title": "Common.Modifier",
+          "type": "number",
+          "attribute": "modifier"
+        }
+      ]
+    },
+    {
+      "type": "group",
+      "fields": [
+        {
+          "type": "textArea",
+          "attribute": "text",
+          "custom": {
+            "lines": 4
+          },
+          "placeholder": "Vaesen.ConditionBehavior"
+        }
+      ],
+      "title": "Common.Description"
+    }
+  ]
+}

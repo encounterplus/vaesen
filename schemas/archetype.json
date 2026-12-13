@@ -1,0 +1,26 @@
+{
+  "data": {
+    "keyAttribute": "Attribute",
+    "keySkill": "Skill",
+    // the three starting talents, by name
+    "talents": ["string"],
+    "resources": {
+      "properties": {
+        "min": { "type": "integer", "min": 1, "max": 8 },
+        "max": { "type": "integer", "min": 1, "max": 8 }
+      }
+    },
+    "personalGear": "text",
+    // the suggestions to choose from
+    "names": {
+      "properties": {
+        "first": ["string"],
+        "last": ["string"]
+      }
+    },
+    "motivations": ["string"],
+    "traumas": ["string"],
+    "darkSecrets": ["string"],
+    "relationships": ["string"]
+  }
+}

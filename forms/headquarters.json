@@ -1,0 +1,73 @@
+{
+  "sections": [
+    {
+      "type": "group",
+      "fields": [
+        {
+          "attribute": "data.building",
+          "title": "Headquarters.Building"
+        },
+        {
+          "attribute": "data.location",
+          "title": "Common.Location"
+        },
+        {
+          "title": "Upgrade.DevelopmentPoints",
+          "type": "number",
+          "attribute": "data.developmentPoints"
+        }
+      ]
+    },
+    {
+      "type": "group",
+      "fields": [
+        {
+          "type": "textArea",
+          "attribute": "descr"
+        }
+      ],
+      "title": "Common.Description"
+    },
+    {
+      "title": "Entity.Upgrade.many",
+      "type": "list",
+      "attribute": "data.upgrades",
+      "attributeType": "Upgrade",
+      "custom": {
+        "map": {
+          "category": "data.category",
+          "function": "data.function",
+          "asset": "data.asset"
+        },
+        "itemDetail": "{{category|map: 'UpgradeCategory'}}{% if used %} · ✓{% endif %}"
+      },
+      "form": {
+        "title": "Entity.Upgrade",
+        "partial": "upgrade-copy"
+      }
+    },
+    {
+      "type": "group",
+      "fields": [
+        {
+          "type": "textArea",
+          "attribute": "data.history",
+          "custom": {
+            "lines": 8
+          }
+        }
+      ],
+      "title": "Headquarters.History"
+    },
+    {
+      "type": "group",
+      "fields": [
+        {
+          "type": "textArea",
+          "attribute": "notes"
+        }
+      ],
+      "title": "Common.Notes"
+    }
+  ]
+}

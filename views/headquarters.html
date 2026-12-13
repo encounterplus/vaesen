@@ -1,0 +1,89 @@
+{% extends "base.html" %}
+{% block content %}
+{# The Society's headquarters as the HQ sheet has it: name, building and location, the development
+   points, the Upgrades in four groups (an Upgrade without a category goes with the facilities), and
+   the history. #}
+<main id="headquarters" class="container-fluid">
+
+  <h1 class="title">{{name}}</h1>
+  <p class="subtitle">{{data.building}}{% if data.building and data.location %} · {% endif %}{{data.location}}</p>
+
+  <p class="points">{{'Upgrade.DevelopmentPoints'|l}} <span class="value">{{data.developmentPoints|default: 0}}</span></p>
+
+  {% if descr %}
+  <div class="descr">{{descr|md}}</div>
+  {% endif %}
+
+  {# which groups have Upgrades, in one set block (a variable set inside if or for is gone after it) #}
+  {% set categories %}{% for upgrade in data.upgrades %}{{upgrade.category|default: 'facility'}} {% endfor %}{% endset %}
+  {% if 'facility' in categories %}
+  <h3 class="centered">{{'Headquarters.Facilities'|l}}</h3>
+  <div class="upgrade-grid">
+    {% for upgrade in data.upgrades %}{% if upgrade.category == 'facility' or not upgrade.category %}
+    <div class="upgrade-card{% if upgrade.used %} used{% endif %}">
+      <h4>{% include "reference-link.html" upgrade %}{% if upgrade.rank > 1 %} ({{upgrade.rank}}){% endif %}{% if upgrade.used %} · <small>{{'Upgrade.Used'|l}}</small>{% endif %}</h4>
+      {% if upgrade.function %}<p><span class="label">{{'Upgrade.Function'|l}}</span><br>{{upgrade.function}}</p>{% endif %}
+      {% if upgrade.asset %}<p><span class="label">{{'Upgrade.Asset'|l}}</span><br>{{upgrade.asset}}</p>{% endif %}
+    </div>
+    {% endif %}{% endfor %}
+  </div>
+  {% endif %}
+
+  {% if 'discoveredFacility' in categories %}
+  <h3 class="centered">{{'Headquarters.DiscoveredFacilities'|l}}</h3>
+  <div class="upgrade-grid">
+    {% for upgrade in data.upgrades %}{% if upgrade.category == 'discoveredFacility' %}
+    <div class="upgrade-card{% if upgrade.used %} used{% endif %}">
+      <h4>{% include "reference-link.html" upgrade %}{% if upgrade.rank > 1 %} ({{upgrade.rank}}){% endif %}{% if upgrade.used %} · <small>{{'Upgrade.Used'|l}}</small>{% endif %}</h4>
+      {% if upgrade.function %}<p><span class="label">{{'Upgrade.Function'|l}}</span><br>{{upgrade.function}}</p>{% endif %}
+      {% if upgrade.asset %}<p><span class="label">{{'Upgrade.Asset'|l}}</span><br>{{upgrade.asset}}</p>{% endif %}
+    </div>
+    {% endif %}{% endfor %}
+  </div>
+  {% endif %}
+
+  {% if 'contact' in categories %}
+  <h3 class="centered">{{'Headquarters.Contacts'|l}}</h3>
+  <div class="upgrade-grid">
+    {% for upgrade in data.upgrades %}{% if upgrade.category == 'contact' %}
+    <div class="upgrade-card{% if upgrade.used %} used{% endif %}">
+      <h4>{% include "reference-link.html" upgrade %}{% if upgrade.rank > 1 %} ({{upgrade.rank}}){% endif %}{% if upgrade.used %} · <small>{{'Upgrade.Used'|l}}</small>{% endif %}</h4>
+      {% if upgrade.function %}<p><span class="label">{{'Upgrade.Function'|l}}</span><br>{{upgrade.function}}</p>{% endif %}
+      {% if upgrade.asset %}<p><span class="label">{{'Upgrade.Asset'|l}}</span><br>{{upgrade.asset}}</p>{% endif %}
+    </div>
+    {% endif %}{% endfor %}
+  </div>
+  {% endif %}
+
+  {% if 'personnel' in categories %}
+  <h3 class="centered">{{'Headquarters.Personnel'|l}}</h3>
+  <div class="upgrade-grid">
+    {% for upgrade in data.upgrades %}{% if upgrade.category == 'personnel' %}
+    <div class="upgrade-card{% if upgrade.used %} used{% endif %}">
+      <h4>{% include "reference-link.html" upgrade %}{% if upgrade.rank > 1 %} ({{upgrade.rank}}){% endif %}{% if upgrade.used %} · <small>{{'Upgrade.Used'|l}}</small>{% endif %}</h4>
+      {% if upgrade.function %}<p><span class="label">{{'Upgrade.Function'|l}}</span><br>{{upgrade.function}}</p>{% endif %}
+      {% if upgrade.asset %}<p><span class="label">{{'Upgrade.Asset'|l}}</span><br>{{upgrade.asset}}</p>{% endif %}
+    </div>
+    {% endif %}{% endfor %}
+  </div>
+  {% endif %}
+
+  {% if data.history %}
+  <h3 class="centered">{{'Headquarters.History'|l}}</h3>
+  {{data.history|md}}
+  {% endif %}
+
+  {% if notes %}
+  <h3>{{'Common.Notes'|l}}</h3>
+  {{notes|md}}
+  {% endif %}
+
+  {% if image %}
+  <div class="artwork">
+    <a href="{{image|resolvePath}}" target="_blank"><img src="{{image|resolvePath}}" alt="" /></a>
+  </div>
+  {% endif %}
+
+  {% include "footer.html" %}
+</main>
+{% endblock %}

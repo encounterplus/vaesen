@@ -1,0 +1,13 @@
+{
+  "data": {
+    "category": "WeaponCategory",
+    "damage": { "type": "integer", "min": 0 },
+    "range": "Range",
+    "bonus": "integer",
+    // 1-5; blank where the table has "-"
+    "cost": { "type": "integer", "min": 0, "max": 5 },
+    // the spear uses either CLOSE COMBAT or RANGED COMBAT
+    "skills": ["Skill"],
+    "twoHanded": "boolean"
+  }
+}

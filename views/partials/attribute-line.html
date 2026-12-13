@@ -1,0 +1,5 @@
+{# the four attributes, each linked to roll it alone (a Fear test rolls Logic or Empathy) #}
+<span>{{'Attribute.Physique'|l}} {% if data.attributes.physique %}{% set dice data.attributes.physique %}{% set text data.attributes.physique %}{% set label %}{{name}}: {{'Attribute.Physique'|l}}{% endset %}{% include "pool.html" %}{% else %}-{% endif %}</span>
+<span>{{'Attribute.Precision'|l}} {% if data.attributes.precision %}{% set dice data.attributes.precision %}{% set text data.attributes.precision %}{% set label %}{{name}}: {{'Attribute.Precision'|l}}{% endset %}{% include "pool.html" %}{% else %}-{% endif %}</span>
+<span>{{'Attribute.Logic'|l}} {% if data.attributes.logic %}{% set dice data.attributes.logic %}{% set text data.attributes.logic %}{% set label %}{{name}}: {{'Attribute.Logic'|l}}{% endset %}{% include "pool.html" %}{% else %}-{% endif %}</span>
+<span>{{'Attribute.Empathy'|l}} {% if data.attributes.empathy %}{% set dice data.attributes.empathy %}{% set text data.attributes.empathy %}{% set label %}{{name}}: {{'Attribute.Empathy'|l}}{% endset %}{% include "pool.html" %}{% else %}-{% endif %}</span>

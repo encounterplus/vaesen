@@ -1,0 +1,39 @@
+{
+  "title": "Settings",
+  "sections": [
+    {
+      "type": "group",
+      "fields": [
+        {
+          "type": "picker",
+          "title": "Common.Language",
+          "placeholder": "Common.Default",
+          "attribute": "language",
+          "attributeType": "SystemLanguage"
+        }
+      ],
+      "title": "Locale"
+    },
+    {
+      "type": "group",
+      "fields": [
+        {
+          "type": "picker",
+          "title": "Auto-Draw Initiative",
+          "placeholder": "None",
+          "defaultValue": "hostileAndNeutral",
+          "attribute": "combat.initiative.autoRoll",
+          "attributeType": "InitiativeRollType"
+        },
+        {
+          "type": "picker",
+          "title": "Group Initiative By",
+          "placeholder": "None",
+          "attribute": "combat.initiative.group",
+          "attributeType": "InitiativeGroupType"
+        }
+      ],
+      "title": "Combat Tracker"
+    }
+  ]
+}

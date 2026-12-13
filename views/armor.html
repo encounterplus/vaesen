@@ -1,0 +1,30 @@
+{% extends "base.html" %}
+{% block content %}
+<main id="armor" class="container-fluid">
+
+  <h1 class="title">{{name}}</h1>
+
+  <div class="summary">
+    <span><span class="label">{{'Common.Protection'|l}}</span>{% if data.protection %}{% set dice data.protection %}{% set text data.protection %}{% set label %}{{name}}: {{'Common.Protection'|l}}{% endset %}{% include "pool.html" %}{% else %}-{% endif %}</span>
+    <span><span class="label">{{'Skill.Agility'|l}}</span>{% if data.agilityPenalty %}-{{data.agilityPenalty}}{% else %}-{% endif %}</span>
+    <span><span class="label">{{'Common.Cost'|l}}</span>{{data.cost|default: '-'}}</span>
+  </div>
+
+  {% if descr %}
+  {{descr|md}}
+  {% endif %}
+
+  {% if notes %}
+  <h3>{{'Common.Notes'|l}}</h3>
+  {{notes|md}}
+  {% endif %}
+
+  {% if image %}
+  <div class="artwork">
+    <a href="{{image|resolvePath}}" target="_blank"><img src="{{image|resolvePath}}" alt="" /></a>
+  </div>
+  {% endif %}
+
+  {% include "footer.html" %}
+</main>
+{% endblock %}

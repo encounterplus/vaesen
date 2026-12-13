@@ -1,0 +1,107 @@
+{
+  "sections": [
+    {
+      "title": "Common.Category",
+      "type": "picker",
+      "attribute": "data.category",
+      "attributeType": "UpgradeCategory"
+    },
+    {
+      "type": "group",
+      "fields": [
+        {
+          "attribute": "data.prerequisite",
+          "title": "Upgrade.Prerequisite"
+        },
+        {
+          "title": "Upgrade.DevelopmentPoints",
+          "type": "number",
+          "attribute": "data.cost"
+        },
+        {
+          "title": "Upgrade.MaxRank",
+          "type": "number",
+          "attribute": "data.maxRank",
+          "placeholder": "1"
+        },
+        {
+          "title": "Upgrade.PerCharacterToggle",
+          "type": "toggle",
+          "attribute": "data.perCharacter"
+        }
+      ]
+    },
+    {
+      "type": "group",
+      "fields": [
+        {
+          "type": "textArea",
+          "attribute": "descr"
+        }
+      ],
+      "title": "Common.Description"
+    },
+    {
+      "type": "group",
+      "fields": [
+        {
+          "type": "textArea",
+          "attribute": "data.function",
+          "custom": {
+            "lines": 4
+          }
+        }
+      ],
+      "title": "Upgrade.Function"
+    },
+    {
+      "type": "group",
+      "fields": [
+        {
+          "type": "textArea",
+          "attribute": "data.asset",
+          "custom": {
+            "lines": 4
+          }
+        }
+      ],
+      "title": "Upgrade.Asset"
+    },
+    {
+      "type": "group",
+      "fields": [
+        {
+          "type": "textArea",
+          "attribute": "data.discovery",
+          "custom": {
+            "lines": 4
+          }
+        }
+      ],
+      "title": "Upgrade.Discovery",
+      "visibleIf": "data.category == 'discoveredFacility'"
+    },
+    {
+      "title": "Common.Bonuses",
+      "type": "list",
+      "attribute": "data.bonuses",
+      "custom": {
+        "itemDetail": "{{test|map: 'Test'}} {{value|default: 0|signed}} {{note}}"
+      },
+      "form": {
+        "title": "Common.Bonus",
+        "partial": "skill-bonus"
+      }
+    },
+    {
+      "type": "group",
+      "fields": [
+        {
+          "type": "textArea",
+          "attribute": "notes"
+        }
+      ],
+      "title": "Common.Notes"
+    }
+  ]
+}

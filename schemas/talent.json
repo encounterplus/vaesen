@@ -1,0 +1,7 @@
+{
+  "data": {
+    // the archetype whose talent it is, by name; blank for a general talent
+    "archetype": "string",
+    "bonuses": ["SkillBonus"]
+  }
+}

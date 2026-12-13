@@ -1,0 +1,105 @@
+[
+  {
+    "name": "Character",
+    "label": "character",
+    "collection": {
+      "label": "characters"
+    },
+    "loadable": true,
+    "standalone": true,
+  },
+  {
+    "name": "Vaesen",
+    "label": "vaesen",
+    "collection": {
+      "label": "vaesen"
+    },
+    "loadable": true,
+  },
+  {
+    "name": "NPC",
+    "label": "npc",
+    "collection": {
+      "label": "npcs"
+    },
+    "loadable": true,
+  },
+  {
+    "name": "Headquarters",
+    "label": "headquarters",
+    "collection": {
+      "label": "headquarters"
+    },
+  },
+  {
+    "name": "Archetype",
+    "label": "archetype",
+    "collection": {
+      "label": "archetypes"
+    },
+  },
+  {
+    "name": "Talent",
+    "label": "talent",
+    "collection": {
+      "label": "talents"
+    },
+  },
+  {
+    "name": "Power",
+    "label": "power",
+    "collection": {
+      "label": "powers"
+    },
+  },
+  {
+    "name": "Weapon",
+    "label": "weapon",
+    "collection": {
+      "label": "weapons"
+    },
+  },
+  {
+    "name": "Armor",
+    "label": "armor",
+    "collection": {
+      "label": "armor"
+    },
+  },
+  {
+    "name": "Item",
+    "label": "item",
+    "collection": {
+      "label": "items"
+    },
+  },
+  {
+    "name": "CriticalInjury",
+    "label": "critical-injury",
+    "collection": {
+      "label": "critical-injuries"
+    },
+  },
+  {
+    "name": "Upgrade",
+    "label": "upgrade",
+    "collection": {
+      "label": "upgrades"
+    },
+  },
+  {
+    "name": "Rule",
+    "label": "rule",
+    "collection": {
+      "label": "rules"
+    },
+    "dynamic": true,
+  },
+  {
+    "name": "Table",
+    "label": "table",
+    "collection": {
+      "label": "tables"
+    },
+  },
+]

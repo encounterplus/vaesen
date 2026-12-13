@@ -1,0 +1,1 @@
+{% for bonus in bonuses %}{% if bonus.test == 'fear' %}{{'Test.Fear'|l}}{% elif bonus.test == 'magic' %}{{'Test.Magic'|l}}{% else %}<span class="caps">{{bonus.test|map: 'Test'}}</span>{% endif %} {{bonus.value|default: 0|signed}}{{bonus.note|prefix: ' '}}{% if not forloop.last %}; {% endif %}{% endfor %}

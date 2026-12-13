@@ -1,0 +1,228 @@
+{
+  "Vaesen": {
+    "params": [
+      {
+        "attribute": "data.category",
+        "title": "Common.Category",
+        "attributeType": "VaesenCategory"
+      },
+      {
+        "attribute": "source",
+        "title": "Common.Source",
+        "dynamic": true
+      }
+    ],
+    "group": [
+      {
+        "attribute": "data.category",
+        "title": "Common.Category",
+        "attributeType": "VaesenCategory"
+      }
+    ],
+    "sort": [
+      {
+        "attribute": "name",
+        "title": "Common.Name"
+      }
+    ]
+  },
+  "NPC": {
+    "params": [
+      {
+        "attribute": "data.kind",
+        "title": "Npc.Kind",
+        "attributeType": "NpcKind"
+      },
+      {
+        "attribute": "source",
+        "title": "Common.Source",
+        "dynamic": true
+      }
+    ],
+    "group": [
+      {
+        "attribute": "data.kind",
+        "title": "Npc.Kind",
+        "attributeType": "NpcKind"
+      }
+    ],
+    "sort": [
+      {
+        "attribute": "name",
+        "title": "Common.Name"
+      }
+    ]
+  },
+  "Talent": {
+    "params": [
+      {
+        "attribute": "source",
+        "title": "Common.Source",
+        "dynamic": true
+      }
+    ],
+    "group": [
+      {
+        "attribute": "data.archetype",
+        "title": "Entity.Archetype"
+      }
+    ],
+    "sort": [
+      {
+        "attribute": "name",
+        "title": "Common.Name"
+      }
+    ]
+  },
+  "Power": {
+    "params": [
+      {
+        "attribute": "data.category",
+        "title": "Common.Category",
+        "attributeType": "PowerCategory"
+      },
+      {
+        "attribute": "source",
+        "title": "Common.Source",
+        "dynamic": true
+      }
+    ],
+    "group": [
+      {
+        "attribute": "data.category",
+        "title": "Common.Category",
+        "attributeType": "PowerCategory"
+      }
+    ],
+    "sort": [
+      {
+        "attribute": "name",
+        "title": "Common.Name"
+      }
+    ]
+  },
+  "Weapon": {
+    "params": [
+      {
+        "attribute": "data.category",
+        "title": "Common.Category",
+        "attributeType": "WeaponCategory"
+      },
+      {
+        "attribute": "source",
+        "title": "Common.Source",
+        "dynamic": true
+      }
+    ],
+    "group": [
+      {
+        "attribute": "data.category",
+        "title": "Common.Category",
+        "attributeType": "WeaponCategory"
+      }
+    ],
+    "sort": [
+      {
+        "attribute": "name",
+        "title": "Common.Name"
+      },
+      {
+        "attribute": "data.cost",
+        "title": "Common.Cost"
+      }
+    ]
+  },
+  "Item": {
+    "params": [
+      {
+        "attribute": "data.category",
+        "title": "Common.Category",
+        "attributeType": "ItemCategory"
+      },
+      {
+        "attribute": "source",
+        "title": "Common.Source",
+        "dynamic": true
+      }
+    ],
+    "group": [
+      {
+        "attribute": "data.category",
+        "title": "Common.Category",
+        "attributeType": "ItemCategory"
+      }
+    ],
+    "sort": [
+      {
+        "attribute": "name",
+        "title": "Common.Name"
+      },
+      {
+        "attribute": "data.cost",
+        "title": "Common.Cost"
+      }
+    ]
+  },
+  "CriticalInjury": {
+    "params": [
+      {
+        "attribute": "data.kind",
+        "title": "Common.Type",
+        "attributeType": "InjuryKind"
+      },
+      {
+        "attribute": "source",
+        "title": "Common.Source",
+        "dynamic": true
+      }
+    ],
+    "group": [
+      {
+        "attribute": "data.kind",
+        "title": "Common.Type",
+        "attributeType": "InjuryKind"
+      }
+    ],
+    "sort": [
+      {
+        "attribute": "name",
+        "title": "Common.Name"
+      },
+      {
+        "attribute": "data.roll",
+        "title": "Injury.Roll"
+      }
+    ]
+  },
+  "Upgrade": {
+    "params": [
+      {
+        "attribute": "data.category",
+        "title": "Common.Category",
+        "attributeType": "UpgradeCategory"
+      },
+      {
+        "attribute": "source",
+        "title": "Common.Source",
+        "dynamic": true
+      }
+    ],
+    "group": [
+      {
+        "attribute": "data.category",
+        "title": "Common.Category",
+        "attributeType": "UpgradeCategory"
+      }
+    ],
+    "sort": [
+      {
+        "attribute": "name",
+        "title": "Common.Name"
+      },
+      {
+        "attribute": "data.cost",
+        "title": "Upgrade.DevelopmentPoints"
+      }
+    ]
+  }
+}

@@ -1,0 +1,43 @@
+{% extends "base.html" %}
+{% block content %}
+<main id="item" class="container-fluid">
+
+  <h1 class="title">{{name}}</h1>
+  <p class="subtitle">{{data.category|default: 'gear'|map: 'ItemCategory'}}</p>
+
+  <div class="summary">
+    {% if data.category != 'magicItem' and data.category != 'itemOfPower' %}
+    <span><span class="label">{{'Common.Bonus'|l}}</span>{% if data.bonus > 0 or data.bonus < 0 %}{{data.bonus|signed}}{% else %}-{% endif %}</span>
+    <span><span class="label">{{'Common.Cost'|l}}</span>{{data.cost|default: '-'}}</span>
+    {% endif %}
+    {% if data.skills %}<span><span class="label">{{'Common.Skill'|l}}</span><span class="caps">{{data.skills|map: 'Skill', ' / '}}</span></span>{% endif %}
+    {% if data.doses %}<span><span class="label">{{'Item.Doses'|l}}</span>{{data.doses}}</span>{% endif %}
+    {% if data.toxicity %}<span><span class="label">{{'Item.Toxicity'|l}}</span>{{data.toxicity}}</span>{% endif %}
+  </div>
+
+  {% if data.effect %}
+  <p><strong>{{'Common.Effect'|l}}:</strong> {{data.effect}}</p>
+  {% endif %}
+
+  {% if data.risk %}
+  <p><strong>{{'Item.Risk'|l}}:</strong> {{data.risk}}</p>
+  {% endif %}
+
+  {% if descr %}
+  {{descr|md}}
+  {% endif %}
+
+  {% if notes %}
+  <h3>{{'Common.Notes'|l}}</h3>
+  {{notes|md}}
+  {% endif %}
+
+  {% if image %}
+  <div class="artwork">
+    <a href="{{image|resolvePath}}" target="_blank"><img src="{{image|resolvePath}}" alt="" /></a>
+  </div>
+  {% endif %}
+
+  {% include "footer.html" %}
+</main>
+{% endblock %}

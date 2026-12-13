@@ -1,0 +1,66 @@
+{
+  "sections": [
+    {
+      "type": "group",
+      "fields": [
+        {
+          "attribute": "name",
+          "placeholder": "Common.Name"
+        }
+      ]
+    },
+    {
+      "type": "group",
+      "fields": [
+        {
+          "title": "Common.Category",
+          "type": "picker",
+          "attribute": "category",
+          "attributeType": "WeaponCategory"
+        },
+        {
+          "title": "Common.Damage",
+          "type": "number",
+          "attribute": "damage"
+        },
+        {
+          "type": "hStack",
+          "fields": [
+            {
+              "title": "Common.RangeFrom",
+              "type": "number",
+              "attribute": "range.min"
+            },
+            {
+              "title": "Common.RangeTo",
+              "type": "number",
+              "attribute": "range.max"
+            }
+          ]
+        },
+        {
+          "title": "Common.Bonus",
+          "type": "number",
+          "attribute": "bonus"
+        },
+        {
+          "title": "Common.Skills",
+          "type": "multiPicker",
+          "attribute": "skills",
+          "attributeType": "Skill"
+        }
+      ]
+    },
+    {
+      "type": "group",
+      "fields": [
+        {
+          "title": "Common.Reference",
+          "type": "reference",
+          "attribute": "reference",
+          "attributeType": "Weapon"
+        }
+      ]
+    }
+  ]
+}

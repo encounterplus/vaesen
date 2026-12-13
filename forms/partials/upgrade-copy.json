@@ -1,0 +1,71 @@
+{
+  "sections": [
+    {
+      "type": "group",
+      "fields": [
+        {
+          "attribute": "name",
+          "placeholder": "Common.Name"
+        }
+      ]
+    },
+    {
+      "type": "group",
+      "fields": [
+        {
+          "title": "Common.Category",
+          "type": "picker",
+          "attribute": "category",
+          "attributeType": "UpgradeCategory"
+        },
+        {
+          "title": "Upgrade.Rank",
+          "type": "number",
+          "attribute": "rank"
+        },
+        {
+          "title": "Upgrade.UsedThisMystery",
+          "type": "toggle",
+          "attribute": "used"
+        }
+      ]
+    },
+    {
+      "type": "group",
+      "fields": [
+        {
+          "type": "textArea",
+          "attribute": "function",
+          "custom": {
+            "lines": 3
+          }
+        }
+      ],
+      "title": "Upgrade.Function"
+    },
+    {
+      "type": "group",
+      "fields": [
+        {
+          "type": "textArea",
+          "attribute": "asset",
+          "custom": {
+            "lines": 3
+          }
+        }
+      ],
+      "title": "Upgrade.Asset"
+    },
+    {
+      "type": "group",
+      "fields": [
+        {
+          "title": "Common.Reference",
+          "type": "reference",
+          "attribute": "reference",
+          "attributeType": "Upgrade"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,84 @@
+{
+  "tintColor": "#5a3a2c",
+  "primaryColor": "#2e231e",
+  "textColor": "#2e231e",
+  "dividerColor": "#2e231e",
+  "bgColor": "#fefdf3",
+  "tableStyles": {
+    "default": {
+      "rowStyle": "odd",
+      "head": {
+        "font": "Poppins Bold",
+        "case": "uppercase",
+        "size": 13,
+        "color": "#2e231e",
+        "bgColor": "#ebe5d9"
+      }
+    },
+  },
+  "textStyles": {
+    "body": {
+      "font": "Libre Baskerville",
+      "size": 14
+    },
+    "title": {
+      "font": "Berolina",
+      "case": "uppercase",
+      "size": 30,
+    },
+    "subtitle": {
+      "font": "Poppins SemiBold",
+      "case": "uppercase",
+      "size": 12
+    },
+    "stats-title": {
+      "font": "Berolina",
+      "case": "uppercase",
+      "size": 30,
+    },
+    "stats-subtitle": {
+      "font": "Poppins SemiBold",
+      "case": "uppercase",
+      "size": 12
+    },
+    "stats-section": {
+      "font": "Poppins Bold",
+      "case": "uppercase",
+      "size": 15,
+    },
+    "stats-feature": {
+      "font": "Poppins",
+      "size": 14,
+      "paragraphHeadIndent": 11
+    },
+    "heading1": {
+      "font": "Berolina",
+      "case": "uppercase",
+      "size": 28
+    },
+    "heading2": {
+      "font": "Libre Baskerville Bold",
+      "case": "uppercase",
+      "size": 18,
+    },
+    "heading3": {
+      "font": "Libre Baskerville Bold",
+      "case": "uppercase",
+      "size": 16
+    },
+    "heading4": {
+      "font": "Poppins Bold",
+      "case": "uppercase",
+      "size": 15
+    },
+    "heading5": {
+      "font": "Poppins Bold",
+      "case": "uppercase",
+      "size": 14
+    },
+    "heading6": {
+      "font": "Poppins Bold",
+      "size": 13
+    }
+  }
+}

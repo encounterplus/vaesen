@@ -1,0 +1,41 @@
+{
+  "sections": [
+    {
+      "type": "group",
+      "fields": [
+        {
+          "attribute": "name",
+          "placeholder": "Common.Name"
+        }
+      ]
+    },
+    {
+      "type": "group",
+      "fields": [
+        {
+          "title": "Common.Category",
+          "type": "picker",
+          "attribute": "category",
+          "attributeType": "PowerCategory"
+        },
+        {
+          "title": "Power.ResistedWith",
+          "type": "picker",
+          "attribute": "resist",
+          "attributeType": "Test"
+        }
+      ]
+    },
+    {
+      "type": "group",
+      "fields": [
+        {
+          "title": "Common.Reference",
+          "type": "reference",
+          "attribute": "reference",
+          "attributeType": "Power"
+        }
+      ]
+    }
+  ]
+}

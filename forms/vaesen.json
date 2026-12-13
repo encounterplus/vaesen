@@ -1,0 +1,212 @@
+{
+  "sections": [
+    {
+      "title": "Common.Category",
+      "type": "picker",
+      "attribute": "data.category",
+      "attributeType": "VaesenCategory"
+    },
+    {
+      "type": "group",
+      "fields": [
+        {
+          "type": "textArea",
+          "attribute": "data.diary",
+          "custom": {
+            "lines": 6
+          }
+        },
+        {
+          "attribute": "data.diaryCredit",
+          "placeholder": "Vaesen.DiaryCredit"
+        }
+      ],
+      "title": "Vaesen.Diary"
+    },
+    {
+      "type": "group",
+      "fields": [
+        {
+          "type": "textArea",
+          "attribute": "descr"
+        }
+      ],
+      "title": "Common.Description"
+    },
+    {
+      "type": "group",
+      "fields": [
+        {
+          "title": "VaesenStat.Might",
+          "type": "number",
+          "attribute": "data.stats.might"
+        },
+        {
+          "title": "VaesenStat.BodyControl",
+          "type": "number",
+          "attribute": "data.stats.bodyControl"
+        },
+        {
+          "title": "VaesenStat.Magic",
+          "type": "number",
+          "attribute": "data.stats.magic"
+        },
+        {
+          "title": "VaesenStat.Manipulation",
+          "type": "number",
+          "attribute": "data.stats.manipulation"
+        },
+        {
+          "title": "Vaesen.FearInitial",
+          "type": "number",
+          "attribute": "data.fear.initial"
+        },
+        {
+          "title": "Vaesen.FearSubsequent",
+          "type": "number",
+          "attribute": "data.fear.subsequent"
+        },
+        {
+          "title": "Common.Protection",
+          "type": "number",
+          "attribute": "data.protection"
+        }
+      ],
+      "title": "Vaesen.Characteristics"
+    },
+    {
+      "type": "group",
+      "fields": [
+        {
+          "title": "Vaesen.InitiativeCards",
+          "type": "number",
+          "attribute": "data.initiative.cards",
+          "placeholder": "1"
+        },
+        {
+          "title": "Vaesen.KeepBestCard",
+          "type": "toggle",
+          "attribute": "data.initiative.keepBest"
+        },
+        {
+          "attribute": "data.actions",
+          "title": "Vaesen.Actions",
+          "placeholder": "Vaesen.ActionsPlaceholder"
+        }
+      ],
+      "title": "Common.Initiative"
+    },
+    {
+      "title": "Vaesen.MagicalPowers",
+      "type": "list",
+      "attribute": "data.powers",
+      "form": {
+        "title": "Vaesen.MagicalPower",
+        "partial": "feature"
+      }
+    },
+    {
+      "title": "Vaesen.Combat",
+      "type": "list",
+      "attribute": "data.attacks",
+      "custom": {
+        "itemDetail": "{{'Common.Damage'|l}} {{damage|default: '-'}} · {{'Common.Range'|l}} {% include 'range.md' range %}"
+      },
+      "form": {
+        "title": "Common.Attack",
+        "partial": "attack"
+      }
+    },
+    {
+      "title": "Common.Conditions",
+      "type": "list",
+      "attribute": "data.conditions",
+      "custom": {
+        "itemDetail": "{{modifier|signed}}"
+      },
+      "form": {
+        "title": "Common.Condition",
+        "partial": "vaesen-condition"
+      }
+    },
+    {
+      "type": "group",
+      "fields": [
+        {
+          "title": "Vaesen.ConditionCount",
+          "type": "number",
+          "attribute": "data.conditionTrack.maximum"
+        },
+        {
+          "title": "Vaesen.ConditionsMarked",
+          "type": "number",
+          "attribute": "data.conditionTrack.current"
+        }
+      ],
+      "title": "Vaesen.ConditionTrack"
+    },
+    {
+      "type": "group",
+      "fields": [
+        {
+          "type": "textArea",
+          "attribute": "data.secret",
+          "custom": {
+            "lines": 6
+          }
+        }
+      ],
+      "title": "Vaesen.Secret"
+    },
+    {
+      "type": "group",
+      "fields": [
+        {
+          "type": "textArea",
+          "attribute": "data.ritual",
+          "custom": {
+            "lines": 6
+          }
+        }
+      ],
+      "title": "Vaesen.Ritual"
+    },
+    {
+      "type": "group",
+      "fields": [
+        {
+          "type": "textArea",
+          "attribute": "data.conflicts",
+          "custom": {
+            "lines": 6
+          },
+          "placeholder": "Vaesen.ConflictsPlaceholder"
+        }
+      ],
+      "title": "Vaesen.ExamplesOfConflicts"
+    },
+    {
+      "type": "group",
+      "fields": [
+        {
+          "type": "textArea",
+          "attribute": "data.magicItems",
+          "custom": {
+            "lines": 4
+          }
+        }
+      ],
+      "title": "Vaesen.MagicItems"
+    },
+    {
+      "type": "group",
+      "fields": [
+        {
+          "type": "textArea",
+          "attribute": "notes"
+        }
+      ],
+      "title": "Common.Notes"
+    }
+  ]
+}

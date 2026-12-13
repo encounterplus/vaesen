@@ -1,0 +1,44 @@
+{
+  "sections": [
+    {
+      "type": "group",
+      "fields": [
+        {
+          "title": "Common.Protection",
+          "type": "number",
+          "attribute": "data.protection"
+        },
+        {
+          "title": "Armor.AgilityPenalty",
+          "type": "number",
+          "attribute": "data.agilityPenalty"
+        },
+        {
+          "title": "Common.Cost",
+          "type": "number",
+          "attribute": "data.cost"
+        }
+      ]
+    },
+    {
+      "type": "group",
+      "fields": [
+        {
+          "type": "textArea",
+          "attribute": "descr"
+        }
+      ],
+      "title": "Common.Description"
+    },
+    {
+      "type": "group",
+      "fields": [
+        {
+          "type": "textArea",
+          "attribute": "notes"
+        }
+      ],
+      "title": "Common.Notes"
+    }
+  ]
+}

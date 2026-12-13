@@ -1,0 +1,117 @@
+{
+  // initiative cards 1-10, drawn once per fight and acted on lowest first. Players draw their own,
+  // the GM's side is drawn automatically (autoRoll's default). A creature with several cards acts
+  // on each; one that draws two and keeps the better (initiative.keepBest) is swapped by hand.
+  "combat": {
+    "initiative": {
+      "mode": "draw",
+      "drawPool": 10,
+      "rollTimes": "@entity.data.initiative.cards",
+      "sortOrder": "asc"
+    },
+  },
+  "entities": {
+    "Default": {
+      "view": {
+        "renderer": "html"
+      },
+      "combatant": {
+        "image": "none",
+        "bars": []
+      }
+    },
+    // a vaesen marks its own Conditions from the top down; every one marked is Broken
+    "Vaesen": {
+      "role": "enemy",
+      "collection": {
+        "image": "token",
+        "detail": "{{data.category|map: 'VaesenCategory'}}{% if data.fear.initial %} · {{'Common.Fear'|l}} {{data.fear.initial}}{{data.fear.subsequent|prefix: '/'}}{% endif %}"
+      },
+      "combatant": {
+        "bars": [
+          {
+            "attribute": "data.conditionTrack",
+            "title": "Common.Conditions",
+            "label": "Common.Conditions",
+            "temporary": false,
+            "type": "marked"
+          }
+        ],
+        "detail": "{{'VaesenStat.Might'|l}} {{data.stats.might|default: 0}} · {{'VaesenStat.BodyControl'|l}} {{data.stats.bodyControl|default: 0}} · {{'VaesenStat.Magic'|l}} {{data.stats.magic|default: 0}}"
+      }
+    },
+    // Toughness is spent: an NPC breaks when damage exceeds it, so below 0 on either bar
+    "NPC": {
+      "role": "neutral",
+      "collection": {
+        "image": "token",
+        "detail": "{% if data.kind == 'animal' %}{{'NpcKind.Animal'|l}}{% else %}{{data.role}}{% endif %}"
+      },
+      "combatant": {
+        "bars": [
+          {
+            "attribute": "data.toughness.physical",
+            "title": "Common.PhysicalToughness",
+            "label": "Common.Physical",
+            "temporary": false
+          },
+          {
+            "attribute": "data.toughness.mental",
+            "title": "Common.MentalToughness",
+            "label": "Common.Mental",
+            "temporary": false
+          }
+        ],
+        "states": {
+          "defeated": "#{% if data.toughness.physical.current < 0 %}1{% elif data.toughness.mental.current < 0 %}1{% else %}0{% endif %}"
+        }
+      }
+    },
+    "Character": {
+      "role": "friendly",
+      "collection": {
+        "image": "token",
+        "detail": "{{data.archetype}}"
+      },
+      // Conditions are named, not counted: the combatant shows them as status effects, in step with
+      // the flags both ways. The rules are in the content module; without it the links still work,
+      // by name and icon.
+      "statusEffects": [
+        { "attribute": "data.conditions.exhausted", "reference": "/condition/exhausted", "name": "Condition.Exhausted", "icon": "gi-tired-eye" },
+        { "attribute": "data.conditions.battered", "reference": "/condition/battered", "name": "Condition.Battered", "icon": "gi-punch-blast" },
+        { "attribute": "data.conditions.wounded", "reference": "/condition/wounded", "name": "Condition.Wounded", "icon": "gi-bleeding-wound" },
+        { "attribute": "data.conditions.physicalBroken", "reference": "/condition/physically-broken", "name": "Condition.PhysicallyBroken", "icon": "gi-broken-bone" },
+        { "attribute": "data.conditions.angry", "reference": "/condition/angry", "name": "Condition.Angry", "icon": "gi-enrage" },
+        { "attribute": "data.conditions.frightened", "reference": "/condition/frightened", "name": "Condition.Frightened", "icon": "gi-terror" },
+        { "attribute": "data.conditions.hopeless", "reference": "/condition/hopeless", "name": "Condition.Hopeless", "icon": "gi-despair" },
+        { "attribute": "data.conditions.mentalBroken", "reference": "/condition/mentally-broken", "name": "Condition.MentallyBroken", "icon": "gi-shattered-heart" }
+      ]
+    }
+  },
+  "statusEffects": {
+    "menuProvider": ["Rule:condition"]
+  },
+  // the countdown to catastrophe (chapter 9), for the GM
+  "resources": [
+    {
+      "id": "countdown",
+      "type": "countdown",
+      "label": "Resource.Countdown",
+      "icon": "gi-sands-of-time",
+      "visibility": "gm"
+    }
+  ],
+  // A test is a pool of d6 where every six is a success: `7d6cs>=6`, rolled as a `check`. The
+  // count is the result, so these label it; extra successes buy effects (chapter 3). A Fear test
+  // has a target, `5d6cs>=6 >= 2`, and gets the app's own success or failure.
+  "dice": {
+    "outcomes": [
+      { "id": "failure", "label": "Roll.Failure", "color": "#9b2c1f", "when": { "types": ["check"], "faces": [6], "target": { "exists": false }, "result": 0 } },
+      { "id": "success", "label": "Roll.Success", "color": "#3d6b3a", "when": { "types": ["check"], "faces": [6], "target": { "exists": false }, "result": 1 } },
+      { "id": "extra", "label": "Roll.ExtraSuccesses", "color": "#3d6b3a", "when": { "types": ["check"], "faces": [6], "target": { "exists": false }, "result": { "gte": 2 } } }
+    ]
+  },
+  "viewThemes": [
+    { "id": "night", "label": "Night (dark interface)" }
+  ]
+}

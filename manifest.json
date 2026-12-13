@@ -1,0 +1,10 @@
+{
+  "id": "vaesen",
+  "name": "Vaesen",
+  "type": "system",
+  "version": "0.1.0",
+  "description": "Nordic horror roleplaying in the Mythic North of the 19th century.",
+  "compatibility": {
+    "minimum": "5.2.0"
+  }
+}

@@ -1,0 +1,26 @@
+{
+  "sections": [
+    {
+      "type": "group",
+      "fields": [
+        {
+          "attribute": "name",
+          "placeholder": "Common.Name"
+        }
+      ]
+    },
+    {
+      "type": "group",
+      "fields": [
+        {
+          "type": "textArea",
+          "attribute": "text",
+          "custom": {
+            "lines": 8
+          }
+        }
+      ],
+      "title": "Common.Description"
+    }
+  ]
+}

@@ -1,0 +1,29 @@
+{% extends "base.html" %}
+{% block content %}
+<main id="power" class="container-fluid">
+
+  <h1 class="title">{{name}}</h1>
+  <p class="subtitle">{{data.category|map: 'PowerCategory'}}</p>
+
+  {% if data.resist %}
+  <div class="summary"><span><span class="label">{{'Power.ResistedWith'|l}}</span>{% if data.resist == 'fear' %}{{'Test.FearTest'|l}}{% else %}<span class="caps">{{data.resist|map: 'Test'}}</span>{% endif %}</span></div>
+  {% endif %}
+
+  {% if descr %}
+  {{descr|md}}
+  {% endif %}
+
+  {% if notes %}
+  <h3>{{'Common.Notes'|l}}</h3>
+  {{notes|md}}
+  {% endif %}
+
+  {% if image %}
+  <div class="artwork">
+    <a href="{{image|resolvePath}}" target="_blank"><img src="{{image|resolvePath}}" alt="" /></a>
+  </div>
+  {% endif %}
+
+  {% include "footer.html" %}
+</main>
+{% endblock %}

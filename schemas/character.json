@@ -1,0 +1,56 @@
+{
+  "data": {
+    "archetype": "string",
+    "age": "Age",
+    "motivation": "text",
+    "trauma": "text",
+    "darkSecret": "text",
+    "attributes": "Attributes",
+    "skills": { "map": { "type": "integer", "min": 0, "max": 5 }, "keys": "Skill" },
+    // three Conditions of each kind, then Broken (the combatant's status effects)
+    "conditions": {
+      "properties": {
+        "exhausted": "boolean",
+        "battered": "boolean",
+        "wounded": "boolean",
+        "physicalBroken": "boolean",
+        "angry": "boolean",
+        "frightened": "boolean",
+        "hopeless": "boolean",
+        "mentalBroken": "boolean"
+      }
+    },
+    "talents": { "type": [{ "ref": "Talent", "properties": { "bonuses": ["SkillBonus"] } }], "ids": true },
+    // healed: no longer Broken by it; permanent: the Affliction or Insight stays after the mystery
+    "criticalInjuries": {
+      "type": [{
+        "ref": "CriticalInjury",
+        "properties": {
+          "kind": "InjuryKind",
+          "roll": "integer",
+          "deadly": "boolean",
+          "timeLimit": "string",
+          "effect": { "properties": { "type": "InjuryEffect", "name": "string", "bonus": "SkillBonus" } },
+          "healed": "boolean",
+          "permanent": "boolean"
+        }
+      }],
+      "ids": true
+    },
+    "relationships": { "type": ["Relationship"], "ids": true },
+    // 1-8: the living standard, bargaining bonus and Capital come from it (views/transforms)
+    "resources": { "type": "integer", "min": 1, "max": 8 },
+    "capitalSpent": { "type": "integer", "min": 0 },
+    "experience": { "type": "integer", "min": 0 },
+    "advantage": "string",
+    "advantageUsed": "boolean",
+    "memento": "string",
+    // personal gear is kept between mysteries, temporary gear is bought for one
+    "personalGear": { "type": [{ "ref": "Item", "properties": { "bonus": "integer", "skills": ["Skill"], "effect": "string" } }], "ids": true },
+    "temporaryGear": { "type": [{ "ref": "Item", "properties": { "bonus": "integer", "skills": ["Skill"], "effect": "string" } }], "ids": true },
+    "weapons": { "type": [{ "ref": "Weapon", "properties": { "category": "WeaponCategory", "damage": { "type": "integer", "min": 0 }, "range": "Range", "bonus": "integer", "skills": ["Skill"] } }], "ids": true },
+    "armor": { "ref": "Armor", "properties": { "protection": { "type": "integer", "min": 0 }, "agilityPenalty": { "type": "integer", "min": 0 } } },
+    "magic": "Magic",
+    "description": "text"
+  }
+}

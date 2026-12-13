@@ -1,0 +1,29 @@
+{% extends "base.html" %}
+{% block content %}
+<main id="talent" class="container-fluid">
+
+  <h1 class="title">{{name}}</h1>
+  <p class="subtitle">{% if data.archetype %}<a href="/archetype/{{data.archetype|urlencode}}">{{data.archetype}}</a>{% else %}{{'Talent.General'|l}}{% endif %}</p>
+
+  {% if data.bonuses %}
+  <div class="summary"><span><span class="label">{{'Common.Bonus'|l}}</span>{% set bonuses data.bonuses %}{% include "bonuses.md" %}</span></div>
+  {% endif %}
+
+  {% if descr %}
+  {{descr|md}}
+  {% endif %}
+
+  {% if notes %}
+  <h3>{{'Common.Notes'|l}}</h3>
+  {{notes|md}}
+  {% endif %}
+
+  {% if image %}
+  <div class="artwork">
+    <a href="{{image|resolvePath}}" target="_blank"><img src="{{image|resolvePath}}" alt="" /></a>
+  </div>
+  {% endif %}
+
+  {% include "footer.html" %}
+</main>
+{% endblock %}

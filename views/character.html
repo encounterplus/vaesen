@@ -1,0 +1,184 @@
+{% extends "base.html" %}
+{% block content %}
+{# The GM card: the character at a glance, laid out like the character sheet. Skills roll their
+   attribute plus the skill (views/transforms/character.json); Conditions tick through the SDK and
+   show on the combatant as status effects (config.json). Talents, powers and gear are listed by name;
+   their text is on the linked entries. There is no sheet yet. #}
+<main id="character" class="container-fluid">
+
+  {% if image %}
+  <a class="token-image" href="{{image|resolvePath}}" target="_blank"><img src="{{image|resolvePath}}" alt="" /></a>
+  {% endif %}
+  <h1 class="title">{{name}}</h1>
+  <p class="subtitle">{% if data.archetype %}<a href="/archetype/{{data.archetype|urlencode}}">{{data.archetype}}</a>{% endif %}{% if data.age %}{% if data.archetype %} · {% endif %}{{data.age|map: 'Age'}}{% endif %}</p>
+  {% if env.sheetURL %}<p class="sheet-link"><a href="{{env.sheetURL}}">{{'Character.OpenSheet'|l}}</a></p>{% endif %}
+
+  <div class="attributes">
+      <div class="attribute">
+        <h3><span>{{'Attribute.Physique'|l}}</span><span>{% if data.attributes.physique %}{% set dice data.attributes.physique %}{% set text data.attributes.physique %}{% set label %}{{name}}: {{'Attribute.Physique'|l}}{% endset %}{% include "pool.html" %}{% else %}-{% endif %}</span></h3>
+        <ul>
+          <li><span>{% set dice data.pools.agility %}{% set text %}{{'Skill.Agility'|l}}{% endset %}{% set label %}{{name}}: {{'Skill.Agility'|l}}{% endset %}{% include "pool.html" %}</span><span>{{data.skills.agility|default: 0}} <span class="dice">({{data.pools.agility}})</span></span></li>
+          <li><span>{% set dice data.pools.closeCombat %}{% set text %}{{'Skill.CloseCombat'|l}}{% endset %}{% set label %}{{name}}: {{'Skill.CloseCombat'|l}}{% endset %}{% include "pool.html" %}</span><span>{{data.skills.closeCombat|default: 0}} <span class="dice">({{data.pools.closeCombat}})</span></span></li>
+          <li><span>{% set dice data.pools.force %}{% set text %}{{'Skill.Force'|l}}{% endset %}{% set label %}{{name}}: {{'Skill.Force'|l}}{% endset %}{% include "pool.html" %}</span><span>{{data.skills.force|default: 0}} <span class="dice">({{data.pools.force}})</span></span></li>
+        </ul>
+      </div>
+      <div class="attribute">
+        <h3><span>{{'Attribute.Precision'|l}}</span><span>{% if data.attributes.precision %}{% set dice data.attributes.precision %}{% set text data.attributes.precision %}{% set label %}{{name}}: {{'Attribute.Precision'|l}}{% endset %}{% include "pool.html" %}{% else %}-{% endif %}</span></h3>
+        <ul>
+          <li><span>{% set dice data.pools.medicine %}{% set text %}{{'Skill.Medicine'|l}}{% endset %}{% set label %}{{name}}: {{'Skill.Medicine'|l}}{% endset %}{% include "pool.html" %}</span><span>{{data.skills.medicine|default: 0}} <span class="dice">({{data.pools.medicine}})</span></span></li>
+          <li><span>{% set dice data.pools.rangedCombat %}{% set text %}{{'Skill.RangedCombat'|l}}{% endset %}{% set label %}{{name}}: {{'Skill.RangedCombat'|l}}{% endset %}{% include "pool.html" %}</span><span>{{data.skills.rangedCombat|default: 0}} <span class="dice">({{data.pools.rangedCombat}})</span></span></li>
+          <li><span>{% set dice data.pools.stealth %}{% set text %}{{'Skill.Stealth'|l}}{% endset %}{% set label %}{{name}}: {{'Skill.Stealth'|l}}{% endset %}{% include "pool.html" %}</span><span>{{data.skills.stealth|default: 0}} <span class="dice">({{data.pools.stealth}})</span></span></li>
+        </ul>
+      </div>
+      <div class="attribute">
+        <h3><span>{{'Attribute.Logic'|l}}</span><span>{% if data.attributes.logic %}{% set dice data.attributes.logic %}{% set text data.attributes.logic %}{% set label %}{{name}}: {{'Attribute.Logic'|l}}{% endset %}{% include "pool.html" %}{% else %}-{% endif %}</span></h3>
+        <ul>
+          <li><span>{% set dice data.pools.investigation %}{% set text %}{{'Skill.Investigation'|l}}{% endset %}{% set label %}{{name}}: {{'Skill.Investigation'|l}}{% endset %}{% include "pool.html" %}</span><span>{{data.skills.investigation|default: 0}} <span class="dice">({{data.pools.investigation}})</span></span></li>
+          <li><span>{% set dice data.pools.learning %}{% set text %}{{'Skill.Learning'|l}}{% endset %}{% set label %}{{name}}: {{'Skill.Learning'|l}}{% endset %}{% include "pool.html" %}</span><span>{{data.skills.learning|default: 0}} <span class="dice">({{data.pools.learning}})</span></span></li>
+          <li><span>{% set dice data.pools.vigilance %}{% set text %}{{'Skill.Vigilance'|l}}{% endset %}{% set label %}{{name}}: {{'Skill.Vigilance'|l}}{% endset %}{% include "pool.html" %}</span><span>{{data.skills.vigilance|default: 0}} <span class="dice">({{data.pools.vigilance}})</span></span></li>
+        </ul>
+      </div>
+      <div class="attribute">
+        <h3><span>{{'Attribute.Empathy'|l}}</span><span>{% if data.attributes.empathy %}{% set dice data.attributes.empathy %}{% set text data.attributes.empathy %}{% set label %}{{name}}: {{'Attribute.Empathy'|l}}{% endset %}{% include "pool.html" %}{% else %}-{% endif %}</span></h3>
+        <ul>
+          <li><span>{% set dice data.pools.inspiration %}{% set text %}{{'Skill.Inspiration'|l}}{% endset %}{% set label %}{{name}}: {{'Skill.Inspiration'|l}}{% endset %}{% include "pool.html" %}</span><span>{{data.skills.inspiration|default: 0}} <span class="dice">({{data.pools.inspiration}})</span></span></li>
+          <li><span>{% set dice data.pools.manipulation %}{% set text %}{{'Skill.Manipulation'|l}}{% endset %}{% set label %}{{name}}: {{'Skill.Manipulation'|l}}{% endset %}{% include "pool.html" %}</span><span>{{data.skills.manipulation|default: 0}} <span class="dice">({{data.pools.manipulation}})</span></span></li>
+          <li><span>{% set dice data.pools.observation %}{% set text %}{{'Skill.Observation'|l}}{% endset %}{% set label %}{{name}}: {{'Skill.Observation'|l}}{% endset %}{% include "pool.html" %}</span><span>{{data.skills.observation|default: 0}} <span class="dice">({{data.pools.observation}})</span></span></li>
+        </ul>
+      </div>
+  </div>
+
+  <div class="conditions-grid">
+      <div>
+        <h3>{{'Character.PhysicalConditions'|l}}</h3>
+        <ul class="checks">
+          <li><input type="checkbox" data-bind="data.conditions.exhausted" aria-label="{{'Condition.Exhausted'|l}}"{% if data.conditions.exhausted %} checked{% endif %}><span>{{'Condition.Exhausted'|l}}</span></li>
+          <li><input type="checkbox" data-bind="data.conditions.battered" aria-label="{{'Condition.Battered'|l}}"{% if data.conditions.battered %} checked{% endif %}><span>{{'Condition.Battered'|l}}</span></li>
+          <li><input type="checkbox" data-bind="data.conditions.wounded" aria-label="{{'Condition.Wounded'|l}}"{% if data.conditions.wounded %} checked{% endif %}><span>{{'Condition.Wounded'|l}}</span></li>
+          <li><input type="checkbox" data-bind="data.conditions.physicalBroken" aria-label="{{'Condition.PhysicallyBroken'|l}}"{% if data.conditions.physicalBroken %} checked{% endif %}><span>{{'Condition.PhysicallyBroken'|l}}</span></li>
+        </ul>
+      </div>
+      <div>
+        <h3>{{'Character.MentalConditions'|l}}</h3>
+        <ul class="checks">
+          <li><input type="checkbox" data-bind="data.conditions.angry" aria-label="{{'Condition.Angry'|l}}"{% if data.conditions.angry %} checked{% endif %}><span>{{'Condition.Angry'|l}}</span></li>
+          <li><input type="checkbox" data-bind="data.conditions.frightened" aria-label="{{'Condition.Frightened'|l}}"{% if data.conditions.frightened %} checked{% endif %}><span>{{'Condition.Frightened'|l}}</span></li>
+          <li><input type="checkbox" data-bind="data.conditions.hopeless" aria-label="{{'Condition.Hopeless'|l}}"{% if data.conditions.hopeless %} checked{% endif %}><span>{{'Condition.Hopeless'|l}}</span></li>
+          <li><input type="checkbox" data-bind="data.conditions.mentalBroken" aria-label="{{'Condition.MentallyBroken'|l}}"{% if data.conditions.mentalBroken %} checked{% endif %}><span>{{'Condition.MentallyBroken'|l}}</span></li>
+        </ul>
+      </div>
+  </div>
+
+  <div class="columns">
+    <div class="column">
+
+      <section class="frame order-1">
+        <ul class="diamonds">
+          {% if data.motivation %}<li><strong>{{'Character.Motivation'|l}}:</strong> {{data.motivation}}</li>{% endif %}
+          {% if data.trauma %}<li><strong>{{'Character.Trauma'|l}}:</strong> {{data.trauma}}</li>{% endif %}
+          {% if data.darkSecret %}<li><strong>{{'Character.DarkSecret'|l}}:</strong> {{data.darkSecret}}</li>{% endif %}
+          {% if data.memento %}<li><strong>{{'Character.Memento'|l}}:</strong> {{data.memento}}</li>{% endif %}
+          {% if data.advantage %}<li><strong>{{'Character.Advantage'|l}}:</strong> {{data.advantage}}{% if data.advantageUsed %} ({{'Character.Used'|l}}){% endif %}</li>{% endif %}
+          <li><strong>{{'Common.Resources'|l}}:</strong> {% if data.resources %}{% set dice data.resources %}{% set text data.resources %}{% set label %}{{name}}: {{'Common.Resources'|l}}{% endset %}{% include "pool.html" %} {{data.livingStandard|brackets}} · {{'Character.BargainBonus'|l}} {{data.resourcesBonus|signed}} · {{'Character.Capital'|l}} {{data.capitalLeft}}/{{data.capital}}{% else %}-{% endif %}</li>
+          <li><strong>{{'Character.Experience'|l}}:</strong> {{data.experience|default: 0}}</li>
+        </ul>
+      </section>
+
+      {% if data.talents %}
+      <section class="order-3">
+        <h3>{{'Entity.Talent.many'|l}}</h3>
+        <ul class="diamonds">
+          {% for talent in data.talents %}<li>{% include "reference-link.html" talent %}{% if talent.bonuses %} <small>({% set bonuses talent.bonuses %}{% include "bonuses.md" %})</small>{% endif %}</li>{% endfor %}
+        </ul>
+      </section>
+      {% endif %}
+
+      {% if data.criticalInjuries %}
+      <section class="order-4">
+        <h3>{{'Character.InsightsAndAfflictions'|l}}</h3>
+        <ul class="diamonds">
+          {% for injury in data.criticalInjuries %}
+          <li>{% include "reference-link.html" injury %}{% if injury.effect.name %}: {{injury.effect.type|map: 'InjuryEffect'}} {{injury.effect.name}}{% if injury.effect.bonus.test %}, {% if injury.effect.bonus.test == 'fear' %}{{'Test.Fear'|l}}{% else %}<span class="caps">{{injury.effect.bonus.test|map: 'Test'}}</span>{% endif %} {{injury.effect.bonus.value|default: 0|signed}}{% endif %}{% endif %}{% if injury.deadly and not injury.healed %} · <strong>{% if injury.kind == 'mental' %}{{'Injury.Chronic'|l}}{% else %}{{'Injury.Fatal'|l}}{% endif %}{{injury.timeLimit|prefix: ', '}}</strong>{% endif %}{% if injury.permanent %} · {{'Injury.Permanent'|l}}{% endif %}</li>
+          {% endfor %}
+        </ul>
+      </section>
+      {% endif %}
+
+      {% if data.relationships %}
+      <section class="order-6">
+        <h3>{{'Character.Relationships'|l}}</h3>
+        <ul class="diamonds">
+          {% for relationship in data.relationships %}<li><strong>{{relationship.name}}:</strong> {{relationship.text}}</li>{% endfor %}
+        </ul>
+      </section>
+      {% endif %}
+
+    </div>
+    <div class="column">
+
+      {% if data.weapons or data.armor.name %}
+      <section class="order-2">
+        <h3>{{'Common.Weapons'|l}}</h3>
+        <ul class="diamonds">
+          {% for weapon in data.weapons %}<li>{% include "weapon-roll.html" %}</li>{% endfor %}
+          {% if data.armor.name %}<li><strong>{% include "reference-link.html" data.armor %}</strong> {{'Common.Protection'|l}} {% if data.armor.protection %}{% set dice data.armor.protection %}{% set text data.armor.protection %}{% set label data.armor.name %}{% include "pool.html" %}{% else %}0{% endif %}{% if data.armor.agilityPenalty %} · <span class="caps">{{'Skill.Agility'|l}}</span> -{{data.armor.agilityPenalty}}{% endif %}</li>{% endif %}
+        </ul>
+      </section>
+      {% endif %}
+
+      {% if data.personalGear %}
+      <section class="order-5">
+        <h3>{{'Character.PersonalGear'|l}}</h3>
+        <ul class="diamonds">
+          {% for item in data.personalGear %}<li>{% include "reference-link.html" item %}{% if item.bonus > 0 or item.bonus < 0 %} {{item.bonus|signed}}{% endif %}{% if item.effect %} <small>{{item.effect}}</small>{% endif %}</li>{% endfor %}
+        </ul>
+      </section>
+      {% endif %}
+
+      {% if data.temporaryGear %}
+      <section class="order-5">
+        <h3>{{'Character.TemporaryGear'|l}}</h3>
+        <ul class="diamonds">
+          {% for item in data.temporaryGear %}<li>{% include "reference-link.html" item %}{% if item.bonus > 0 or item.bonus < 0 %} {{item.bonus|signed}}{% endif %}{% if item.effect %} <small>{{item.effect}}</small>{% endif %}</li>{% endfor %}
+        </ul>
+      </section>
+      {% endif %}
+
+      {% if data.magic.value %}
+      <section class="order-7">
+        <h3>{{'Test.Magic'|l}}</h3>
+        <p>{% set dice data.magic.value %}{% set text data.magic.value %}{% set label %}{{name}}: {{'Test.Magic'|l}}{% endset %}{% include "pool.html" %}{% if data.magic.powers %} · {% for power in data.magic.powers %}{% include "reference-link.html" power %}{% if not forloop.last %}, {% endif %}{% endfor %}{% endif %}</p>
+      </section>
+      {% endif %}
+
+    </div>
+  </div>
+
+  {% if data.description %}
+  <h3>{{'Common.Description'|l}}</h3>
+  {{data.description|md}}
+  {% endif %}
+
+  {% if notes %}
+  <h3>{{'Common.Notes'|l}}</h3>
+  {{notes|md}}
+  {% endif %}
+
+  {% include "footer.html" %}
+</main>
+{% endblock %}
+
+{% block scripts %}
+<script>
+(() => {
+  // Conditions tick on the card through the SDK (data-bind), and the app keeps the combatant's
+  // status effects in step; the card's texts come from the template
+  EP.configure({ labels: false })
+  const character = EP.entity
+  character.addEventListener("error", (event) => {
+    console.warn("character changes refused:", event.detail.errors.map((error) => error.message).join("; "))
+  })
+  EP.bind(document, character, { refresh: "main" })
+})()
+</script>
+{% endblock %}

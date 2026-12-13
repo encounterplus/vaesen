@@ -1,0 +1,85 @@
+{
+  "sections": [
+    {
+      "title": "Common.Category",
+      "type": "picker",
+      "attribute": "data.category",
+      "attributeType": "ItemCategory"
+    },
+    {
+      "type": "group",
+      "fields": [
+        {
+          "title": "Common.Bonus",
+          "type": "number",
+          "attribute": "data.bonus"
+        },
+        {
+          "title": "Common.Cost",
+          "type": "number",
+          "attribute": "data.cost"
+        },
+        {
+          "title": "Common.Skills",
+          "type": "multiPicker",
+          "attribute": "data.skills",
+          "attributeType": "Skill"
+        },
+        {
+          "attribute": "data.effect",
+          "title": "Common.Effect"
+        }
+      ]
+    },
+    {
+      "type": "group",
+      "fields": [
+        {
+          "type": "textArea",
+          "attribute": "data.risk",
+          "custom": {
+            "lines": 3
+          }
+        }
+      ],
+      "title": "Item.Risk",
+      "visibleIf": "data.category == 'magicItem'"
+    },
+    {
+      "type": "group",
+      "fields": [
+        {
+          "title": "Item.Doses",
+          "type": "number",
+          "attribute": "data.doses"
+        },
+        {
+          "title": "Item.Toxicity",
+          "type": "number",
+          "attribute": "data.toxicity"
+        }
+      ],
+      "title": "Item.Poison"
+    },
+    {
+      "type": "group",
+      "fields": [
+        {
+          "type": "textArea",
+          "attribute": "descr"
+        }
+      ],
+      "title": "Common.Description"
+    },
+    {
+      "type": "group",
+      "fields": [
+        {
+          "type": "textArea",
+          "attribute": "notes"
+        }
+      ],
+      "title": "Common.Notes"
+    }
+  ]
+}

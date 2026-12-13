@@ -1,0 +1,75 @@
+{
+  "sections": [
+    {
+      "title": "Common.Type",
+      "type": "picker",
+      "attribute": "data.kind",
+      "attributeType": "InjuryKind"
+    },
+    {
+      "type": "group",
+      "fields": [
+        {
+          "title": "Injury.Roll",
+          "type": "number",
+          "attribute": "data.roll"
+        },
+        {
+          "title": "Injury.FatalOrChronic",
+          "type": "toggle",
+          "attribute": "data.deadly"
+        },
+        {
+          "attribute": "data.timeLimit",
+          "title": "Injury.TimeLimit"
+        }
+      ]
+    },
+    {
+      "type": "group",
+      "fields": [
+        {
+          "title": "Injury.Effect",
+          "type": "picker",
+          "attribute": "data.effect.type",
+          "attributeType": "InjuryEffect"
+        },
+        {
+          "attribute": "data.effect.name",
+          "title": "Common.Name"
+        },
+        {
+          "title": "Common.Bonus",
+          "type": "form",
+          "attribute": "data.effect.bonus",
+          "text": "{{data.effect.bonus.test|map: 'Test'}} {{data.effect.bonus.value|signed}}",
+          "form": {
+            "title": "Common.Bonus",
+            "partial": "skill-bonus"
+          }
+        }
+      ],
+      "title": "Injury.Effect"
+    },
+    {
+      "type": "group",
+      "fields": [
+        {
+          "type": "textArea",
+          "attribute": "descr"
+        }
+      ],
+      "title": "Common.Description"
+    },
+    {
+      "type": "group",
+      "fields": [
+        {
+          "type": "textArea",
+          "attribute": "notes"
+        }
+      ],
+      "title": "Common.Notes"
+    }
+  ]
+}

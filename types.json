@@ -1,0 +1,144 @@
+{
+  "Attribute": {
+    "physique": "Attribute.Physique",
+    "precision": "Attribute.Precision",
+    "logic": "Attribute.Logic",
+    "empathy": "Attribute.Empathy"
+  },
+  // in the rulebook's order: three skills per attribute
+  "Skill": {
+    "agility": "Skill.Agility",
+    "closeCombat": "Skill.CloseCombat",
+    "force": "Skill.Force",
+    "medicine": "Skill.Medicine",
+    "rangedCombat": "Skill.RangedCombat",
+    "stealth": "Skill.Stealth",
+    "investigation": "Skill.Investigation",
+    "learning": "Skill.Learning",
+    "vigilance": "Skill.Vigilance",
+    "inspiration": "Skill.Inspiration",
+    "manipulation": "Skill.Manipulation",
+    "observation": "Skill.Observation"
+  },
+  // the attribute each skill adds to (valueMap)
+  "SkillAttribute": {
+    "agility": "physique",
+    "closeCombat": "physique",
+    "force": "physique",
+    "medicine": "precision",
+    "rangedCombat": "precision",
+    "stealth": "precision",
+    "investigation": "logic",
+    "learning": "logic",
+    "vigilance": "logic",
+    "inspiration": "empathy",
+    "manipulation": "empathy",
+    "observation": "empathy"
+  },
+  // what a bonus, a modifier or a resisted power applies to: a skill, a Fear test, or MAGIC
+  "Test": {
+    "agility": "Skill.Agility",
+    "closeCombat": "Skill.CloseCombat",
+    "force": "Skill.Force",
+    "medicine": "Skill.Medicine",
+    "rangedCombat": "Skill.RangedCombat",
+    "stealth": "Skill.Stealth",
+    "investigation": "Skill.Investigation",
+    "learning": "Skill.Learning",
+    "vigilance": "Skill.Vigilance",
+    "inspiration": "Skill.Inspiration",
+    "manipulation": "Skill.Manipulation",
+    "observation": "Skill.Observation",
+    "fear": "Test.Fear",
+    "magic": "Test.Magic"
+  },
+  "VaesenStat": {
+    "might": "VaesenStat.Might",
+    "bodyControl": "VaesenStat.BodyControl",
+    "magic": "VaesenStat.Magic",
+    "manipulation": "VaesenStat.Manipulation"
+  },
+  "Age": {
+    "young": "Age.Young",
+    "middleAged": "Age.MiddleAged",
+    "old": "Age.Old"
+  },
+  // the rulebook's Types of Vaesen (chapter 8)
+  "VaesenCategory": {
+    "natureSpirit": "VaesenCategory.NatureSpirit",
+    "familiar": "VaesenCategory.Familiar",
+    "shapeshifter": "VaesenCategory.Shapeshifter",
+    "spiritOfTheDead": "VaesenCategory.SpiritOfTheDead",
+    "monster": "VaesenCategory.Monster"
+  },
+  "NpcKind": {
+    "human": "NpcKind.Human",
+    "animal": "NpcKind.Animal"
+  },
+  "PowerCategory": {
+    "enchantment": "PowerCategory.Enchantment",
+    "curse": "PowerCategory.Curse",
+    "trollcraft": "PowerCategory.Trollcraft"
+  },
+  "WeaponCategory": {
+    "melee": "WeaponCategory.Melee",
+    "ranged": "WeaponCategory.Ranged"
+  },
+  "ItemCategory": {
+    "gear": "ItemCategory.Gear",
+    "itemOfPower": "ItemCategory.ItemOfPower",
+    "magicItem": "ItemCategory.MagicItem"
+  },
+  "InjuryKind": {
+    "physical": "InjuryKind.Physical",
+    "mental": "InjuryKind.Mental"
+  },
+  "InjuryEffect": {
+    "affliction": "InjuryEffect.Affliction",
+    "insight": "InjuryEffect.Insight"
+  },
+  "UpgradeCategory": {
+    "facility": "UpgradeCategory.Facility",
+    "discoveredFacility": "UpgradeCategory.DiscoveredFacility",
+    "contact": "UpgradeCategory.Contact",
+    "personnel": "UpgradeCategory.Personnel"
+  },
+  // Rule is dynamic: one library group per key
+  "RuleType": {
+    "condition": "RuleType.Condition",
+    "skill": "RuleType.Skill",
+    "source": "Common.Source",
+    "other": "RuleType.Other"
+  },
+  // Resources 1-8: living standard, bargaining bonus and Capital (Preparatory Gear table)
+  "LivingStandard": {
+    "1": "LivingStandard.Destitute",
+    "2": "LivingStandard.Poor",
+    "3": "LivingStandard.Struggling",
+    "4": "LivingStandard.FinanciallyStable",
+    "5": "LivingStandard.MiddleClass",
+    "6": "LivingStandard.WellOff",
+    "7": "LivingStandard.Wealthy",
+    "8": "LivingStandard.FilthyRich"
+  },
+  "ResourcesBonus": {
+    "1": "-1",
+    "2": "0",
+    "3": "0",
+    "4": "1",
+    "5": "1",
+    "6": "2",
+    "7": "3",
+    "8": "5"
+  },
+  "ResourcesCapital": {
+    "1": "0",
+    "2": "0",
+    "3": "1",
+    "4": "2",
+    "5": "3",
+    "6": "5",
+    "7": "8",
+    "8": "12"
+  }
+}

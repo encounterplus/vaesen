@@ -1,0 +1,82 @@
+{% extends "base.html" %}
+{% block content %}
+{# An NPC as the scenarios print one: a framed block with the name, a quote, the description and
+   diamond lines for attributes, key skills, Toughness and equipment. Animals give MIGHT, BODY
+   CONTROL, Toughness and their attacks instead (chapter 9's Animals table). Skills and attributes
+   roll their dice (views/transforms/npc.json). #}
+<main id="npc" class="container-fluid">
+
+  <section class="frame npc-block">
+    {% if token %}
+    <a class="token-image" href="{{token|resolvePath}}" target="_blank"><img src="{{token|resolvePath}}" alt="" /></a>
+    {% endif %}
+    <h2>{{name}}</h2>
+    {% if data.quote %}<p class="quote">“{{data.quote}}”</p>{% endif %}
+    {% if data.role %}<p class="subtitle">{{data.role}}</p>{% elif data.kind == 'animal' %}<p class="subtitle">{{'NpcKind.Animal'|l}}</p>{% endif %}
+
+    {% if descr %}
+    <div class="descr">{{descr|md}}</div>
+    {% endif %}
+
+    <ul class="diamonds">
+      {% if data.kind == 'animal' %}
+      <li class="stat-line">
+        <span><span class="caps">{{'VaesenStat.Might'|l}}</span> {% if data.stats.might %}{% set dice data.stats.might %}{% set text data.stats.might %}{% set label %}{{name}}: {{'VaesenStat.Might'|l}}{% endset %}{% include "pool.html" %}{% else %}-{% endif %}</span>
+        <span><span class="caps">{{'VaesenStat.BodyControl'|l}}</span> {% if data.stats.bodyControl %}{% set dice data.stats.bodyControl %}{% set text data.stats.bodyControl %}{% set label %}{{name}}: {{'VaesenStat.BodyControl'|l}}{% endset %}{% include "pool.html" %}{% else %}-{% endif %}</span>
+      </li>
+      {% else %}
+      {% if data.attributes %}
+      <li class="stat-line">{% include "attribute-line.html" %}</li>
+      {% endif %}
+      {% if data.skills %}
+      <li class="stat-line">{% include "skill-line.html" %}</li>
+      {% endif %}
+      {% endif %}
+
+      {% if data.toughness.physical.maximum or data.toughness.mental.maximum %}
+      <li class="stat-line">
+        {% if data.kind == 'animal' %}
+        <span>{{'Common.Toughness'|l}} {{data.toughness.physical.maximum|default: 0}}</span>
+        {% else %}
+        {% if data.toughness.mental.maximum %}<span>{{'Common.MentalToughness'|l}} {{data.toughness.mental.maximum}}</span>{% endif %}
+        {% if data.toughness.physical.maximum %}<span>{{'Common.PhysicalToughness'|l}} {{data.toughness.physical.maximum}}</span>{% endif %}
+        {% endif %}
+      </li>
+      {% endif %}
+
+      {% for attack in data.attacks %}
+      <li>{% set dice data.stats.might %}{% if dice %}{% set text attack.name %}{% set label %}{{name}}: {{attack.name}}{% endset %}<strong>{% include "pool.html" %}</strong>{% else %}<strong>{{attack.name}}</strong>{% endif %} {{'Common.Damage'|l}} {{attack.damage|default: '-'}} · {{'Common.Range'|l}} {% include "range.md" attack.range %}{{attack.note|prefix: ' · '}}</li>
+      {% endfor %}
+
+      {% for weapon in data.weapons %}
+      <li>{% include "weapon-roll.html" %}</li>
+      {% endfor %}
+
+      {% if data.equipment %}
+      <li><strong>{{'Npc.Equipment'|l}}:</strong> {{data.equipment}}</li>
+      {% endif %}
+
+      {% if data.magic.value %}
+      <li><span class="caps">{{'Test.Magic'|l}}</span> {% set dice data.magic.value %}{% set text data.magic.value %}{% set label %}{{name}}: {{'Test.Magic'|l}}{% endset %}{% include "pool.html" %}{% if data.magic.powers %}: {% for power in data.magic.powers %}{% include "reference-link.html" power %}{% if not forloop.last %}, {% endif %}{% endfor %}{% endif %}</li>
+      {% endif %}
+
+      {% if data.traits %}
+      <li><strong>{{'Npc.Traits'|l}}:</strong> {{data.traits}}</li>
+      {% endif %}
+    </ul>
+  </section>
+
+  {% if notes %}
+  <h3>{{'Common.Notes'|l}}</h3>
+  {{notes|md}}
+  {% endif %}
+
+  {% if image %}
+  <div class="artwork">
+    <a href="{{image|resolvePath}}" target="_blank"><img src="{{image|resolvePath}}" alt="" /></a>
+  </div>
+  {% endif %}
+
+  {% include "footer.html" %}
+</main>
+{% endblock %}

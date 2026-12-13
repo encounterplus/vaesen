@@ -1,0 +1,31 @@
+{
+  "data": {
+    "kind": "NpcKind",
+    "quote": "string",
+    // what the NPC does or is: Innkeeper, Police officer
+    "role": "string",
+    // humans
+    "attributes": "Attributes",
+    "skills": { "map": { "type": "integer", "min": 0, "max": 5 }, "keys": "Skill" },
+    // animals: MIGHT for attacks, BODY CONTROL for sneaking and evading
+    "stats": {
+      "properties": {
+        "might": { "type": "integer", "min": 0 },
+        "bodyControl": { "type": "integer", "min": 0 }
+      }
+    },
+    // maximum is the book's Toughness, current what is left: below 0 the NPC is Broken.
+    // Animals have one Toughness, stored as physical.
+    "toughness": {
+      "properties": {
+        "physical": "Track",
+        "mental": "Track"
+      }
+    },
+    "attacks": ["Attack"],
+    "weapons": { "type": [{ "ref": "Weapon", "properties": { "category": "WeaponCategory", "damage": { "type": "integer", "min": 0 }, "range": "Range", "bonus": "integer", "skills": ["Skill"] } }], "ids": true },
+    "equipment": "text",
+    "traits": "string",
+    "magic": "Magic"
+  }
+}

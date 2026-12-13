@@ -1,0 +1,44 @@
+{
+  "sections": [
+    {
+      "type": "group",
+      "fields": [
+        {
+          "attribute": "name",
+          "placeholder": "Common.Name"
+        }
+      ]
+    },
+    {
+      "type": "group",
+      "fields": [
+        {
+          "title": "Common.Bonus",
+          "type": "number",
+          "attribute": "bonus"
+        },
+        {
+          "title": "Common.Skills",
+          "type": "multiPicker",
+          "attribute": "skills",
+          "attributeType": "Skill"
+        },
+        {
+          "attribute": "effect",
+          "title": "Common.Effect"
+        }
+      ]
+    },
+    {
+      "type": "group",
+      "fields": [
+        {
+          "title": "Common.Reference",
+          "type": "reference",
+          "attribute": "reference",
+          "attributeType": "Item"
+        }
+      ]
+    }
+  ]
+}

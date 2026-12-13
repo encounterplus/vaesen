@@ -1,0 +1,7 @@
+{
+  "data": {
+    "category": "PowerCategory",
+    // what the victim rolls against it: a skill, or a Fear test. Blank for Enchantments.
+    "resist": "Test"
+  }
+}

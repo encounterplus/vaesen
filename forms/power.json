@@ -1,0 +1,41 @@
+{
+  "sections": [
+    {
+      "title": "Common.Category",
+      "type": "picker",
+      "attribute": "data.category",
+      "attributeType": "PowerCategory"
+    },
+    {
+      "type": "group",
+      "fields": [
+        {
+          "title": "Power.ResistedWith",
+          "type": "picker",
+          "attribute": "data.resist",
+          "attributeType": "Test"
+        }
+      ]
+    },
+    {
+      "type": "group",
+      "fields": [
+        {
+          "type": "textArea",
+          "attribute": "descr"
+        }
+      ],
+      "title": "Common.Description"
+    },
+    {
+      "type": "group",
+      "fields": [
+        {
+          "type": "textArea",
+          "attribute": "notes"
+        }
+      ],
+      "title": "Common.Notes"
+    }
+  ]
+}

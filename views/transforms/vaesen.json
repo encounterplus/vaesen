@@ -1,0 +1,22 @@
+{
+  "attributes": [
+    // the modifier of the current Condition: the last one marked, counting from the top
+    {
+      "data.conditionModifier": "#0{% for condition in data.conditions %}{% if forloop.counter == data.conditionTrack.current %} + ({{condition.modifier|default: 0}}){% endif %}{% endfor %}"
+    },
+    // dice for each stat with that modifier; a stat of 0 rolls nothing
+    {
+      "data.pools.might": "#{% if data.stats.might > 0 %}{{data.stats.might}} + {{data.conditionModifier}}{% else %}0{% endif %}",
+      "data.pools.bodyControl": "#{% if data.stats.bodyControl > 0 %}{{data.stats.bodyControl}} + {{data.conditionModifier}}{% else %}0{% endif %}",
+      "data.pools.magic": "#{% if data.stats.magic > 0 %}{{data.stats.magic}} + {{data.conditionModifier}}{% else %}0{% endif %}",
+      "data.pools.manipulation": "#{% if data.stats.manipulation > 0 %}{{data.stats.manipulation}} + {{data.conditionModifier}}{% else %}0{% endif %}"
+    },
+    // vaesen always roll at least one die while not Broken
+    {
+      "data.pools.might": "#{% if data.stats.might > 0 and data.pools.might < 1 %}1{% else %}{{data.pools.might}}{% endif %}",
+      "data.pools.bodyControl": "#{% if data.stats.bodyControl > 0 and data.pools.bodyControl < 1 %}1{% else %}{{data.pools.bodyControl}}{% endif %}",
+      "data.pools.magic": "#{% if data.stats.magic > 0 and data.pools.magic < 1 %}1{% else %}{{data.pools.magic}}{% endif %}",
+      "data.pools.manipulation": "#{% if data.stats.manipulation > 0 and data.pools.manipulation < 1 %}1{% else %}{{data.pools.manipulation}}{% endif %}"
+    }
+  ]
+}

@@ -1,0 +1,48 @@
+{
+  "sections": [
+    {
+      "type": "group",
+      "fields": [
+        {
+          "title": "Entity.Archetype",
+          "type": "picker",
+          "attribute": "data.archetype",
+          "attributeType": "Archetype",
+          "placeholder": "Talent.General"
+        }
+      ]
+    },
+    {
+      "type": "group",
+      "fields": [
+        {
+          "type": "textArea",
+          "attribute": "descr"
+        }
+      ],
+      "title": "Common.Description"
+    },
+    {
+      "title": "Common.Bonuses",
+      "type": "list",
+      "attribute": "data.bonuses",
+      "custom": {
+        "itemDetail": "{{test|map: 'Test'}} {{value|default: 0|signed}} {{note}}"
+      },
+      "form": {
+        "title": "Common.Bonus",
+        "partial": "skill-bonus"
+      }
+    },
+    {
+      "type": "group",
+      "fields": [
+        {
+          "type": "textArea",
+          "attribute": "notes"
+        }
+      ],
+      "title": "Common.Notes"
+    }
+  ]
+}

@@ -1,0 +1,18 @@
+{
+  "data": {
+    "kind": "InjuryKind",
+    // the D66 result, 11-66
+    "roll": { "type": "integer", "min": 11, "max": 66 },
+    // Fatal (physical) or Chronic (mental): untreated within the time limit, the character dies
+    // or stays Broken
+    "deadly": "boolean",
+    "timeLimit": "string",
+    "effect": {
+      "properties": {
+        "type": "InjuryEffect",
+        "name": "string",
+        "bonus": "SkillBonus"
+      }
+    }
+  }
+}

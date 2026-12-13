@@ -1,0 +1,1 @@
+{% if not max or min == max %}{{min|default: 0}}{% else %}{{min|default: 0}}-{{max}}{% endif %}

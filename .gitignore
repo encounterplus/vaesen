@@ -1,0 +1,44 @@
+# General
+.DS_Store
+.AppleDouble
+.LSOverride
+
+# Icon must end with two \r
+Icon
+
+# Thumbnails
+._*
+
+# Files that might appear in the root of a volume
+.DocumentRevisions-V100
+.fseventsd
+.Spotlight-V100
+.TemporaryItems
+.Trashes
+.VolumeIcon.icns
+.com.apple.timemachine.donotpresent
+
+# Directories potentially created on remote AFP share
+.AppleDB
+.AppleDesktop
+Network Trash Folder
+Temporary Items
+.apdisk
+
+# Local app cache
+cache/
+
+
+# Rulebook conversions for reference while editing: purchased, watermarked material that
+# stays local
+rules/
+
+# Built archives, see scripts/build.sh
+*.system
+
+# Sheet build tooling: each sheet with a package.json installs its own; its dist/ is committed
+sheets/*/node_modules/
+
+# Notes and plans for Claude Code, kept local
+CLAUDE.md
+PLAN.md

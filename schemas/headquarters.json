@@ -1,0 +1,23 @@
+{
+  "data": {
+    "building": "string",
+    "location": "string",
+    "developmentPoints": { "type": "integer", "min": 0 },
+    "history": "text",
+    // rank: purchases of an Upgrade that can be bought more than once.
+    // used: its Function and Asset were used this mystery
+    "upgrades": {
+      "type": [{
+        "ref": "Upgrade",
+        "properties": {
+          "category": "UpgradeCategory",
+          "function": "text",
+          "asset": "text",
+          "rank": { "type": "integer", "min": 1 },
+          "used": "boolean"
+        }
+      }],
+      "ids": true
+    }
+  }
+}

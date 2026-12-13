@@ -1,0 +1,130 @@
+{
+  "sections": [
+    {
+      "type": "group",
+      "fields": [
+        {
+          "type": "textArea",
+          "attribute": "descr"
+        }
+      ],
+      "title": "Common.Description"
+    },
+    {
+      "type": "group",
+      "fields": [
+        {
+          "title": "Archetype.KeyAttribute",
+          "type": "picker",
+          "attribute": "data.keyAttribute",
+          "attributeType": "Attribute"
+        },
+        {
+          "title": "Archetype.KeySkill",
+          "type": "picker",
+          "attribute": "data.keySkill",
+          "attributeType": "Skill"
+        },
+        {
+          "title": "Archetype.ResourcesMin",
+          "type": "number",
+          "attribute": "data.resources.min"
+        },
+        {
+          "title": "Archetype.ResourcesMax",
+          "type": "number",
+          "attribute": "data.resources.max"
+        }
+      ]
+    },
+    {
+      "type": "group",
+      "fields": [
+        {
+          "title": "Entity.Talent.many",
+          "type": "tags",
+          "attribute": "data.talents",
+          "attributeType": "Talent"
+        },
+        {
+          "type": "textArea",
+          "attribute": "data.personalGear",
+          "custom": {
+            "lines": 2
+          },
+          "placeholder": "Archetype.PersonalGear"
+        }
+      ]
+    },
+    {
+      "type": "group",
+      "fields": [
+        {
+          "title": "Archetype.FirstName",
+          "type": "tags",
+          "attribute": "data.names.first"
+        },
+        {
+          "title": "Archetype.LastName",
+          "type": "tags",
+          "attribute": "data.names.last"
+        }
+      ],
+      "title": "Common.Name"
+    },
+    {
+      "type": "group",
+      "fields": [
+        {
+          "title": "Character.Motivation",
+          "type": "tags",
+          "attribute": "data.motivations"
+        }
+      ],
+      "title": "Character.Motivation"
+    },
+    {
+      "type": "group",
+      "fields": [
+        {
+          "title": "Character.Trauma",
+          "type": "tags",
+          "attribute": "data.traumas"
+        }
+      ],
+      "title": "Character.Trauma"
+    },
+    {
+      "type": "group",
+      "fields": [
+        {
+          "title": "Character.DarkSecret",
+          "type": "tags",
+          "attribute": "data.darkSecrets"
+        }
+      ],
+      "title": "Character.DarkSecret"
+    },
+    {
+      "type": "group",
+      "fields": [
+        {
+          "title": "Character.Relationships",
+          "type": "tags",
+          "attribute": "data.relationships"
+        }
+      ],
+      "title": "Character.Relationships"
+    },
+    {
+      "type": "group",
+      "fields": [
+        {
+          "type": "textArea",
+          "attribute": "notes"
+        }
+      ],
+      "title": "Common.Notes"
+    }
+  ]
+}

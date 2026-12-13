@@ -1,0 +1,557 @@
+/*
+  Vaesen views: the look of the Revised Edition's pages. Cream paper and dark brown ink, Libre
+  Baskerville for running text and its small-caps serif headings (SECRET, RITUAL), Poppins inside
+  the framed boxes and for stat labels, Berolina for titles and Herr Von Muellerhoff for Linnaeus's
+  diary. Two box styles: the scroll-cornered frame (.frame) and the double-ruled grey panel (.panel).
+  Colours are variables, so styles/themes/night.css only redefines them.
+*/
+
+@font-face { font-family: "Berolina"; src: url("../fonts/Berolina.ttf"); }
+@font-face { font-family: "Libre Baskerville"; src: url("../fonts/LibreBaskerville-Regular.ttf"); font-weight: 400; font-style: normal; }
+@font-face { font-family: "Libre Baskerville"; src: url("../fonts/LibreBaskerville-Bold.ttf"); font-weight: 700; font-style: normal; }
+@font-face { font-family: "Libre Baskerville"; src: url("../fonts/LibreBaskerville-Italic.ttf"); font-weight: 400; font-style: italic; }
+@font-face { font-family: "Libre Baskerville"; src: url("../fonts/LibreBaskerville-BoldItalic.ttf"); font-weight: 700; font-style: italic; }
+@font-face { font-family: "Poppins"; src: url("../fonts/Poppins-Regular.ttf"); font-weight: 400; font-style: normal; }
+@font-face { font-family: "Poppins"; src: url("../fonts/Poppins-Italic.ttf"); font-weight: 400; font-style: italic; }
+@font-face { font-family: "Poppins"; src: url("../fonts/Poppins-Medium.ttf"); font-weight: 500; }
+@font-face { font-family: "Poppins"; src: url("../fonts/Poppins-SemiBold.ttf"); font-weight: 600; }
+@font-face { font-family: "Poppins"; src: url("../fonts/Poppins-Bold.ttf"); font-weight: 700; }
+@font-face { font-family: "Herr Von Muellerhoff"; src: url("../fonts/HerrVonMuellerhoff-Regular.ttf"); }
+
+:root {
+  --paper: #fefdf3;
+  --ink: #2e231e;
+  --ink-soft: #5e4d43;
+  --diary-ink: #5a3a2c;
+  --rule: #2e231e;
+  --panel-bg: #ebe5d9;
+  --panel-texture: url("../images/panel.jpg");
+  --row-bg: #e9e2d6;
+  --pip-fill: #2e231e;
+  --failure: #9b2c1f;
+
+  --serif: "Libre Baskerville", Georgia, serif;
+  --sans: "Poppins", "Helvetica Neue", sans-serif;
+  --title: "Berolina", "Libre Baskerville", serif;
+  --script: "Herr Von Muellerhoff", "Snell Roundhand", cursive;
+
+  --pico-font-family: var(--serif);
+  --pico-font-size: 93.75%;
+  --pico-line-height: 1.6;
+  --pico-typography-spacing-vertical: 0.8rem;
+  --pico-block-spacing-vertical: 0.8rem;
+  --pico-spacing: 0.8rem;
+}
+
+/* the page keeps the book's paper and ink in either scheme (styles/themes/night.css is the dark
+   version); only the canvas follows the app, it colors the navigation bar. Light, or auto with no
+   data-theme: this block; forced dark: the one below */
+[data-theme=light],
+:root:not([data-theme=dark]),
+:host(:not([data-theme=dark])) {
+  --pico-background-color: Canvas;
+  --pico-color: var(--ink);
+  --pico-h1-color: var(--ink);
+  --pico-h2-color: var(--ink);
+  --pico-h3-color: var(--ink);
+  --pico-h4-color: var(--ink);
+  --pico-h5-color: var(--ink);
+  --pico-h6-color: var(--ink);
+  --pico-muted-color: var(--ink-soft);
+  --pico-primary: var(--ink);
+  --pico-primary-underline: color-mix(in srgb, var(--ink) 40%, transparent);
+  --pico-primary-hover: var(--diary-ink);
+  --pico-primary-hover-underline: var(--diary-ink);
+  --pico-table-border-color: var(--rule);
+  --pico-muted-border-color: color-mix(in srgb, var(--rule) 30%, transparent);
+}
+
+[data-theme="dark"] {
+  --pico-background-color: Canvas;
+}
+
+/* the paper is main's: full width, the content centered in at most 62rem (main.container-fluid
+   outranks Pico's .container-fluid padding) */
+main.container-fluid {
+  padding: 1.2rem max(1.4rem, (100% - 62rem) / 2) 2rem;
+  color: var(--ink);
+  background-color: var(--paper);
+  /* wide content is cut off instead of widening (and zooming out) the page */
+  overflow-x: clip;
+  container: page / inline-size;
+}
+
+p, li, td, th { color: var(--ink); }
+
+a { color: inherit; text-underline-offset: 0.18em; }
+
+/* ---------------------------------------------------------------- headings */
+
+h1.title {
+  font-family: var(--title);
+  font-weight: normal;
+  text-transform: uppercase;
+  text-align: center;
+  font-size: 2.7rem;
+  line-height: 1.05;
+  letter-spacing: 0.01em;
+  margin: 0.4rem 0 0.6rem;
+}
+
+.subtitle {
+  text-align: center;
+  font-family: var(--sans);
+  font-size: 0.8rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--ink-soft);
+  margin-bottom: 1rem;
+}
+
+/* the serif small-caps headings of the book's running text: SECRET, RITUAL, MOTIVATION */
+h2, h3, .heading {
+  font-family: var(--serif);
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.09em;
+  font-size: 1.05rem;
+  margin: 1.2rem 0 0.5rem;
+}
+
+h2.centered, h3.centered, .centered { text-align: center; }
+
+/* ---------------------------------------------------------------- the diary and quotes */
+
+.diary {
+  font-family: var(--script);
+  color: var(--diary-ink);
+  font-size: 2rem;
+  line-height: 1.05;
+  margin: 0 0 1.2rem;
+}
+
+.diary p { color: inherit; margin-bottom: 0.4rem; }
+
+.diary .credit { padding-left: 2.5rem; font-size: 1.8rem; }
+
+.quote {
+  text-align: center;
+  font-style: italic;
+  margin: -0.4rem 0 1rem;
+}
+
+/* ---------------------------------------------------------------- the framed box */
+
+/* the book's box with scroll corners: a rule along the top and down the left from the top left
+   ornament, the same turned round at the bottom right. Each half is a mask (images/swirl.svg plus
+   two lines) filled with the ink colour. */
+.frame {
+  position: relative;
+  padding: 1.5rem 1.7rem 1.4rem;
+  margin: 0.6rem 0 1.4rem;
+  font-family: var(--sans);
+  font-size: 0.95rem;
+  line-height: 1.55;
+}
+
+.frame::before,
+.frame::after {
+  content: "";
+  position: absolute;
+  pointer-events: none;
+  background-color: var(--rule);
+  -webkit-mask-image: url("../images/swirl.svg"), linear-gradient(#000, #000), linear-gradient(#000, #000);
+  mask-image: url("../images/swirl.svg"), linear-gradient(#000, #000), linear-gradient(#000, #000);
+  -webkit-mask-size: 44px 44px, calc(100% - 42px) 1.6px, 1.6px calc(100% - 42px);
+  mask-size: 44px 44px, calc(100% - 42px) 1.6px, 1.6px calc(100% - 42px);
+  -webkit-mask-position: 0 0, 42px 2px, 2px 42px;
+  mask-position: 0 0, 42px 2px, 2px 42px;
+  -webkit-mask-repeat: no-repeat;
+  mask-repeat: no-repeat;
+}
+
+.frame::before { inset: 0 2.4rem 1.6rem 0; }
+
+.frame::after { inset: 1.6rem 0 0 2.4rem; transform: rotate(180deg); }
+
+.frame > :last-child { margin-bottom: 0; }
+
+.frame h3,
+.frame .box-title {
+  font-family: var(--sans);
+  font-weight: 700;
+  font-size: 0.95rem;
+  letter-spacing: 0.04em;
+  text-align: center;
+  margin: 0 0 0.6rem;
+}
+
+.frame p, .frame li { font-family: var(--sans); }
+
+/* a named NPC's frame: the serif name and quote over the description, as in the scenario */
+.frame.npc-block h2 {
+  font-size: 1.2rem;
+  text-align: center;
+  margin: 0 0 0.2rem;
+}
+
+.frame.npc-block .quote { font-family: var(--serif); font-size: 0.9rem; }
+
+.frame.npc-block .descr p { font-family: var(--serif); }
+
+/* ---------------------------------------------------------------- the double-ruled panel */
+
+.panel {
+  background: var(--panel-texture) var(--panel-bg);
+  background-size: 384px;
+  border: 2px solid var(--rule);
+  box-shadow: inset 0 0 0 7px var(--panel-bg), inset 0 0 0 10px var(--rule);
+  padding: 1.5rem 1.8rem 1.3rem;
+  margin: 0.6rem 0 1.4rem;
+}
+
+.panel h2, .panel h3 { text-align: center; margin-top: 0; }
+
+.panel > :last-child { margin-bottom: 0; }
+
+/* ---------------------------------------------------------------- lists */
+
+/* a list with the book's diamond bullets; .diamond-list gives them to a list rendered from Markdown */
+ul.diamonds,
+.diamond-list ul {
+  list-style: none;
+  padding-left: 0;
+  margin-bottom: 0.6rem;
+}
+
+ul.diamonds > li,
+.diamond-list ul > li {
+  list-style: none;
+  position: relative;
+  padding-left: 1.5rem;
+  margin-bottom: 0.15rem;
+}
+
+/* an item rendered from Markdown is a paragraph: no gap of its own */
+ul.diamonds > li > p,
+.diamond-list ul > li > p { margin-bottom: 0; }
+
+ul.diamonds > li::before,
+.diamond-list ul > li::before {
+  content: "\2756";
+  position: absolute;
+  left: 0.1rem;
+  top: 0.05em;
+  font-size: 0.8em;
+}
+
+/* the book's small caps for skill and stat names: MIGHT 8, AGILITY 1 */
+.caps {
+  font-family: var(--sans);
+  font-weight: 700;
+  text-transform: uppercase;
+  font-size: 0.78em;
+  letter-spacing: 0.04em;
+}
+
+.stat-line { display: flex; flex-wrap: wrap; column-gap: 1rem; row-gap: 0.1rem; }
+
+.stat-line > span { white-space: nowrap; }
+
+dl.labels { margin: 0; }
+
+dl.labels > div { margin-bottom: 0.15rem; }
+
+dl.labels dt { display: inline; font-weight: 700; }
+
+dl.labels dd { display: inline; margin: 0; }
+
+/* ---------------------------------------------------------------- roll links */
+
+a.roll {
+  text-decoration: underline dotted;
+  text-decoration-color: color-mix(in srgb, currentColor 55%, transparent);
+  font-weight: inherit;
+}
+
+a.roll:hover { text-decoration-style: solid; }
+
+/* ---------------------------------------------------------------- tables */
+
+table { font-family: var(--sans); font-size: 0.9rem; margin-bottom: 0.6rem; }
+
+table th {
+  font-weight: 700;
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  border-bottom: 1.4px solid var(--rule);
+  background: transparent;
+  padding: 0.35rem 0.6rem;
+}
+
+table td {
+  border-bottom: 1px solid color-mix(in srgb, var(--rule) 15%, transparent);
+  background: transparent;
+  padding: 0.35rem 0.6rem;
+}
+
+table.shaded tbody tr:nth-child(odd) td { background-color: var(--row-bg); }
+
+table .num { text-align: center; }
+
+/* ---------------------------------------------------------------- condition checkboxes */
+
+ul.checks { list-style: none; padding-left: 0; margin: 0; }
+
+ul.checks > li { list-style: none; display: flex; gap: 0.55rem; align-items: baseline; margin-bottom: 0.15rem; }
+
+ul.checks input[type="checkbox"],
+.pips input[type="checkbox"] {
+  appearance: none;
+  -webkit-appearance: none;
+  flex: none;
+  width: 0.95rem;
+  height: 0.95rem;
+  margin: 0;
+  border: 1.4px solid var(--rule);
+  border-radius: 0;
+  background: transparent;
+  position: relative;
+  top: 0.12rem;
+  cursor: pointer;
+  box-shadow: none;
+}
+
+ul.checks input[type="checkbox"]:checked,
+.pips input[type="checkbox"]:checked {
+  background: var(--pip-fill);
+  background-image: none;
+}
+
+.pips { display: inline-flex; gap: 0.25rem; vertical-align: middle; }
+
+.pips input[type="checkbox"] { top: 0; border-radius: 50%; }
+
+ul.checks .modifier { font-weight: 700; }
+
+ul.checks strong { font-weight: 700; }
+
+ul.checks li.current strong { text-decoration: underline; text-underline-offset: 0.2em; }
+
+/* ---------------------------------------------------------------- page layout */
+
+/* two columns on a wide page, as the book's spreads; one column on a narrow one, where the blocks
+   interleave by `order` so the stats stay near the top */
+.columns { display: block; }
+
+.columns > .column { display: contents; }
+
+@container page (min-width: 44rem) {
+  .columns { display: flex; gap: 2rem; align-items: flex-start; }
+  .columns > .column { display: block; flex: 1 1 0; min-width: 0; }
+}
+
+.order-1 { order: 1; }
+.order-2 { order: 2; }
+.order-3 { order: 3; }
+.order-4 { order: 4; }
+.order-5 { order: 5; }
+.order-6 { order: 6; }
+.order-7 { order: 7; }
+.order-8 { order: 8; }
+
+.columns:not(:has(> .column > *)) { display: none; }
+
+@container page (max-width: 43.99rem) {
+  .columns { display: flex; flex-direction: column; }
+}
+
+.descr > :last-child { margin-bottom: 0.6rem; }
+
+.artwork {
+  display: flex;
+  justify-content: center;
+  margin: 1rem 0;
+}
+
+.artwork img { max-height: 32rem; }
+
+.token-image { float: right; margin: 0 0 0.5rem 1rem; }
+
+.token-image img { width: 80px; height: 80px; border-radius: 50%; }
+
+/* the stat summary under a title: Damage 2 · Range 0-1 · Bonus +1 */
+.summary {
+  font-family: var(--sans);
+  text-align: center;
+  font-size: 0.9rem;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.2rem 1.2rem;
+  margin-bottom: 1rem;
+}
+
+.summary .label {
+  font-weight: 700;
+  font-size: 0.72rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  margin-right: 0.3rem;
+}
+
+/* ---------------------------------------------------------------- the GM card (characters) */
+
+.attributes {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0 1.2rem;
+}
+
+@container page (min-width: 44rem) {
+  .attributes { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+}
+
+.attribute h3 {
+  font-size: 0.85rem;
+  margin: 0.4rem 0 0.3rem;
+  display: flex;
+  justify-content: space-between;
+  border-bottom: 1.4px solid var(--rule);
+}
+
+.attribute ul { list-style: none; padding: 0; margin: 0 0 0.6rem; font-family: var(--sans); font-size: 0.88rem; }
+
+.attribute li { list-style: none; display: flex; justify-content: space-between; margin: 0; padding: 0.1rem 0; }
+
+.attribute li .dice { color: var(--ink-soft); font-size: 0.8rem; }
+
+.conditions-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr));
+  gap: 0 1.5rem;
+}
+
+.chips { display: flex; flex-wrap: wrap; gap: 0.3rem; }
+
+.chips > span {
+  font-family: var(--sans);
+  font-size: 0.78rem;
+  border: 1px solid var(--rule);
+  padding: 0 0.5rem;
+}
+
+.sheet-link { text-align: center; margin: -0.4rem 0 1rem; font-family: var(--sans); font-size: 0.85rem; }
+
+/* ---------------------------------------------------------------- headquarters */
+
+.upgrade-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(15rem, 1fr));
+  gap: 0.8rem;
+  margin-bottom: 1rem;
+}
+
+.upgrade-card {
+  border: 1.4px solid var(--rule);
+  border-radius: 3px;
+  padding: 0.6rem 0.8rem;
+  font-family: var(--sans);
+  font-size: 0.85rem;
+}
+
+.upgrade-card h4 { font-family: var(--serif); font-size: 0.95rem; margin: 0 0 0.3rem; }
+
+.upgrade-card .label { font-weight: 700; font-size: 0.68rem; text-transform: uppercase; letter-spacing: 0.05em; }
+
+.upgrade-card p { margin-bottom: 0.3rem; font-family: var(--sans); }
+
+.upgrade-card.used { opacity: 0.6; }
+
+.points {
+  text-align: center;
+  font-family: var(--serif);
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.09em;
+  margin-bottom: 1rem;
+}
+
+.points .value { font-size: 1.4rem; margin-left: 0.5rem; }
+
+/* ---------------------------------------------------------------- tables (Table entities) */
+
+.table-header { display: flex; flex-direction: column; align-items: center; gap: 0.2rem; margin-bottom: 1rem; }
+
+.table-header .table-roll {
+  font-family: var(--sans);
+  font-size: 0.8rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+
+#table table { width: 100%; }
+
+#table table tbody tr:nth-child(odd) td { background-color: var(--row-bg); }
+
+/* ---------------------------------------------------------------- footer */
+
+footer {
+  margin-top: 2rem;
+  padding-top: 0.8rem;
+  border-top: 1px solid color-mix(in srgb, var(--rule) 25%, transparent);
+  font-family: var(--sans);
+  font-size: 0.78rem;
+  color: var(--ink-soft);
+}
+
+footer p { color: var(--ink-soft); margin-bottom: 0.2rem; }
+
+footer .source { display: flex; gap: 0.8rem; align-items: center; }
+
+footer .source img { width: 48px; height: 48px; border-radius: 50%; }
+
+footer .tags { display: flex; flex-wrap: wrap; gap: 0.3rem; margin-top: 0.5rem; }
+
+footer .tag { border: 1px solid color-mix(in srgb, var(--rule) 40%, transparent); padding: 0 0.45rem; }
+
+/* ---------------------------------------------------------------- phone */
+
+/* on a phone the text keeps more of the width: less padding on the page and inside the boxes, and
+   smaller corner scrolls to match */
+@media (max-width: 599px) {
+  main.container-fluid {
+    padding: 0.8rem 0.75rem 1.5rem;
+  }
+
+  .frame {
+    padding: 1.15rem 1rem 1.05rem;
+  }
+
+  .frame::before,
+  .frame::after {
+    -webkit-mask-size: 34px 34px, calc(100% - 32px) 1.4px, 1.4px calc(100% - 32px);
+    mask-size: 34px 34px, calc(100% - 32px) 1.4px, 1.4px calc(100% - 32px);
+    -webkit-mask-position: 0 0, 32px 1.6px, 1.6px 32px;
+    mask-position: 0 0, 32px 1.6px, 1.6px 32px;
+  }
+
+  .frame::before { inset: 0 1.8rem 1.2rem 0; }
+
+  .frame::after { inset: 1.2rem 0 0 1.8rem; }
+
+  .panel {
+    padding: 1.1rem 1.05rem 1rem;
+  }
+
+  h1.title {
+    font-size: 2.2rem;
+  }
+
+  .diary {
+    font-size: 1.75rem;
+  }
+}
