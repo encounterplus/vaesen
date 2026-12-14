@@ -2,11 +2,11 @@
  Vaesen character sheet (sheets/default), on top of default.css
  ----------------------------------------------------------------
  The paper character sheet: grey boxes with their titles in the serif capitals, taupe bands across
- the stats (ATTRIBUTES, SKILLS, the Conditions), white fields with a label in the corner and a hard
- shadow, round Condition boxes and hexagonal experience boxes. Like the views, the sheet follows
- the app's interface: the paper on the dark canvas, or with the night view theme under a dark
- interface (themes/night.css, and section 10 here) light ink on the dark canvas. Colors are
- variables, so the night theme only redefines them.
+ the stats (ATTRIBUTES, SKILLS, the Conditions), white fields with a label in the corner, scooped
+ corners and a hard shadow, round Condition boxes and hexagonal experience boxes. Like the views,
+ the sheet follows the app's interface: the paper on the dark canvas, or with the night view
+ theme under a dark interface (themes/night.css, and section 10 here) light ink on the dark
+ canvas. Colors are variables, so the night theme only redefines them.
 
  contents
    1. palette and the page
@@ -25,12 +25,19 @@
 
 .character-sheet {
   --field-bg: #fffef9;
-  --band-top: #d9d0c3;
-  --band-highlight: rgb(255 255 255 / 0.45);
+  /* the grey boxes: a flat tint, no texture of their own; the page's paper shows through, and over
+     its average (249 247 246) the tint comes to #ede6e2 */
+  --box-bg: rgb(201 179 166 / 0.25);
   --check-icon: var(--pico-icon-checkbox);
   --hex-empty: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 22 20'%3E%3Cpolygon points='6,1 16,1 21,10 16,19 6,19 1,10' fill='%23fffef9' stroke='%232e231e' stroke-width='1.4'/%3E%3C/svg%3E");
   --hex-full: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 22 20'%3E%3Cpolygon points='6,1 16,1 21,10 16,19 6,19 1,10' fill='%23fffef9' stroke='%232e231e' stroke-width='1.4'/%3E%3Cpolygon points='8,4.2 14,4.2 17.6,10 14,15.8 8,15.8 4.4,10' fill='%232e231e'/%3E%3C/svg%3E");
-  --band-bottom: #c6baab;
+  --band-bottom: #cbbdb3;
+  /* the printed frames' scooped corners: a 9-slice SVG (a border can't curve inward), stroked in the
+     ink and filled; the shadow is a drop-shadow filter on the element, so it follows the corners */
+  --field-frame: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24'%3E%3Cpath d='M6 0.7H18A5.3 5.3 0 0 0 23.3 6V18A5.3 5.3 0 0 0 18 23.3H6A5.3 5.3 0 0 0 0.7 18V6A5.3 5.3 0 0 0 6 0.7Z' fill='%23fffef9' stroke='%232e231e' stroke-width='1.4'/%3E%3C/svg%3E") 8 fill / 8px;
+  --band-frame: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='30' viewBox='0 0 24 30'%3E%3ClinearGradient id='g' x2='0' y2='1'%3E%3Cstop stop-color='%23ded3cb'/%3E%3Cstop offset='1' stop-color='%23cbbdb3'/%3E%3C/linearGradient%3E%3Cpath d='M6 0.6H18A5.4 5.4 0 0 0 23.4 6V24A5.4 5.4 0 0 0 18 29.4H6A5.4 5.4 0 0 0 0.6 24V6A5.4 5.4 0 0 0 6 0.6Z' fill='url(%23g)' stroke='%232e231e' stroke-width='1.2'/%3E%3Cpath d='M6.4 1.8H17.6' stroke='%23fff' stroke-opacity='0.45'/%3E%3C/svg%3E") 8 fill / 8px;
+  /* the tabs and the phone's menu: a field's frame filled as a band */
+  --menu-frame: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24'%3E%3ClinearGradient id='g' x2='0' y2='1'%3E%3Cstop stop-color='%23ded3cb'/%3E%3Cstop offset='1' stop-color='%23cbbdb3'/%3E%3C/linearGradient%3E%3Cpath d='M6 0.7H18A5.3 5.3 0 0 0 23.3 6V18A5.3 5.3 0 0 0 18 23.3H6A5.3 5.3 0 0 0 0.7 18V6A5.3 5.3 0 0 0 6 0.7Z' fill='url(%23g)' stroke='%232e231e' stroke-width='1.4'/%3E%3C/svg%3E") 8 fill / 8px;
   --hard-shadow: rgb(46 35 30 / 0.32);
   --success: #3d6b3a;
   --line: 1.6rem; /* the ruling of the text fields */
@@ -38,9 +45,13 @@
   --gap: 1rem;
 }
 
-/* wider than a view's 62rem: the paper sheet is landscape */
+/* wider than a view's 62rem: the paper sheet is landscape. The page is the sheet's own paper
+   (images/paper.webp, seamless, tiled on both axes at 1000px) instead of the views' faded panel,
+   down to the window's foot when the sheet is shorter */
 #character.sheet.container-fluid {
+  min-height: 100dvh;
   padding: 1rem max(1rem, (100% - 84rem) / 2) 3rem;
+  background: url("../images/paper.webp") 0 0 / 1000px repeat var(--paper);
 }
 
 #character.sheet :is(h2, h3) {
@@ -59,9 +70,9 @@
   margin: 0;
   padding: 0.25rem 0.55rem 0.3rem;
   border: 1.4px solid var(--rule);
-  border-radius: var(--radius);
-  background: var(--field-bg);
-  box-shadow: 2px 2px 0 var(--hard-shadow);
+  border-image: var(--field-frame);
+  background: none;
+  filter: drop-shadow(2px 2px 0 var(--hard-shadow));
   color: var(--ink);
   font-family: var(--serif);
 }
@@ -346,9 +357,9 @@
   width: 3.2rem;
   padding: 0.1rem 0.3rem;
   border: 1.4px solid var(--rule);
-  border-radius: var(--radius);
-  background: var(--field-bg);
-  box-shadow: 2px 2px 0 var(--hard-shadow);
+  border-image: var(--field-frame);
+  background: none;
+  filter: drop-shadow(2px 2px 0 var(--hard-shadow));
   text-align: center;
 }
 
@@ -373,8 +384,7 @@
   margin: 0;
   padding: 0.55rem 0.75rem 0.8rem;
   border: 1.4px solid var(--rule);
-  background: var(--panel-texture) var(--panel-bg);
-  background-size: 384px;
+  background: var(--box-bg);
 }
 
 /* the title centered between an empty column and the buttons */
@@ -421,7 +431,7 @@
   text-transform: uppercase;
 }
 
-/* the taupe band across the stats, with the bevel of the printed one */
+/* the taupe band across the stats, with the bevel and scooped corners of the printed one */
 #character.sheet .band {
   position: relative;
   display: flex;
@@ -430,9 +440,9 @@
   min-height: 1.9rem;
   padding: 0.15rem 0.5rem;
   border: 1.2px solid var(--rule);
-  border-radius: var(--radius);
-  background: linear-gradient(var(--band-top), var(--band-bottom));
-  box-shadow: inset 0 1px 0 var(--band-highlight), 2px 2px 0 var(--hard-shadow);
+  border-image: var(--band-frame);
+  background: none;
+  filter: drop-shadow(2px 2px 0 var(--hard-shadow));
 }
 
 #character.sheet .band h3 {
@@ -624,9 +634,9 @@
   height: 2.1rem;
   padding: 0;
   border: 1.4px solid var(--rule);
-  border-radius: var(--radius);
-  background: var(--field-bg);
-  box-shadow: 2px 2px 0 var(--hard-shadow);
+  border-image: var(--field-frame);
+  background: none;
+  filter: drop-shadow(2px 2px 0 var(--hard-shadow));
   font-family: var(--serif);
   font-size: 1.15rem;
   font-weight: 700;
@@ -772,9 +782,9 @@
   margin: 0;
   padding: 0.35rem 0.6rem;
   border: 1.4px solid var(--rule);
-  border-radius: var(--radius);
-  background: var(--field-bg);
-  box-shadow: 2px 2px 0 var(--hard-shadow);
+  border-image: var(--field-frame);
+  background: none;
+  filter: drop-shadow(2px 2px 0 var(--hard-shadow));
   list-style: none;
 }
 
@@ -824,9 +834,9 @@
   grid-template-columns: minmax(0, 1fr) 3.2rem auto;
   padding: 0.25rem 0.55rem 0.35rem;
   border: 1.4px solid var(--rule);
-  border-radius: var(--radius);
-  background: var(--field-bg);
-  box-shadow: 2px 2px 0 var(--hard-shadow);
+  border-image: var(--field-frame);
+  background: none;
+  filter: drop-shadow(2px 2px 0 var(--hard-shadow));
 }
 
 #character.sheet .weapon-table {
@@ -992,7 +1002,7 @@
   margin-top: var(--gap);
 }
 
-/* below the paper layout: the tabs over a grid of boxes */
+/* below the paper layout: the tabs over a grid of boxes, framed as a field and coloured as a band */
 #character.sheet .tab-bar {
   position: static;
   inset: auto;
@@ -1004,10 +1014,11 @@
   margin: var(--gap) 0;
   padding: 0;
   border: 1.4px solid var(--rule);
-  border-radius: var(--radius);
-  background: var(--panel-texture) var(--panel-bg);
-  background-size: 384px;
-  box-shadow: 2px 2px 0 var(--hard-shadow);
+  border-image: var(--menu-frame);
+  border-radius: 0;
+  background: none;
+  box-shadow: none;
+  filter: drop-shadow(2px 2px 0 var(--hard-shadow));
   overflow: visible;
 }
 
@@ -1031,9 +1042,38 @@
   border-left: 1px solid color-mix(in srgb, var(--rule) 35%, transparent);
 }
 
+/* the open tab in ink. Where it meets the frame's corners (the first tab's outer corners, the
+   last's) its own are scooped too, so they don't poke out of the frame: a mask with one radial
+   gradient per corner, each corner's scoop a variable (a hair, so none, unless set below) */
 #character.sheet .tab-bar button[aria-selected="true"] {
+  --scoop: 5.5px;
+  --tl: 0.01px;
+  --tr: 0.01px;
+  --bl: 0.01px;
+  --br: 0.01px;
   background: var(--ink);
   color: var(--paper);
+  -webkit-mask:
+    radial-gradient(var(--tl) at 0 0, #0000 98%, #000) 0 0 / 51% 51% no-repeat,
+    radial-gradient(var(--tr) at 100% 0, #0000 98%, #000) 100% 0 / 51% 51% no-repeat,
+    radial-gradient(var(--bl) at 0 100%, #0000 98%, #000) 0 100% / 51% 51% no-repeat,
+    radial-gradient(var(--br) at 100% 100%, #0000 98%, #000) 100% 100% / 51% 51% no-repeat;
+  mask:
+    radial-gradient(var(--tl) at 0 0, #0000 98%, #000) 0 0 / 51% 51% no-repeat,
+    radial-gradient(var(--tr) at 100% 0, #0000 98%, #000) 100% 0 / 51% 51% no-repeat,
+    radial-gradient(var(--bl) at 0 100%, #0000 98%, #000) 0 100% / 51% 51% no-repeat,
+    radial-gradient(var(--br) at 100% 100%, #0000 98%, #000) 100% 100% / 51% 51% no-repeat;
+}
+
+/* the tabs in a row: the first tab's left corners, the last's right ones */
+#character.sheet .tab-bar button:first-child {
+  --tl: var(--scoop);
+  --bl: var(--scoop);
+}
+
+#character.sheet .tab-bar button:last-child {
+  --tr: var(--scoop);
+  --br: var(--scoop);
 }
 
 #character.sheet .sections-button {
@@ -1115,7 +1155,8 @@
     grid-auto-flow: row;
     width: min(15rem, calc(100vw - 2rem));
     margin: 0;
-    box-shadow: 0 0.3rem 1rem rgb(0 0 0 / 0.35);
+    /* the hard shadow, and a soft one under it since the menu floats over the sheet */
+    filter: drop-shadow(2px 2px 0 var(--hard-shadow)) drop-shadow(0 0.3rem 0.8rem rgb(0 0 0 / 0.3));
   }
 
   #character.sheet .tab-bar:not(:popover-open) {
@@ -1130,6 +1171,21 @@
   #character.sheet .tab-bar button + button {
     border-left: none;
     border-top: 1px solid color-mix(in srgb, var(--rule) 35%, transparent);
+  }
+
+  /* the menu's tabs in a column: the first tab's top corners, the last's bottom ones */
+  #character.sheet .tab-bar button:first-child {
+    --tl: var(--scoop);
+    --tr: var(--scoop);
+    --bl: 0.01px;
+    --br: 0.01px;
+  }
+
+  #character.sheet .tab-bar button:last-child {
+    --tl: 0.01px;
+    --tr: 0.01px;
+    --bl: var(--scoop);
+    --br: var(--scoop);
   }
 
   /* the open tab's name over its boxes, since the menu hides it */
@@ -1517,18 +1573,24 @@
 @media (prefers-color-scheme: dark) {
   :root[data-view-theme="night"].character-sheet {
     --field-bg: #181512;
-    --band-top: #4a4038;
+    --box-bg: #2c2723;
     --band-bottom: #3a322b;
-    --band-highlight: rgb(255 255 255 / 0.08);
     --hard-shadow: rgb(0 0 0 / 0.55);
+    --field-frame: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24'%3E%3Cpath d='M6 0.7H18A5.3 5.3 0 0 0 23.3 6V18A5.3 5.3 0 0 0 18 23.3H6A5.3 5.3 0 0 0 0.7 18V6A5.3 5.3 0 0 0 6 0.7Z' fill='%23181512' stroke='%23cfc4b2' stroke-width='1.4'/%3E%3C/svg%3E") 8 fill / 8px;
+    --band-frame: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='30' viewBox='0 0 24 30'%3E%3ClinearGradient id='g' x2='0' y2='1'%3E%3Cstop stop-color='%234a4038'/%3E%3Cstop offset='1' stop-color='%233a322b'/%3E%3C/linearGradient%3E%3Cpath d='M6 0.6H18A5.4 5.4 0 0 0 23.4 6V24A5.4 5.4 0 0 0 18 29.4H6A5.4 5.4 0 0 0 0.6 24V6A5.4 5.4 0 0 0 6 0.6Z' fill='url(%23g)' stroke='%23cfc4b2' stroke-width='1.2'/%3E%3Cpath d='M6.4 1.8H17.6' stroke='%23fff' stroke-opacity='0.08'/%3E%3C/svg%3E") 8 fill / 8px;
+    --menu-frame: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24'%3E%3ClinearGradient id='g' x2='0' y2='1'%3E%3Cstop stop-color='%234a4038'/%3E%3Cstop offset='1' stop-color='%233a322b'/%3E%3C/linearGradient%3E%3Cpath d='M6 0.7H18A5.3 5.3 0 0 0 23.3 6V18A5.3 5.3 0 0 0 18 23.3H6A5.3 5.3 0 0 0 0.7 18V6A5.3 5.3 0 0 0 6 0.7Z' fill='url(%23g)' stroke='%23cfc4b2' stroke-width='1.4'/%3E%3C/svg%3E") 8 fill / 8px;
     --failure: #e07a68;
     --check-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%231d1a17' stroke-width='4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='20 6 9 17 4 12'%3E%3C/polyline%3E%3C/svg%3E");
     --hex-empty: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 22 20'%3E%3Cpolygon points='6,1 16,1 21,10 16,19 6,19 1,10' fill='%23181512' stroke='%23cfc4b2' stroke-width='1.4'/%3E%3C/svg%3E");
     --hex-full: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 22 20'%3E%3Cpolygon points='6,1 16,1 21,10 16,19 6,19 1,10' fill='%23181512' stroke='%23cfc4b2' stroke-width='1.4'/%3E%3Cpolygon points='8,4.2 14,4.2 17.6,10 14,15.8 8,15.8 4.4,10' fill='%23e6dfd1'/%3E%3C/svg%3E");
   }
 
-  /* the paper texture multiplied into the dark boxes, so its grain still shows */
-  :root[data-view-theme="night"] #character.sheet :is(.box, .tab-bar),
+  /* the dark canvas shows through, as main does in themes/night.css (section 1 outranks it) */
+  :root[data-view-theme="night"] #character.sheet.container-fluid {
+    background: none;
+  }
+
+  /* the paper texture multiplied into the dark dialog header, so its grain still shows */
   :root[data-view-theme="night"] .roll-dialog header {
     background-blend-mode: multiply;
   }
