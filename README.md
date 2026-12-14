@@ -11,7 +11,7 @@ This is an unofficial, fan-made system. It isn't affiliated with, sponsored or e
 | Path | Contents |
 | --- | --- |
 | `system.json` | System metadata shown in Encounter+ (name, author, version) |
-| `manifest.json` | Install manifest: id and version |
+| `manifest.json` | Install manifest: id, version and release download URL |
 | `entities.json`, `types.json`, `filters.json` | Data model: entity definitions, enumerations, and list filters |
 | `schemas/` | Entity schemas; shared definitions in `schemas/partials/common.json` |
 | `config.json` | System configuration: initiative, combatant bars, status effects, dice outcomes |
@@ -30,6 +30,19 @@ This is an unofficial, fan-made system. It isn't affiliated with, sponsored or e
 ./scripts/build.sh                 # ./vaesen.system
 ./scripts/build.sh ~/Desktop/vaesen.system
 ```
+
+It stops if `manifest.json` and `system.json` disagree on the version, or the download URL doesn't match it.
+
+## Releasing
+
+Releases are built by the Release workflow (`.github/workflows/release.yml`) when a version tag like `0.2.0` is pushed. It checks that the tag matches the version in `manifest.json` and `system.json` and the download URL in `manifest.json`, packs the tagged commit with `git archive` (the same files as `scripts/build.sh`), and publishes a GitHub release with `vaesen.system` and `manifest.json`. `system.json` points at the latest release's manifest, so installed copies see new versions.
+
+```sh
+./scripts/bump-version.sh 0.2.0 --tag   # update manifest.json and system.json, commit, tag
+git push origin main && git push origin 0.2.0
+```
+
+The sheet ships from its committed `sheets/default/dist/`, so rebuild it (`npm run build` in `sheets/default/`) and commit the result before tagging. To rebuild an existing tag's release, run the workflow by hand from the Actions tab with that tag.
 
 ## Credits
 

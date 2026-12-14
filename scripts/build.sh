@@ -40,6 +40,26 @@ esac
 
 cd "$REPO_DIR"
 
+# The same consistency the Release workflow demands of a tagged commit.
+MANIFEST_VERSION=$(jq -r '.version' manifest.json)
+DOWNLOAD=$(jq -r '.download' manifest.json)
+REPO_URL=$(jq -r '.repository' system.json)
+EXPECTED_DOWNLOAD="${REPO_URL%/}/releases/download/${VERSION}/${SYSTEM_ID}.system"
+
+fail=0
+if [ "$MANIFEST_VERSION" != "$VERSION" ]; then
+  echo "version mismatch: system.json is '${VERSION}', manifest.json is '${MANIFEST_VERSION}'" >&2
+  fail=1
+fi
+if [ "$DOWNLOAD" != "$EXPECTED_DOWNLOAD" ]; then
+  echo "manifest.json download is '${DOWNLOAD}', expected '${EXPECTED_DOWNLOAD}'" >&2
+  fail=1
+fi
+if [ "$fail" -ne 0 ]; then
+  echo "Run ./scripts/bump-version.sh ${VERSION} to fix these files." >&2
+  exit 1
+fi
+
 # Stage the working tree into a temporary index, leaving the real one alone.
 export GIT_INDEX_FILE
 GIT_INDEX_FILE=$(mktemp)
