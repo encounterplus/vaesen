@@ -1257,6 +1257,19 @@
 
 /******** 8. The Roll Dialog ********/
 
+/* the backdrop of the app's own dialogs (EP.confirm, the library), not Pico's blurred overlay:
+   the dialog itself is see-through and its ::backdrop dims the sheet */
+.character-sheet dialog.roll-dialog {
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+  background-color: transparent;
+  animation: none;
+}
+
+.character-sheet dialog.roll-dialog::backdrop {
+  background: rgb(0 0 0 / 50%);
+}
+
 .character-sheet dialog.roll-dialog > article {
   width: min(27rem, calc(100vw - 1.5rem));
   max-height: calc(100vh - 2rem);
@@ -1447,6 +1460,7 @@
 
 /******** 9. The Outcome Card and the Status Line ********/
 
+/* centered at the foot of the screen */
 .character-sheet .outcome {
   position: fixed;
   right: 1rem;
@@ -1454,7 +1468,7 @@
   left: 1rem;
   z-index: 102;
   max-width: 25rem;
-  margin: 0 0 0 auto;
+  margin: 0 auto;
   padding: 0 0.9rem 0.8rem;
   border: 1.4px solid var(--rule);
   border-radius: var(--radius);
@@ -1572,17 +1586,12 @@
   color: white;
 }
 
+/* a phone: above the round button that opens the tabs' menu */
 @media (max-width: 599px) {
   .character-sheet .outcome {
-    right: 5rem;
-    left: 0.75rem;
-  }
-}
-
-@media (max-width: 420px) {
-  .character-sheet .outcome {
     right: 0.75rem;
-    bottom: 5rem;
+    bottom: 5.1rem;
+    left: 0.75rem;
   }
 }
 

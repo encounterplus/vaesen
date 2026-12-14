@@ -258,6 +258,7 @@ write("character.json", {"tabs": [
               toggle("data.advantageUsed", "Character.AdvantageUsed")),
         group(number("data.resources", "Common.Resources"), number("data.capitalSpent", "Character.CapitalSpent"), number("data.experience", "Character.Experience")),
         group(area("data.description", 4), title="Common.Description"),
+        notes(),
     ]},
     {"title": "Character.TabAttributes", "icon": "dice", "sections": [
         attributes_group(),

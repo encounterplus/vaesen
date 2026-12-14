@@ -138,6 +138,16 @@
             }
           ],
           "title": "Common.Description"
+        },
+        {
+          "type": "group",
+          "fields": [
+            {
+              "type": "textArea",
+              "attribute": "notes"
+            }
+          ],
+          "title": "Common.Notes"
         }
       ]
     },
