@@ -80,8 +80,24 @@
               "title": "Character.Memento"
             },
             {
+              "title": "Character.MementoUsed",
+              "type": "toggle",
+              "attribute": "data.mementoUsed"
+            }
+          ]
+        },
+        {
+          "type": "group",
+          "fields": [
+            {
               "attribute": "data.advantage",
               "title": "Character.Advantage"
+            },
+            {
+              "title": "Character.AdvantageSkill",
+              "type": "picker",
+              "attribute": "data.advantageSkill",
+              "attributeType": "Skill"
             },
             {
               "title": "Character.AdvantageUsed",

@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en" class="character-sheet">
+<!--
+  The Vaesen character sheet, rendered by Svelte: /sheets/default/?id=<character-id>, the same in the
+  app and in a browser. The app serves the build, dist/ (see sheet.json); this is its source.
+
+  The SDK comes from the app and the system's styles from the system, never from the bundle:
+  default.css as the views have it, sheet.css the sheet's own layout (the paper character sheet's).
+  No data-theme: Pico follows the app's interface, as in the views. night.css applies only with the
+  night view theme under a dark interface (the SDK sets data-view-theme from the app's choice).
+-->
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Character</title>
+  <link href="/systems/vaesen/styles/pico.min.css" rel="stylesheet" type="text/css">
+  <link href="/systems/vaesen/styles/default.css" rel="stylesheet" type="text/css">
+  <link href="/systems/vaesen/styles/sheet.css" rel="stylesheet" type="text/css">
+  <link href="/systems/vaesen/styles/themes/night.css" rel="stylesheet" type="text/css">
+  <script type="module" crossorigin src="./assets/index-BLItyR48.js"></script>
+</head>
+
+<body>
+  <div id="app"></div>
+  <script src="/_app/js/ep.js"></script>
+  <!-- the SDK's UI in a browser: the library dialog EP.pick shows, the banner with each roll's result -->
+  <script src="/_app/js/ep-ui.js"></script>
+</body>
+</html>

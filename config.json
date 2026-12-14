@@ -69,6 +69,11 @@
     },
     "Character": {
       "role": "friendly",
+      // the character sheet (sheets/default); the GM card (views/character.html) links to it
+      "view": {
+        "renderer": "html",
+        "sheet": "default"
+      },
       "collection": {
         "image": "token",
         "detail": "{{data.archetype}}"

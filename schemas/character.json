@@ -42,9 +42,13 @@
     "resources": { "type": "integer", "min": 1, "max": 8 },
     "capitalSpent": { "type": "integer", "min": 0 },
     "experience": { "type": "integer", "min": 0 },
+    // the Advantage of this mystery, the skill it is tied to (the next one must be another skill), and
+    // whether it was used this session; the memento heals two Conditions once per session
     "advantage": "string",
+    "advantageSkill": "Skill",
     "advantageUsed": "boolean",
     "memento": "string",
+    "mementoUsed": "boolean",
     // personal gear is kept between mysteries, temporary gear is bought for one
     "personalGear": { "type": [{ "ref": "Item", "properties": { "bonus": "integer", "skills": ["Skill"], "effect": "string" } }], "ids": true },
     "temporaryGear": { "type": [{ "ref": "Item", "properties": { "bonus": "integer", "skills": ["Skill"], "effect": "string" } }], "ids": true },

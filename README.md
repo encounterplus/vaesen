@@ -1,6 +1,6 @@
 # Vaesen game system for Encounter+
 
-An unofficial Vaesen system: entity types for characters, vaesen, NPCs and animals, the Society's headquarters, archetypes, talents, magical powers, weapons, armor, items, critical injuries, headquarters upgrades, rules and tables. A character sheet will follow; for now characters open as a GM card.
+An unofficial Vaesen system: entity types for characters, vaesen, NPCs and animals, the Society's headquarters, archetypes, talents, magical powers, weapons, armor, items, critical injuries, headquarters upgrades, rules and tables. Characters have an interactive sheet (`sheets/default/`): dice pools with Conditions, talents, gear and the Advantage, pushed rolls, Fear tests, attacks and critical injuries.
 
 **This system contains no game content.** Vaesen has no free rules reference (SRD), so no vaesen, archetypes, talents, powers or gear from the books are included. Enter your own content from the books you own, or import modules.
 
@@ -20,6 +20,7 @@ This is an unofficial, fan-made system. It isn't affiliated with, sponsored or e
 | `styles/`, `themes/`, `fonts/`, `images/`, `icons/` | Presentation assets |
 | `lang/` | Localization strings (`en.json`) |
 | `scripts/` | Build and development scripts |
+| `sheets/default/` | The character sheet (Svelte over the Encounter+ sheet SDK); the app serves its `dist/` |
 
 ## Building
 

@@ -1,0 +1,1540 @@
+/*
+ Vaesen character sheet (sheets/default), on top of default.css
+ ----------------------------------------------------------------
+ The paper character sheet: grey boxes with their titles in the serif capitals, taupe bands across
+ the stats (ATTRIBUTES, SKILLS, the Conditions), white fields with a label in the corner and a hard
+ shadow, round Condition boxes and hexagonal experience boxes. Like the views, the sheet follows
+ the app's interface: the paper on the dark canvas, or with the night view theme under a dark
+ interface (themes/night.css, and section 10 here) light ink on the dark canvas. Colors are
+ variables, so the night theme only redefines them.
+
+ contents
+   1. palette and the page
+   2. fields, inputs and buttons
+   3. boxes and bands
+   4. the header: name, archetype, experience
+   5. the stats: attributes, Conditions, skills
+   6. lists and tables: talents, injuries, gear, weapons
+   7. layout: the paper on a wide page, tabs below it
+   8. the roll dialog
+   9. the outcome card and the status line
+  10. the night view theme
+ */
+
+/******** 1. Palette and the Page ********/
+
+.character-sheet {
+  --field-bg: #fffef9;
+  --band-top: #d9d0c3;
+  --band-highlight: rgb(255 255 255 / 0.45);
+  --check-icon: var(--pico-icon-checkbox);
+  --hex-empty: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 22 20'%3E%3Cpolygon points='6,1 16,1 21,10 16,19 6,19 1,10' fill='%23fffef9' stroke='%232e231e' stroke-width='1.4'/%3E%3C/svg%3E");
+  --hex-full: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 22 20'%3E%3Cpolygon points='6,1 16,1 21,10 16,19 6,19 1,10' fill='%23fffef9' stroke='%232e231e' stroke-width='1.4'/%3E%3Cpolygon points='8,4.2 14,4.2 17.6,10 14,15.8 8,15.8 4.4,10' fill='%232e231e'/%3E%3C/svg%3E");
+  --band-bottom: #c6baab;
+  --hard-shadow: rgb(46 35 30 / 0.32);
+  --success: #3d6b3a;
+  --line: 1.6rem; /* the ruling of the text fields */
+  --radius: 3px;
+  --gap: 1rem;
+}
+
+/* wider than a view's 62rem: the paper sheet is landscape */
+#character.sheet.container-fluid {
+  padding: 1rem max(1rem, (100% - 84rem) / 2) 3rem;
+}
+
+#character.sheet :is(h2, h3) {
+  margin: 0;
+}
+
+/******** 2. Fields, Inputs and Buttons ********/
+
+/* a white field with its label in the top left corner, as printed */
+#character.sheet .field {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 0.05rem;
+  min-width: 0;
+  margin: 0;
+  padding: 0.25rem 0.55rem 0.3rem;
+  border: 1.4px solid var(--rule);
+  border-radius: var(--radius);
+  background: var(--field-bg);
+  box-shadow: 2px 2px 0 var(--hard-shadow);
+  color: var(--ink);
+  font-family: var(--serif);
+}
+
+#character.sheet .field-label {
+  font-family: var(--sans);
+  font-size: 0.62rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  line-height: 1.3;
+  text-transform: uppercase;
+  color: var(--ink);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+#character.sheet .field-value {
+  display: flex;
+  align-items: center;
+  gap: 0.3rem;
+  min-height: 1.6rem;
+  font-size: 0.95rem;
+}
+
+#character.sheet .field-value .placeholder {
+  color: var(--ink-soft);
+}
+
+/* inputs: bare inside fields and boxes, the field draws the frame */
+#character.sheet :is(input:not([type="checkbox"], [type="radio"]), select, textarea) {
+  width: 100%;
+  height: auto;
+  margin: 0;
+  padding: 0.1rem 0.2rem;
+  border: none;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+  color: var(--ink);
+  font-family: var(--serif);
+  font-size: 0.95rem;
+  line-height: 1.5;
+}
+
+#character.sheet :is(input, textarea)::placeholder {
+  color: var(--ink-soft);
+  opacity: 0.75;
+}
+
+#character.sheet :is(input:not([type="checkbox"], [type="radio"]), select, textarea):focus {
+  outline: 1.5px solid color-mix(in srgb, var(--ink) 55%, transparent);
+  outline-offset: 1px;
+  box-shadow: none;
+}
+
+#character.sheet :is(input, select, textarea):disabled {
+  opacity: 1;
+  cursor: default;
+}
+
+#character.sheet input[type="number"] {
+  -moz-appearance: textfield;
+}
+
+#character.sheet input[type="number"]::-webkit-inner-spin-button,
+#character.sheet input[type="number"]::-webkit-outer-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+
+#character.sheet select {
+  padding-right: 1.4rem;
+  background-image: var(--pico-icon-chevron);
+  background-position: center right 0.2rem;
+  background-size: 0.9rem auto;
+  background-repeat: no-repeat;
+}
+
+/* the ruled lines of the long fields */
+#character.sheet .field.ruled textarea {
+  min-height: calc(var(--line) * 2);
+  padding: 0 0.1rem;
+  line-height: var(--line);
+  background-image: repeating-linear-gradient(to bottom, transparent 0 calc(var(--line) - 1px), color-mix(in srgb, var(--rule) 22%, transparent) calc(var(--line) - 1px) var(--line));
+  background-attachment: local;
+  resize: vertical;
+  field-sizing: content;
+}
+
+/* a plain checkbox: a small square in ink */
+#character.sheet input[type="checkbox"],
+.character-sheet .roll-dialog input[type="checkbox"],
+.character-sheet .outcome input[type="checkbox"] {
+  flex: none;
+  width: 1rem;
+  height: 1rem;
+  margin: 0;
+  border: 1.4px solid var(--rule);
+  border-radius: 2px;
+  background-color: var(--field-bg);
+  box-shadow: none;
+  cursor: pointer;
+}
+
+#character.sheet input[type="checkbox"]:checked,
+.character-sheet .roll-dialog input[type="checkbox"]:checked,
+.character-sheet .outcome input[type="checkbox"]:checked {
+  border-color: var(--rule);
+  background-color: var(--ink);
+  background-image: var(--check-icon);
+}
+
+/* the Condition boxes: rings, filled with a dot when ticked */
+#character.sheet input[type="checkbox"].round {
+  width: 1.2rem;
+  height: 1.2rem;
+  border-radius: 50%;
+  background-image: none;
+}
+
+#character.sheet input[type="checkbox"].round:checked {
+  background: var(--ink);
+  box-shadow: inset 0 0 0 2.5px var(--field-bg);
+}
+
+/* the experience boxes: hexagons */
+#character.sheet input[type="checkbox"].hex {
+  width: 1.35rem;
+  height: 1.2rem;
+  border: none;
+  border-radius: 0;
+  background: var(--hex-empty) center / contain no-repeat;
+}
+
+#character.sheet input[type="checkbox"].hex:checked {
+  background-image: var(--hex-full);
+}
+
+/* buttons: Pico's filled buttons only where the sheet asks for them (.primary) */
+.character-sheet :is(.icon-button, .link-button, .roll-name, .dice-pill, .segment) {
+  width: auto;
+  margin: 0;
+  border: none;
+  border-radius: var(--radius);
+  background: transparent;
+  box-shadow: none;
+  color: var(--ink);
+  line-height: 1.2;
+  cursor: pointer;
+}
+
+.character-sheet :is(.icon-button, .link-button, .roll-name, .dice-pill, .segment):focus-visible {
+  outline: 1.5px solid var(--ink);
+  outline-offset: 1px;
+  box-shadow: none;
+}
+
+.character-sheet :is(.icon-button, .link-button, .dice-pill):disabled {
+  opacity: 0.35;
+  cursor: default;
+}
+
+.character-sheet .icon-button {
+  display: inline-grid;
+  place-items: center;
+  flex: none;
+  width: 1.8rem;
+  height: 1.8rem;
+  padding: 0;
+}
+
+.character-sheet .icon-button:not(:disabled):hover {
+  background: color-mix(in srgb, var(--ink) 10%, transparent);
+}
+
+.character-sheet .icon {
+  width: 1.05rem;
+  height: 1.05rem;
+}
+
+.character-sheet .icon-button.remove {
+  color: var(--ink-soft);
+}
+
+.character-sheet .icon-button.remove:hover {
+  color: var(--failure);
+}
+
+.character-sheet .link-button {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  padding: 0.15rem 0.35rem;
+  font-family: var(--sans);
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+
+.character-sheet .link-button:not(:disabled):hover {
+  background: color-mix(in srgb, var(--ink) 10%, transparent);
+}
+
+.character-sheet .link-button .icon {
+  width: 0.95rem;
+  height: 0.95rem;
+}
+
+/* a name that opens the roll dialog: the printed label, underlined dotted as the views' roll links */
+.character-sheet .roll-name {
+  padding: 0;
+  font-family: var(--serif);
+  font-weight: 700;
+  text-align: left;
+  text-decoration: underline dotted color-mix(in srgb, var(--ink) 45%, transparent);
+  text-underline-offset: 0.22em;
+}
+
+.character-sheet .roll-name:hover {
+  text-decoration-style: solid;
+}
+
+#character.sheet a.reference {
+  text-decoration-color: color-mix(in srgb, var(--ink) 40%, transparent);
+}
+
+#character.sheet .empty {
+  margin: 0.2rem 0;
+  color: var(--ink-soft);
+  font-family: var(--sans);
+  font-size: 0.8rem;
+  font-style: italic;
+  list-style: none;
+}
+
+#character.sheet small {
+  display: block;
+  color: var(--ink-soft);
+  font-family: var(--sans);
+  font-size: 0.72rem;
+  line-height: 1.35;
+}
+
+#character.sheet .tag {
+  display: inline-block;
+  margin-left: 0.35rem;
+  padding: 0 0.35rem;
+  border: 1px solid color-mix(in srgb, var(--rule) 45%, transparent);
+  border-radius: 2px;
+  font-family: var(--sans);
+  font-size: 0.62rem;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  vertical-align: 0.12em;
+}
+
+#character.sheet .warning,
+.character-sheet .roll-dialog .warning {
+  color: var(--failure);
+  font-family: var(--sans);
+  font-size: 0.78rem;
+  font-weight: 600;
+}
+
+#character.sheet .inline-field,
+#character.sheet label.used {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  margin: 0;
+  font-family: var(--sans);
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+#character.sheet .inline-field input {
+  width: 3.2rem;
+  padding: 0.1rem 0.3rem;
+  border: 1.4px solid var(--rule);
+  border-radius: var(--radius);
+  background: var(--field-bg);
+  box-shadow: 2px 2px 0 var(--hard-shadow);
+  text-align: center;
+}
+
+#character.sheet .inline-field select {
+  width: auto;
+  min-width: 9rem;
+  border: 1.4px solid var(--rule);
+  border-radius: var(--radius);
+  background-color: var(--field-bg);
+  font-size: 0.85rem;
+  text-transform: none;
+}
+
+/******** 3. Boxes and Bands ********/
+
+/* the grey box of the character sheet, its title in the serif capitals */
+#character.sheet .box {
+  display: flex;
+  flex-direction: column;
+  gap: 0.55rem;
+  min-width: 0;
+  margin: 0;
+  padding: 0.55rem 0.75rem 0.8rem;
+  border: 1.4px solid var(--rule);
+  background: var(--panel-texture) var(--panel-bg);
+  background-size: 384px;
+}
+
+/* the title centered between an empty column and the buttons */
+#character.sheet .box-head {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  gap: 0.3rem;
+  min-height: 1.8rem;
+}
+
+#character.sheet .box-head h2 {
+  grid-column: 2;
+  font-family: var(--serif);
+  font-size: 1.05rem;
+  font-weight: 700;
+  letter-spacing: 0.13em;
+  line-height: 1.2;
+  text-align: center;
+  text-transform: uppercase;
+}
+
+#character.sheet .box-actions {
+  grid-column: 3;
+  justify-self: end;
+  display: flex;
+  gap: 0.1rem;
+  margin-right: -0.35rem;
+}
+
+#character.sheet .box-foot {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 0.25rem 0.6rem;
+}
+
+#character.sheet .sub-title {
+  font-family: var(--serif);
+  font-size: 0.9rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-align: center;
+  text-transform: uppercase;
+}
+
+/* the taupe band across the stats, with the bevel of the printed one */
+#character.sheet .band {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 1.9rem;
+  padding: 0.15rem 0.5rem;
+  border: 1.2px solid var(--rule);
+  border-radius: var(--radius);
+  background: linear-gradient(var(--band-top), var(--band-bottom));
+  box-shadow: inset 0 1px 0 var(--band-highlight), 2px 2px 0 var(--hard-shadow);
+}
+
+#character.sheet .band h3 {
+  font-family: var(--serif);
+  font-size: 0.95rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-align: center;
+  text-transform: uppercase;
+}
+
+/******** 4. The Header: Name, Archetype, Experience ********/
+
+#character.sheet .sheet-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: stretch;
+  gap: var(--gap);
+  margin-bottom: var(--gap);
+}
+
+#character.sheet .portrait {
+  flex: none;
+  width: 6.5rem;
+  height: 6.5rem;
+  border: 1.4px solid var(--rule);
+  border-radius: 50%;
+  box-shadow: 2px 2px 0 var(--hard-shadow);
+  object-fit: cover;
+}
+
+#character.sheet .who {
+  display: flex;
+  flex: 1 1 22rem;
+  flex-direction: column;
+  justify-content: center;
+  gap: 0.5rem;
+  min-width: 0;
+}
+
+#character.sheet input.character-name {
+  padding: 0 0.1rem;
+  border-bottom: 1.4px solid var(--rule);
+  font-family: var(--title);
+  font-size: 2.6rem;
+  line-height: 1.15;
+  letter-spacing: 0.01em;
+  text-transform: uppercase;
+}
+
+#character.sheet .who-fields {
+  display: grid;
+  grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
+  gap: 0.6rem;
+}
+
+#character.sheet .archetype .field-value {
+  justify-content: space-between;
+}
+
+#character.sheet .archetype .icon-button {
+  width: 1.5rem;
+  height: 1.5rem;
+}
+
+#character.sheet .age select {
+  padding-left: 0;
+}
+
+#character.sheet .experience {
+  flex: 0 1 26rem;
+  justify-content: center;
+}
+
+#character.sheet .experience .checks {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.35rem 0.7rem;
+}
+
+#character.sheet .experience .run {
+  display: inline-flex;
+  gap: 0.12rem;
+}
+
+#character.sheet .experience-foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+#character.sheet .xp-count {
+  font-family: var(--sans);
+  font-size: 0.75rem;
+  color: var(--ink-soft);
+}
+
+/******** 5. The Stats: Attributes, Conditions, Skills ********/
+
+#character.sheet .stats {
+  gap: 0.6rem;
+  padding: 0.75rem;
+}
+
+#character.sheet .stats .row {
+  display: grid;
+  gap: 0.4rem 0;
+}
+
+#character.sheet .stats .row.four {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+
+#character.sheet .stats .row.two {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.6rem;
+}
+
+/* the columns of the printed sheet: a thin rule between each */
+#character.sheet .stats .row.four > * {
+  padding: 0 0.6rem;
+}
+
+#character.sheet .stats .row.four > * + * {
+  border-left: 1.2px solid color-mix(in srgb, var(--rule) 60%, transparent);
+}
+
+#character.sheet .attribute {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  min-height: 2.6rem;
+}
+
+/* a skill: the name over the dice it rolls, the score's box beside them */
+#character.sheet .skill {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  grid-template-rows: auto auto;
+  align-items: center;
+  column-gap: 0.4rem;
+  min-height: 2.9rem;
+  padding-block: 0.2rem;
+}
+
+#character.sheet .skill input.score {
+  grid-column: 2;
+  grid-row: 1 / 3;
+}
+
+#character.sheet .skill .dice-pill {
+  grid-column: 1;
+  justify-self: start;
+}
+
+#character.sheet .attribute .roll-name {
+  flex: 1;
+  font-size: 1.1rem;
+}
+
+#character.sheet .skill .roll-name {
+  min-width: 0;
+  font-size: 0.93rem;
+  line-height: 1.25;
+}
+
+/* the middle skill of each column shaded, as printed */
+#character.sheet .skill.shaded {
+  margin: 0 -0.6rem;
+  padding-inline: 0.6rem;
+  background: color-mix(in srgb, var(--band-bottom) 45%, transparent);
+}
+
+/* the archetype's key attribute and key skill: the book's diamond before the name */
+#character.sheet :is(.attribute, .skill).key .roll-name::before {
+  content: "\2756";
+  display: inline-block;
+  margin-right: 0.3rem;
+  font-size: 0.75em;
+  vertical-align: 0.1em;
+  text-decoration: none;
+}
+
+/* a score's box: white, notched by its shadow */
+#character.sheet input.score {
+  flex: none;
+  width: 2.9rem;
+  height: 2.1rem;
+  padding: 0;
+  border: 1.4px solid var(--rule);
+  border-radius: var(--radius);
+  background: var(--field-bg);
+  box-shadow: 2px 2px 0 var(--hard-shadow);
+  font-family: var(--serif);
+  font-size: 1.15rem;
+  font-weight: 700;
+  text-align: center;
+}
+
+/* the dice a skill rolls, which roll it at once */
+.character-sheet .dice-pill {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  gap: 0.2rem;
+  padding: 0 0.35rem 0 0.2rem;
+  border: 1px solid color-mix(in srgb, var(--rule) 30%, transparent);
+  border-radius: 999px;
+  color: var(--ink-soft);
+  font-family: var(--sans);
+  font-size: 0.68rem;
+  font-weight: 600;
+  line-height: 1.5;
+}
+
+.character-sheet .dice-pill .icon {
+  width: 0.85rem;
+  height: 0.85rem;
+}
+
+.character-sheet .dice-pill:not(:disabled):hover {
+  border-color: var(--ink);
+  background: var(--ink);
+  color: var(--paper);
+}
+
+#character.sheet .conditions {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+  min-width: 0;
+  container: conditions / inline-size;
+}
+
+/* the four boxes in a row, or two by two when they don't fit */
+#character.sheet .condition-boxes {
+  display: grid;
+  grid-template-columns: repeat(2, max-content);
+  justify-content: space-around;
+  gap: 0.35rem 1.2rem;
+  padding: 0.1rem 0.3rem;
+}
+
+@container conditions (min-width: 24rem) {
+  #character.sheet .condition-boxes {
+    grid-template-columns: repeat(4, max-content);
+    justify-content: space-between;
+    gap: 0.35rem 0.5rem;
+  }
+}
+
+#character.sheet .conditions-foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  min-height: 1.4rem;
+}
+
+#character.sheet label.condition {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  margin: 0;
+  font-family: var(--serif);
+  font-size: 0.88rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+#character.sheet label.condition:has(:checked) span {
+  text-decoration: underline;
+  text-decoration-thickness: 1.5px;
+  text-underline-offset: 0.2em;
+}
+
+#character.sheet label.condition.broken:has(:checked) span {
+  color: var(--failure);
+}
+
+#character.sheet .penalty {
+  margin: 0;
+  padding-left: 0.3rem;
+  color: var(--failure);
+  font-family: var(--sans);
+  font-size: 0.72rem;
+}
+
+#character.sheet .conditions-foot .link-button {
+  margin-left: auto;
+}
+
+/* narrow: each attribute with its skills, two to a row, one on a phone */
+#character.sheet .stats .row.groups {
+  grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr));
+  gap: 0.6rem 1rem;
+}
+
+#character.sheet .stats .group {
+  display: flex;
+  flex-direction: column;
+  padding: 0.1rem 0.5rem 0.3rem;
+  border: 1px solid color-mix(in srgb, var(--rule) 30%, transparent);
+  background: color-mix(in srgb, var(--field-bg) 40%, transparent);
+}
+
+#character.sheet .stats .group .attribute {
+  border-bottom: 1.2px solid color-mix(in srgb, var(--rule) 60%, transparent);
+}
+
+/* each skill on one line: the name, its dice, the score */
+#character.sheet .stats .group .skill {
+  grid-template-columns: minmax(0, 1fr) auto auto;
+  grid-template-rows: auto;
+  min-height: 2.5rem;
+}
+
+#character.sheet .stats .group .skill .dice-pill {
+  grid-column: 2;
+  grid-row: 1;
+}
+
+#character.sheet .stats .group .skill input.score {
+  grid-column: 3;
+  grid-row: 1;
+}
+
+#character.sheet .stats .group .skill.shaded {
+  margin: 0 -0.5rem;
+  padding-inline: 0.5rem;
+}
+
+/******** 6. Lists and Tables: Talents, Injuries, Gear, Weapons ********/
+
+#character.sheet ul.entries {
+  margin: 0;
+  padding: 0.35rem 0.6rem;
+  border: 1.4px solid var(--rule);
+  border-radius: var(--radius);
+  background: var(--field-bg);
+  box-shadow: 2px 2px 0 var(--hard-shadow);
+  list-style: none;
+}
+
+#character.sheet ul.entries > li {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.4rem;
+  margin: 0;
+  padding: 0.3rem 0;
+  list-style: none;
+}
+
+#character.sheet ul.entries > li + li {
+  border-top: 1px solid color-mix(in srgb, var(--rule) 22%, transparent);
+}
+
+#character.sheet ul.entries > li.deadly {
+  box-shadow: inset 3px 0 0 var(--failure);
+  padding-left: 0.5rem;
+}
+
+#character.sheet .entry-text {
+  flex: 1;
+  min-width: 0;
+  font-size: 0.92rem;
+}
+
+#character.sheet .entry-flags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.2rem 0.9rem;
+  margin-top: 0.15rem;
+}
+
+#character.sheet .entry-flags label {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  margin: 0;
+  font-family: var(--sans);
+  font-size: 0.72rem;
+}
+
+/* the gear and weapon tables: a white field with ruled rows, the column titles in small capitals */
+#character.sheet .sheet-table {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 3.2rem auto;
+  padding: 0.25rem 0.55rem 0.35rem;
+  border: 1.4px solid var(--rule);
+  border-radius: var(--radius);
+  background: var(--field-bg);
+  box-shadow: 2px 2px 0 var(--hard-shadow);
+}
+
+#character.sheet .weapon-table {
+  grid-template-columns: minmax(0, 1fr) 3.4rem 3.4rem 3.2rem auto;
+}
+
+#character.sheet :is(.table-head, .table-row) {
+  display: grid;
+  grid-column: 1 / -1;
+  grid-template-columns: subgrid;
+  align-items: center;
+  column-gap: 0.35rem;
+}
+
+#character.sheet .table-head {
+  font-family: var(--sans);
+  font-size: 0.62rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+#character.sheet .table-row {
+  min-height: 2.2rem;
+  padding: 0.15rem 0;
+  border-top: 1px solid color-mix(in srgb, var(--rule) 22%, transparent);
+}
+
+#character.sheet .sheet-table .empty {
+  grid-column: 1 / -1;
+  border-top: 1px solid color-mix(in srgb, var(--rule) 22%, transparent);
+  padding-top: 0.3rem;
+}
+
+#character.sheet .sheet-table .num {
+  text-align: center;
+}
+
+#character.sheet .sheet-table input.num {
+  padding: 0.1rem 0;
+  border-bottom: 1px dotted color-mix(in srgb, var(--rule) 40%, transparent);
+}
+
+#character.sheet .name-cell {
+  min-width: 0;
+  font-size: 0.92rem;
+}
+
+#character.sheet .row-buttons {
+  display: flex;
+}
+
+#character.sheet .icon-button.attack {
+  color: var(--ink);
+}
+
+/* the relationships: a ruled field each, the other player character's name as its label */
+#character.sheet .relationships .rows {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+#character.sheet .row-head {
+  display: flex;
+  align-items: center;
+  gap: 0.3rem;
+}
+
+#character.sheet input.field-label-input {
+  padding: 0;
+  font-family: var(--sans);
+  font-size: 0.66rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+#character.sheet .row-head .icon-button {
+  width: 1.4rem;
+  height: 1.4rem;
+}
+
+#character.sheet .identity {
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+}
+
+#character.sheet .resource-fields {
+  display: grid;
+  grid-template-columns: 3.6rem minmax(0, 1fr) 3.8rem 4.4rem;
+  gap: 0.45rem;
+}
+
+#character.sheet .resource-fields .field-value,
+#character.sheet .resource-fields input {
+  justify-content: center;
+  text-align: center;
+}
+
+#character.sheet .resource-fields .living .field-value {
+  justify-content: flex-start;
+  font-size: 0.85rem;
+}
+
+#character.sheet .resources .inline-field {
+  align-self: flex-end;
+}
+
+#character.sheet .armor-fields {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 6.4rem 4.6rem auto;
+  align-items: center;
+  gap: 0.45rem;
+}
+
+#character.sheet .armor-fields .num input {
+  text-align: center;
+}
+
+#character.sheet .advantage-foot {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.4rem 0.8rem;
+}
+
+#character.sheet .caps-note {
+  margin-top: 0.1rem;
+}
+
+/******** 7. Layout: the Paper on a Wide Page, Tabs below It ********/
+
+/* the printed layout: a third on the left, the stats and the boxes in pairs on the right */
+#character.sheet .paper {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 2.05fr);
+  align-items: start;
+  gap: var(--gap);
+}
+
+#character.sheet :is(.paper-side, .paper-main, .stack) {
+  display: flex;
+  flex-direction: column;
+  gap: var(--gap);
+  min-width: 0;
+}
+
+#character.sheet .pair {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: stretch;
+  gap: var(--gap);
+}
+
+#character.sheet .stack > .box:last-child {
+  flex: 1;
+}
+
+#character.sheet .paper + .notes {
+  margin-top: var(--gap);
+}
+
+/* below the paper layout: the tabs over a grid of boxes */
+#character.sheet .tab-bar {
+  position: static;
+  inset: auto;
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: minmax(0, 1fr);
+  width: auto;
+  height: auto;
+  margin: var(--gap) 0;
+  padding: 0;
+  border: 1.4px solid var(--rule);
+  border-radius: var(--radius);
+  background: var(--panel-texture) var(--panel-bg);
+  background-size: 384px;
+  box-shadow: 2px 2px 0 var(--hard-shadow);
+  overflow: visible;
+}
+
+#character.sheet .tab-bar button {
+  width: auto;
+  margin: 0;
+  padding: 0.5rem 0.4rem;
+  border: none;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+  color: var(--ink);
+  font-family: var(--serif);
+  font-size: 0.85rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+#character.sheet .tab-bar button + button {
+  border-left: 1px solid color-mix(in srgb, var(--rule) 35%, transparent);
+}
+
+#character.sheet .tab-bar button[aria-selected="true"] {
+  background: var(--ink);
+  color: var(--paper);
+}
+
+#character.sheet .sections-button {
+  display: none;
+}
+
+#character.sheet .tab-panel {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 21rem), 1fr));
+  align-items: start;
+  gap: var(--gap);
+}
+
+#character.sheet:not(.wide) > .stats {
+  margin-bottom: 0;
+}
+
+/* a phone: less margin, a smaller name, the tabs a menu behind the round button */
+@media (max-width: 599px) {
+  .character-sheet {
+    --gap: 0.75rem;
+  }
+
+  #character.sheet.container-fluid {
+    padding: 0.75rem 0.75rem 5.5rem;
+  }
+
+  #character.sheet .portrait {
+    width: 4.5rem;
+    height: 4.5rem;
+  }
+
+  #character.sheet .who {
+    flex-basis: 12rem;
+  }
+
+  #character.sheet input.character-name {
+    font-size: 2rem;
+  }
+
+  #character.sheet .who-fields {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  #character.sheet .experience {
+    flex-basis: 100%;
+  }
+
+  #character.sheet .box {
+    padding-inline: 0.55rem;
+  }
+
+  #character.sheet .sections-button {
+    position: fixed;
+    right: 1rem;
+    bottom: 1rem;
+    z-index: 101;
+    display: grid;
+    place-items: center;
+    width: 3.3rem;
+    height: 3.3rem;
+    margin: 0;
+    padding: 0;
+    border: 1.4px solid var(--paper);
+    border-radius: 50%;
+    background: var(--ink);
+    box-shadow: 0 0.2rem 0.75rem rgb(0 0 0 / 0.4);
+    color: var(--paper);
+  }
+
+  #character.sheet .sections-button .icon {
+    width: 1.4rem;
+    height: 1.4rem;
+  }
+
+  #character.sheet .tab-bar {
+    position: fixed;
+    inset: auto 1rem 5.1rem auto;
+    grid-auto-flow: row;
+    width: min(15rem, calc(100vw - 2rem));
+    margin: 0;
+    box-shadow: 0 0.3rem 1rem rgb(0 0 0 / 0.35);
+  }
+
+  #character.sheet .tab-bar:not(:popover-open) {
+    display: none;
+  }
+
+  #character.sheet .tab-bar button {
+    padding: 0.7rem 1rem;
+    text-align: left;
+  }
+
+  #character.sheet .tab-bar button + button {
+    border-left: none;
+    border-top: 1px solid color-mix(in srgb, var(--rule) 35%, transparent);
+  }
+
+  /* the open tab's name over its boxes, since the menu hides it */
+  #character.sheet .tab-panel {
+    margin-top: var(--gap);
+  }
+
+  #character.sheet .resource-fields {
+    grid-template-columns: 4.5rem minmax(0, 1fr);
+  }
+
+  #character.sheet .weapon-table {
+    grid-template-columns: minmax(0, 1fr) 2.6rem 2.6rem 2.6rem auto;
+  }
+
+  #character.sheet .armor-fields {
+    grid-template-columns: minmax(0, 1fr) 4.6rem 4rem auto;
+  }
+}
+
+/******** 8. The Roll Dialog ********/
+
+.character-sheet dialog.roll-dialog > article {
+  width: min(27rem, calc(100vw - 1.5rem));
+  max-height: calc(100vh - 2rem);
+  margin: 0;
+  padding: 0 1rem 1rem;
+  border: 1.4px solid var(--rule);
+  border-radius: var(--radius);
+  background: var(--paper);
+  box-shadow: 0 0.6rem 2rem rgb(0 0 0 / 0.35);
+  color: var(--ink);
+  overflow-y: auto;
+}
+
+.character-sheet .roll-dialog header {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin: 0 -1rem 0.75rem;
+  padding: 0.6rem 0.5rem 0.55rem 1rem;
+  border-bottom: 1.4px solid var(--rule);
+  background: var(--panel-texture) var(--panel-bg);
+  background-size: 384px;
+}
+
+.character-sheet .roll-dialog h2 {
+  margin: 0;
+  font-family: var(--serif);
+  font-size: 1.1rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.character-sheet .roll-dialog .choice {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.35rem;
+  margin-bottom: 0.75rem;
+}
+
+.character-sheet .roll-dialog .choice-label {
+  flex-basis: 100%;
+  font-family: var(--sans);
+  font-size: 0.66rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.character-sheet .segment {
+  flex: 1;
+  padding: 0.35rem 0.5rem;
+  border: 1.4px solid var(--rule);
+  background: var(--field-bg);
+  font-family: var(--serif);
+  font-size: 0.9rem;
+  font-weight: 700;
+}
+
+.character-sheet .segment small {
+  display: block;
+  font-family: var(--sans);
+  font-size: 0.62rem;
+  font-weight: 500;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.character-sheet .segment[aria-checked="true"] {
+  background: var(--ink);
+  color: var(--paper);
+}
+
+.character-sheet .pool-lines {
+  margin: 0 0 0.75rem;
+  padding: 0;
+  list-style: none;
+  font-family: var(--sans);
+  font-size: 0.88rem;
+}
+
+.character-sheet .pool-lines li {
+  display: grid;
+  grid-template-columns: 1.1rem minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 0.5rem;
+  margin: 0;
+  padding: 0.3rem 0;
+  border-bottom: 1px solid color-mix(in srgb, var(--rule) 18%, transparent);
+  list-style: none;
+}
+
+.character-sheet .pool-lines li.base {
+  font-weight: 600;
+}
+
+.character-sheet .pool-lines li.off {
+  color: var(--ink-soft);
+}
+
+.character-sheet .pool-lines li.off .value {
+  text-decoration: line-through;
+}
+
+.character-sheet .pool-lines label,
+.character-sheet .pool-lines .line-label {
+  margin: 0;
+  color: inherit;
+  cursor: pointer;
+}
+
+.character-sheet .pool-lines small {
+  display: block;
+  color: var(--ink-soft);
+  font-size: 0.72rem;
+  line-height: 1.3;
+}
+
+.character-sheet .pool-lines .mark {
+  justify-self: center;
+  width: 0.4rem;
+  height: 0.4rem;
+  background: var(--ink);
+  transform: rotate(45deg);
+}
+
+.character-sheet .pool-lines .value {
+  min-width: 1.8rem;
+  font-family: var(--serif);
+  font-weight: 700;
+  text-align: right;
+}
+
+.character-sheet .pool-lines li.penalty .value {
+  color: var(--failure);
+}
+
+.character-sheet .stepper {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.15rem;
+}
+
+.character-sheet .stepper output {
+  min-width: 1.8rem;
+  font-family: var(--serif);
+  font-weight: 700;
+  text-align: center;
+}
+
+.character-sheet .roll-dialog footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  margin: 0.25rem 0 0;
+  padding: 0;
+  border: none;
+  background: none;
+}
+
+.character-sheet .roll-dialog .total {
+  font-family: var(--serif);
+  font-size: 1.3rem;
+  font-weight: 700;
+}
+
+.character-sheet .roll-dialog button.primary {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  width: auto;
+  margin: 0;
+  padding: 0.45rem 1.2rem;
+  border: 1.4px solid var(--ink);
+  border-radius: var(--radius);
+  background: var(--ink);
+  color: var(--paper);
+  font-family: var(--serif);
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+/******** 9. The Outcome Card and the Status Line ********/
+
+.character-sheet .outcome {
+  position: fixed;
+  right: 1rem;
+  bottom: 1rem;
+  left: 1rem;
+  z-index: 102;
+  max-width: 25rem;
+  margin: 0 0 0 auto;
+  padding: 0 0.9rem 0.8rem;
+  border: 1.4px solid var(--rule);
+  border-radius: var(--radius);
+  background: var(--paper);
+  box-shadow: 0 0.5rem 1.8rem rgb(0 0 0 / 0.35);
+  color: var(--ink);
+  font-family: var(--sans);
+  font-size: 0.88rem;
+  animation: outcome-in 160ms ease-out;
+}
+
+.character-sheet .outcome header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  margin: 0 -0.9rem 0.6rem;
+  padding: 0.45rem 0.4rem 0.4rem 0.9rem;
+  background: var(--ink);
+  color: var(--paper);
+}
+
+.character-sheet .outcome header strong {
+  font-family: var(--serif);
+  font-size: 1rem;
+  letter-spacing: 0.04em;
+}
+
+.character-sheet .outcome header .icon-button {
+  color: inherit;
+}
+
+.character-sheet .outcome header .icon-button:hover {
+  background: rgb(255 255 255 / 0.15);
+}
+
+.character-sheet .outcome.success header { background: var(--success); color: white; }
+.character-sheet .outcome.failure header { background: var(--failure); color: white; }
+
+.character-sheet .outcome p {
+  margin: 0 0 0.3rem;
+  color: var(--ink);
+}
+
+/* every die thrown: sixes dark, the sixes kept through a push ringed */
+.character-sheet .faces {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.3rem;
+  margin-bottom: 0.55rem;
+}
+
+.character-sheet .face {
+  display: grid;
+  place-items: center;
+  width: 1.7rem;
+  height: 1.7rem;
+  border: 1.4px solid var(--rule);
+  border-radius: 4px;
+  background: var(--field-bg);
+  font-family: var(--serif);
+  font-weight: 700;
+}
+
+.character-sheet .face.six {
+  background: var(--ink);
+  color: var(--paper);
+}
+
+.character-sheet .face.kept {
+  outline: 2px solid var(--success);
+  outline-offset: 1px;
+}
+
+.character-sheet .outcome .advantage-toggle {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  margin: 0.45rem 0 0;
+  font-size: 0.8rem;
+}
+
+.character-sheet .outcome .actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+  margin-top: 0.55rem;
+}
+
+.character-sheet .outcome .actions button {
+  width: auto;
+  margin: 0;
+  padding: 0.3rem 0.7rem;
+  border: 1.4px solid var(--ink);
+  border-radius: var(--radius);
+  background: var(--field-bg);
+  color: var(--ink);
+  font-family: var(--sans);
+  font-size: 0.8rem;
+  font-weight: 600;
+}
+
+.character-sheet .outcome .actions button:hover {
+  background: var(--ink);
+  color: var(--paper);
+}
+
+.character-sheet .outcome .actions button.push {
+  border-color: var(--failure);
+  color: var(--failure);
+}
+
+.character-sheet .outcome .actions button.push:hover {
+  background: var(--failure);
+  color: white;
+}
+
+@media (max-width: 599px) {
+  .character-sheet .outcome {
+    right: 5rem;
+    left: 0.75rem;
+  }
+}
+
+@media (max-width: 420px) {
+  .character-sheet .outcome {
+    right: 0.75rem;
+    bottom: 5rem;
+  }
+}
+
+@keyframes outcome-in {
+  from {
+    transform: translateY(0.75rem);
+    opacity: 0;
+  }
+}
+
+/* the status line: refusals, a roll waiting for its dice */
+.character-sheet .status {
+  position: fixed;
+  top: 0.75rem;
+  left: 50%;
+  z-index: 103;
+  max-width: calc(100vw - 2rem);
+  margin: 0;
+  padding: 0.3rem 0.8rem;
+  border-radius: var(--radius);
+  background: rgb(46 35 30 / 0.92);
+  color: var(--paper);
+  font-family: var(--sans);
+  font-size: 0.82rem;
+  transform: translateX(-50%);
+}
+
+.character-sheet .status.refused {
+  background: var(--failure);
+  color: white;
+}
+
+/******** 10. The Night View Theme ********/
+
+/* with the night view theme under a dark interface: the sheet's own colors for the dark canvas,
+   beside those themes/night.css sets (paper, ink, rule, panel). :root[…] outranks section 1. */
+@media (prefers-color-scheme: dark) {
+  :root[data-view-theme="night"].character-sheet {
+    --field-bg: #181512;
+    --band-top: #4a4038;
+    --band-bottom: #3a322b;
+    --band-highlight: rgb(255 255 255 / 0.08);
+    --hard-shadow: rgb(0 0 0 / 0.55);
+    --failure: #e07a68;
+    --check-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%231d1a17' stroke-width='4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='20 6 9 17 4 12'%3E%3C/polyline%3E%3C/svg%3E");
+    --hex-empty: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 22 20'%3E%3Cpolygon points='6,1 16,1 21,10 16,19 6,19 1,10' fill='%23181512' stroke='%23cfc4b2' stroke-width='1.4'/%3E%3C/svg%3E");
+    --hex-full: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 22 20'%3E%3Cpolygon points='6,1 16,1 21,10 16,19 6,19 1,10' fill='%23181512' stroke='%23cfc4b2' stroke-width='1.4'/%3E%3Cpolygon points='8,4.2 14,4.2 17.6,10 14,15.8 8,15.8 4.4,10' fill='%23e6dfd1'/%3E%3C/svg%3E");
+  }
+
+  /* the paper texture multiplied into the dark boxes, so its grain still shows */
+  :root[data-view-theme="night"] #character.sheet :is(.box, .tab-bar),
+  :root[data-view-theme="night"] .roll-dialog header {
+    background-blend-mode: multiply;
+  }
+
+  /* the red of a failed roll's header stays the book's: the lighter --failure is for text */
+  :root[data-view-theme="night"] .outcome.failure header {
+    background: #9b2c1f;
+  }
+}

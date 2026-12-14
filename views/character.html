@@ -3,7 +3,7 @@
 {# The GM card: the character at a glance, laid out like the character sheet. Skills roll their
    attribute plus the skill (views/transforms/character.json); Conditions tick through the SDK and
    show on the combatant as status effects (config.json). Talents, powers and gear are listed by name;
-   their text is on the linked entries. There is no sheet yet. #}
+   their text is on the linked entries. The players' sheet is sheets/default. #}
 <main id="character" class="container-fluid">
 
   {% if image %}
@@ -77,8 +77,8 @@
           {% if data.motivation %}<li><strong>{{'Character.Motivation'|l}}:</strong> {{data.motivation}}</li>{% endif %}
           {% if data.trauma %}<li><strong>{{'Character.Trauma'|l}}:</strong> {{data.trauma}}</li>{% endif %}
           {% if data.darkSecret %}<li><strong>{{'Character.DarkSecret'|l}}:</strong> {{data.darkSecret}}</li>{% endif %}
-          {% if data.memento %}<li><strong>{{'Character.Memento'|l}}:</strong> {{data.memento}}</li>{% endif %}
-          {% if data.advantage %}<li><strong>{{'Character.Advantage'|l}}:</strong> {{data.advantage}}{% if data.advantageUsed %} ({{'Character.Used'|l}}){% endif %}</li>{% endif %}
+          {% if data.memento %}<li><strong>{{'Character.Memento'|l}}:</strong> {{data.memento}}{% if data.mementoUsed %} · {{'Character.Used'|l}}{% endif %}</li>{% endif %}
+          {% if data.advantage %}<li><strong>{{'Character.Advantage'|l}}:</strong> {{data.advantage}}{% if data.advantageSkill %} (<span class="caps">{{data.advantageSkill|map: 'Skill'}}</span>){% endif %}{% if data.advantageUsed %} · {{'Character.Used'|l}}{% endif %}</li>{% endif %}
           <li><strong>{{'Common.Resources'|l}}:</strong> {% if data.resources %}{% set dice data.resources %}{% set text data.resources %}{% set label %}{{name}}: {{'Common.Resources'|l}}{% endset %}{% include "pool.html" %} {{data.livingStandard|brackets}} · {{'Character.BargainBonus'|l}} {{data.resourcesBonus|signed}} · {{'Character.Capital'|l}} {{data.capitalLeft}}/{{data.capital}}{% else %}-{% endif %}</li>
           <li><strong>{{'Character.Experience'|l}}:</strong> {{data.experience|default: 0}}</li>
         </ul>
