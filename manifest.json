@@ -2,9 +2,9 @@
   "id": "vaesen",
   "name": "Vaesen",
   "type": "system",
-  "version": "0.1.0",
+  "version": "0.8.0",
   "description": "Nordic horror roleplaying in the Mythic North of the 19th century.",
-  "download": "https://github.com/encounterplus/vaesen/releases/download/0.1.0/vaesen.system",
+  "download": "https://github.com/encounterplus/vaesen/releases/download/0.8.0/vaesen.system",
   "compatibility": {
     "minimum": "5.2.0"
   }
