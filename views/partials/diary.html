@@ -1,0 +1,6 @@
+{# Linnaeus's diary. Set place (top or end) before including it: the view includes it twice, and
+   default.css shows the top one, or on a phone the end one, where the combat blocks come first. #}
+<div class="diary diary-{{place}}">
+  {{data.diary|md}}
+  {% if data.diaryCredit %}<p class="credit">—{{data.diaryCredit}}</p>{% endif %}
+</div>

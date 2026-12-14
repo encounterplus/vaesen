@@ -2,31 +2,27 @@
 {% block content %}
 {# A vaesen as chapter 8 prints it: the name, Linnaeus's diary, then two columns. Left: the
    description, Characteristics, Magical Powers and Conditions in framed boxes; right: the Secret
-   panel, the Combat table, Ritual and Examples of Conflicts. On a narrow page the blocks interleave
-   by order (default.css). Dice include the current Condition's modifier
-   (views/transforms/vaesen.json). #}
+   panel, the Combat table, Ritual and Examples of Conflicts. A narrow page (a phone, a small iPad
+   window) is a combat card: one column ordered by the order-N classes (default.css), the stat
+   blocks first, then the Secret and Ritual, the description and, at the end, the diary. Dice
+   include the current Condition's modifier (views/transforms/vaesen.json). #}
 <main id="vaesen" class="container-fluid">
 
   <h1 class="title">{{name}}</h1>
   {% if data.category %}<p class="subtitle">{{data.category|map: 'VaesenCategory'}}</p>{% endif %}
 
-  {% if data.diary %}
-  <div class="diary">
-    {{data.diary|md}}
-    {% if data.diaryCredit %}<p class="credit">—{{data.diaryCredit}}</p>{% endif %}
-  </div>
-  {% endif %}
+  {% if data.diary %}{% set place 'top' %}{% include "diary.html" %}{% endif %}
 
   <div class="columns">
     <div class="column">
 
       {% if descr %}
-      <div class="descr order-1">
+      <div class="descr order-8">
         {{descr|md}}
       </div>
       {% endif %}
 
-      <section class="frame order-3">
+      <section class="frame order-1">
         <h3>{{'Vaesen.Characteristics'|l|uppercase}}</h3>
         <p class="stat-line">
           <span><span class="caps">{{'VaesenStat.Might'|l}}</span> {% if data.pools.might > 0 %}{% set dice data.pools.might %}{% set text data.stats.might %}{% set label %}{{name}}: {{'VaesenStat.Might'|l}}{% endset %}{% include "pool.html" %}{% else %}{{data.stats.might|default: 0}}{% endif %}</span>
@@ -46,7 +42,7 @@
       </section>
 
       {% if data.powers %}
-      <section class="frame order-5">
+      <section class="frame order-3">
         <h3>{{'Vaesen.MagicalPowers'|l|uppercase}}</h3>
         <ul class="diamonds">
           {% for power in data.powers %}
@@ -59,7 +55,7 @@
       {% if data.conditions %}
       {# one box per Condition, ticked from the top: a box sets the count to it, the last ticked
          one lowers it by one (EP.bind's data-count) #}
-      <section class="frame order-6">
+      <section class="frame order-4">
         <h3>{{'Common.Conditions'|l|uppercase}}</h3>
         <ul class="checks" data-count="data.conditionTrack.current">
           {% for condition in data.conditions %}
@@ -76,14 +72,14 @@
     <div class="column">
 
       {% if data.secret %}
-      <section class="panel order-2">
+      <section class="panel order-5">
         <h3>{{'Vaesen.Secret'|l}}</h3>
         {{data.secret|md}}
       </section>
       {% endif %}
 
       {% if data.attacks %}
-      <section class="frame order-4">
+      <section class="frame order-2">
         <h3>{{'Vaesen.Combat'|l|uppercase}}</h3>
         <table class="shaded">
           <thead>
@@ -106,21 +102,21 @@
       {% endif %}
 
       {% if data.ritual %}
-      <section class="order-7">
+      <section class="order-6">
         <h3 class="centered">{{'Vaesen.Ritual'|l}}</h3>
         {{data.ritual|md}}
       </section>
       {% endif %}
 
       {% if data.conflicts %}
-      <section class="order-8">
+      <section class="order-7">
         <h3 class="centered">{{'Vaesen.ExamplesOfConflicts'|l}}</h3>
         <div class="diamond-list">{{data.conflicts|md}}</div>
       </section>
       {% endif %}
 
       {% if data.magicItems %}
-      <section class="order-8">
+      <section class="order-7">
         <h3 class="centered">{{'Vaesen.MagicItems'|l}}</h3>
         {{data.magicItems|md}}
       </section>
@@ -133,6 +129,8 @@
   <h3>{{'Common.Notes'|l}}</h3>
   {{notes|md}}
   {% endif %}
+
+  {% if data.diary %}{% set place 'end' %}{% include "diary.html" %}{% endif %}
 
   {% if image %}
   <div class="artwork">

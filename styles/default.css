@@ -141,6 +141,9 @@ h2.centered, h3.centered, .centered { text-align: center; }
 
 .diary .credit { padding-left: 2.5rem; font-size: 1.8rem; }
 
+/* the vaesen view includes the diary twice: above the columns, and at the end on a narrow page */
+.diary-end { display: none; }
+
 .quote {
   text-align: center;
   font-style: italic;
@@ -372,6 +375,11 @@ ul.checks li.current strong { text-decoration: underline; text-underline-offset:
 
 @container page (max-width: 43.99rem) {
   .columns { display: flex; flex-direction: column; }
+
+  /* a narrow page is a combat card: the stats first, the diary at the end */
+  .diary-top { display: none; }
+
+  .diary-end { display: block; margin-top: 1.2rem; }
 }
 
 .descr > :last-child { margin-bottom: 0.6rem; }
