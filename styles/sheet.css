@@ -1120,6 +1120,57 @@
     flex-basis: 100%;
   }
 
+  /* the attributes two to a row, as on a wider page: each skill's dice under its name, and smaller
+     names and scores, so the longest (Ranged Combat, Investigation, Manipulation) fit beside the box */
+  #character.sheet .stats .row.groups {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.5rem;
+  }
+
+  #character.sheet .stats .group {
+    padding-inline: 0.4rem;
+  }
+
+  #character.sheet .stats .group .attribute .roll-name {
+    font-size: 1rem;
+  }
+
+  #character.sheet .stats .group .skill {
+    grid-template-columns: minmax(0, 1fr) auto;
+    grid-template-rows: auto auto;
+    column-gap: 0.3rem;
+    min-height: 2.6rem;
+  }
+
+  #character.sheet .stats .group .skill .roll-name {
+    max-width: 100%;
+    overflow: hidden;
+    font-size: 0.78rem;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  #character.sheet .stats .group .skill .dice-pill {
+    grid-column: 1;
+    grid-row: 2;
+  }
+
+  #character.sheet .stats .group .skill input.score {
+    grid-column: 2;
+    grid-row: 1 / 3;
+  }
+
+  #character.sheet .stats .group .skill.shaded {
+    margin: 0 -0.4rem;
+    padding-inline: 0.4rem;
+  }
+
+  #character.sheet .stats .group input.score {
+    width: 2.4rem;
+    height: 1.9rem;
+    font-size: 1rem;
+  }
+
   #character.sheet .box {
     padding-inline: 0.55rem;
   }
