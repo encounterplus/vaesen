@@ -512,9 +512,10 @@
   padding-left: 0;
 }
 
+/* as tall as its content; beside the name, level with the archetype and age at the bottom */
 #character.sheet .experience {
   flex: 0 1 26rem;
-  justify-content: center;
+  align-self: flex-end;
 }
 
 #character.sheet .experience .checks {
@@ -529,13 +530,10 @@
   gap: 0.12rem;
 }
 
-#character.sheet .experience-foot {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-}
-
+/* the XP count left of the title, the Advance button right of it */
 #character.sheet .xp-count {
+  grid-column: 1;
+  justify-self: start;
   font-family: var(--sans);
   font-size: 0.75rem;
   color: var(--ink-soft);

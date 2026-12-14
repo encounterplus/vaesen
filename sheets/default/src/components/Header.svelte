@@ -9,8 +9,9 @@
   import { advanceCost, experienceBoxes } from '../lib/rules'
 
   // The top of the sheet: the portrait, the name in the book's display face, archetype and age
-  // group; beside them the experience boxes, three runs of five. Five XP buy an Advance (a skill
-  // step or a talent): the button takes them off.
+  // group; beside them the experience boxes, three runs of five, with the XP count and the Advance
+  // button in the title's row. Five XP buy an Advance (a skill step or a talent): the button takes
+  // them off.
   let { character, snapshot }: { character: Character, snapshot: CharacterSnapshot } = $props()
 
   const data = $derived(snapshot.model.data)
@@ -50,11 +51,13 @@
   </div>
 
   <section class="box experience">
-    <header class="box-head"><h2>{t('Character.Experience')}</h2></header>
-    <Checks value={experience} boxes={experienceBoxes} groups={3} label={t('Character.Experience')} disabled={!character.writable} onchange={(count) => set(character, 'data.experience', count)} />
-    <div class="experience-foot">
+    <header class="box-head">
       <span class="xp-count">{tf('Sheet.XP', { count: experience })}</span>
-      <button class="link-button" disabled={experience < advanceCost} onclick={advance}><Icon name="arrowUp" /> {t('Sheet.Advance')}</button>
-    </div>
+      <h2>{t('Character.Experience')}</h2>
+      <div class="box-actions">
+        <button class="link-button" disabled={experience < advanceCost} onclick={advance}><Icon name="arrowUp" /> {t('Sheet.Advance')}</button>
+      </div>
+    </header>
+    <Checks value={experience} boxes={experienceBoxes} groups={3} label={t('Character.Experience')} disabled={!character.writable} onchange={(count) => set(character, 'data.experience', count)} />
   </section>
 </header>
