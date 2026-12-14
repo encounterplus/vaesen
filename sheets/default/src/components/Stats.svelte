@@ -58,7 +58,7 @@
     <div class="condition-boxes">
       {#each conditions[kind] as { key, label: name }, index}
         <label class="condition" class:broken={index === 3}>
-          <input type="checkbox" class="round" use:EP.field={{ store: character, path: `data.conditions.${key}` }} onchange={index === 3 ? (event) => broken(event, kind) : undefined}>
+          <input type="checkbox" class="hex" use:EP.field={{ store: character, path: `data.conditions.${key}` }} onchange={index === 3 ? (event) => broken(event, kind) : undefined}>
           <span>{t(name)}</span>
         </label>
       {/each}

@@ -51,7 +51,7 @@
 #character.sheet.container-fluid {
   min-height: 100dvh;
   padding: 1rem max(1rem, (100% - 84rem) / 2) 3rem;
-  background: url("../images/paper.webp") 0 0 / 1000px repeat var(--paper);
+  background: url("../images/paper.webp") 0 0 / 500px repeat var(--paper);
 }
 
 #character.sheet :is(h2, h3) {
@@ -186,20 +186,7 @@
   background-image: var(--check-icon);
 }
 
-/* the Condition boxes: rings, filled with a dot when ticked */
-#character.sheet input[type="checkbox"].round {
-  width: 1.2rem;
-  height: 1.2rem;
-  border-radius: 50%;
-  background-image: none;
-}
-
-#character.sheet input[type="checkbox"].round:checked {
-  background: var(--ink);
-  box-shadow: inset 0 0 0 2.5px var(--field-bg);
-}
-
-/* the experience boxes: hexagons */
+/* the Condition and experience boxes: hexagons, filled with a smaller one when ticked */
 #character.sheet input[type="checkbox"].hex {
   width: 1.35rem;
   height: 1.2rem;

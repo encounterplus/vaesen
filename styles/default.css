@@ -449,7 +449,36 @@ ul.checks li.current strong { text-decoration: underline; text-underline-offset:
   padding: 0 0.5rem;
 }
 
-.sheet-link { text-align: center; margin: -0.4rem 0 1rem; font-family: var(--sans); font-size: 0.85rem; }
+/* the GM card's way to the players' sheet: a pill in the ink, the paper's colour for its text (the
+   night theme swaps both) */
+.sheet-link {
+  text-align: center;
+  margin: -0.2rem 0 1.2rem;
+
+  a {
+    display: inline-flex;
+    align-items: center;
+    height: 2rem;
+    padding: 0 1.1rem;
+    border-radius: 999px;
+    background-color: var(--ink);
+    color: var(--paper);
+    font-family: var(--sans);
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    text-decoration: none;
+    box-shadow: 0 2px 0 color-mix(in srgb, var(--ink) 35%, transparent);
+    transition: background-color 0.15s;
+  }
+
+  a:hover,
+  a:focus-visible {
+    background-color: var(--diary-ink);
+    color: var(--paper);
+  }
+}
 
 /* ---------------------------------------------------------------- headquarters */
 
