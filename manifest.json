@@ -5,6 +5,9 @@
   "version": "0.8.0",
   "description": "Nordic horror roleplaying in the Mythic North of the 19th century.",
   "download": "https://github.com/encounterplus/vaesen/releases/download/0.8.0/vaesen.system",
+  "media": [
+    "https://github.com/encounterplus/vaesen/releases/latest/download/vaesen-banner.jpg"
+  ],
   "compatibility": {
     "minimum": "5.2.0"
   }

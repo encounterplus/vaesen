@@ -78,6 +78,11 @@ jobs:
           unzip -l "${SYSTEM_ID}.system" | head -40
           ls -lh "${SYSTEM_ID}.system"
 
+      # manifest.json lists the banner under `media`, where the app picks it
+      # by a file name containing "banner.", so it's published under that name.
+      - name: Copy banner for manifest media
+        run: cp images/vaesen-banner-unofficial.jpg vaesen-banner.jpg
+
       - name: Publish release
         uses: softprops/action-gh-release@v2
         with:
@@ -88,3 +93,4 @@ jobs:
           files: |
             ${{ env.SYSTEM_ID }}.system
             manifest.json
+            vaesen-banner.jpg

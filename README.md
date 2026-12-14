@@ -1,3 +1,5 @@
+![Vaesen Game System Encounter+](images/vaesen-banner-unofficial.jpg)
+
 # Vaesen game system for Encounter+
 
 An unofficial Vaesen system: entity types for characters, vaesen, NPCs and animals, the Society's headquarters, archetypes, talents, magical powers, weapons, armor, items, critical injuries, headquarters upgrades, rules and tables. Characters have an interactive sheet (`sheets/default/`): dice pools with Conditions, talents, gear and the Advantage, pushed rolls, Fear tests, attacks and critical injuries.
@@ -10,7 +12,7 @@ This is an unofficial, fan-made system. It isn't affiliated with, sponsored or e
 
 | Path | Contents |
 | --- | --- |
-| `system.json` | System metadata shown in Encounter+ (name, author, version) |
+| `system.json` | System metadata shown in Encounter+ (name, author, banner, version) |
 | `manifest.json` | Install manifest: id, version and release download URL |
 | `entities.json`, `types.json`, `filters.json` | Data model: entity definitions, enumerations, and list filters |
 | `schemas/` | Entity schemas; shared definitions in `schemas/partials/common.json` |
@@ -35,7 +37,7 @@ It stops if `manifest.json` and `system.json` disagree on the version, or the do
 
 ## Releasing
 
-Releases are built by the Release workflow (`.github/workflows/release.yml`) when a version tag like `0.2.0` is pushed. It checks that the tag matches the version in `manifest.json` and `system.json` and the download URL in `manifest.json`, packs the tagged commit with `git archive` (the same files as `scripts/build.sh`), and publishes a GitHub release with `vaesen.system` and `manifest.json`. `system.json` points at the latest release's manifest, so installed copies see new versions.
+Releases are built by the Release workflow (`.github/workflows/release.yml`) when a version tag like `0.2.0` is pushed. It checks that the tag matches the version in `manifest.json` and `system.json` and the download URL in `manifest.json`, packs the tagged commit with `git archive` (the same files as `scripts/build.sh`), and publishes a GitHub release with `vaesen.system`, `manifest.json` and `vaesen-banner.jpg` (a copy of `images/vaesen-banner-unofficial.jpg`, which `manifest.json` lists under `media`). `system.json` points at the latest release's manifest, so installed copies see new versions.
 
 ```sh
 ./scripts/bump-version.sh 0.2.0 --tag   # update manifest.json and system.json, commit, tag
